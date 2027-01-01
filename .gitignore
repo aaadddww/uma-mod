@@ -1,0 +1,27 @@
+# Python / Lua / Balatro mod ignores
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local runtime / temporary artifacts
+*.log
+*.tmp
+*.bak
+*.orig
+*.zip
+*.tar.gz
+*.7z
+
+# Keep mod source, localization, tools, and final packaged assets;
+# uncomment below if you ever want to exclude large binary atlases/audio from Git.
+# assets/2x/*.png
+# assets/sounds/*.ogg

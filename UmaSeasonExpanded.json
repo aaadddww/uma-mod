@@ -1,0 +1,17 @@
+{
+  "id": "UmaSeasonExpanded",
+  "name": "Uma Season Expanded V3",
+  "display_name": "UMA+",
+  "author": ["UmaSeasonExpanded"],
+  "description": "Pure 128-Umamusume Joker ecosystem (zero vanilla jokers) with 66 new Umamusume Jokers, 8 base WIP reworks, 40 tactical milestone awakenings, 4 reworked V3 decks (Dual Track Weather, Tracen Raising, Bloodline Spark, Tactical Bounty), 5-weather stacking, star-scaling spark seals, training packs, 6 vouchers, and 4 skip tags.",
+  "prefix": "umax",
+  "main_file": "UmaSeasonExpanded.lua",
+  "priority": 10,
+  "badge_colour": "E0568A",
+  "badge_text_colour": "FFFFFF",
+  "version": "3.0.0",
+  "dependencies": [
+    "Steamodded (>=1.0.0~BETA-1814a)",
+    "Umamusume"
+  ]
+}
