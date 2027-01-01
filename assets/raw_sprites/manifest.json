@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0.0",
+  "mod_id": "UmaSeasonExpanded",
+  "total_raw_sprites": 60,
+  "atlases": {
+    "umax_jokers": {
+      "output": "umax_jokers.png",
+      "kind": "joker",
+      "px_1x": 71,
+      "py_1x": 95,
+      "cols": 5,
+      "rows": 4,
+      "frames": 1
+    },
+    "umax_consumables": {
+      "output": "umax_consumables.png",
+      "kind": "consumable",
+      "px_1x": 71,
+      "py_1x": 95,
+      "cols": 6,
+      "rows": 2,
+      "frames": 1
+    },
+    "umax_vouchers": {
+      "output": "umax_vouchers.png",
+      "kind": "voucher",
+      "px_1x": 71,
+      "py_1x": 95,
+      "cols": 3,
+      "rows": 2,
+      "frames": 1
+    },
+    "umax_backs": {
+      "output": "umax_backs.png",
+      "kind": "back",
+      "px_1x": 71,
+      "py_1x": 95,
+      "cols": 4,
+      "rows": 1,
+      "frames": 1
+    },
+    "umax_boosters": {
+      "output": "umax_boosters.png",
+      "kind": "booster",
+      "px_1x": 71,
+      "py_1x": 95,
+      "cols": 2,
+      "rows": 1,
+      "frames": 1
+    },
+    "umax_seals": {
+      "output": "umax_seals.png",
+      "kind": "seal",
+      "px_1x": 71,
+      "py_1x": 95,
+      "cols": 4,
+      "rows": 1,
+      "frames": 1
+    },
+    "umax_tags": {
+      "output": "umax_tags.png",
+      "kind": "tag",
+      "px_1x": 34,
+      "py_1x": 34,
+      "cols": 4,
+      "rows": 1,
+      "frames": 1
+    },
+    "umax_blinds": {
+      "output": "umax_blinds.png",
+      "kind": "blind",
+      "px_1x": 34,
+      "py_1x": 34,
+      "cols": 1,
+      "rows": 10,
+      "frames": 21
+    },
+    "modicon": {
+      "output": "modicon.png",
+      "kind": "modicon",
+      "px_1x": 34,
+      "py_1x": 34,
+      "cols": 1,
+      "rows": 1,
+      "frames": 1
+    }
+  },
+  "sprites": [
+    {"key": "j_umax_nishino", "atlas": "umax_jokers", "x": 0, "y": 0, "raw_path": "jokers/j_umax_nishino.png", "name_zh": "西野花", "name_en": "Nishino Flower", "awakened": false, "primary": "#F49AC2", "secondary": "#4D8B31", "accent": "#FFF3A6", "icon": "flower"},
+    {"key": "j_umax_laurel", "atlas": "umax_jokers", "x": 1, "y": 0, "raw_path": "jokers/j_umax_laurel.png", "name_zh": "樱花桂冠", "name_en": "Sakura Laurel", "awakened": false, "primary": "#FF8FB1", "secondary": "#D94B7B", "accent": "#FFE5EC", "icon": "sakura"},
+    {"key": "j_umax_falco", "atlas": "umax_jokers", "x": 2, "y": 0, "raw_path": "jokers/j_umax_falco.png", "name_zh": "醒目飞鹰", "name_en": "Smart Falcon", "awakened": false, "primary": "#FF5C8D", "secondary": "#A66B38", "accent": "#FFF176", "icon": "star"},
+    {"key": "j_umax_inari", "atlas": "umax_jokers", "x": 3, "y": 0, "raw_path": "jokers/j_umax_inari.png", "name_zh": "稻荷一", "name_en": "Inari One", "awakened": false, "primary": "#E65100", "secondary": "#2E4057", "accent": "#FFD54F", "icon": "flame"},
+    {"key": "j_umax_amazon", "atlas": "umax_jokers", "x": 4, "y": 0, "raw_path": "jokers/j_umax_amazon.png", "name_zh": "菱亚马逊", "name_en": "Hishi Amazon", "awakened": false, "primary": "#6D4C41", "secondary": "#4E7A44", "accent": "#FF7043", "icon": "moss"},
+    {"key": "j_umax_suzuka", "atlas": "umax_jokers", "x": 0, "y": 1, "raw_path": "jokers/j_umax_suzuka.png", "name_zh": "无声铃鹿", "name_en": "Silence Suzuka", "awakened": false, "primary": "#2EAD6D", "secondary": "#E87A3E", "accent": "#FFFFFF", "icon": "wind"},
+    {"key": "j_umax_seiun", "atlas": "umax_jokers", "x": 1, "y": 1, "raw_path": "jokers/j_umax_seiun.png", "name_zh": "青云天空", "name_en": "Seiun Sky", "awakened": false, "primary": "#5EC8E5", "secondary": "#80D8A8", "accent": "#FFF9C4", "icon": "cloud"},
+    {"key": "j_umax_spe", "atlas": "umax_jokers", "x": 2, "y": 1, "raw_path": "jokers/j_umax_spe.png", "name_zh": "特别周", "name_en": "Special Week", "awakened": false, "primary": "#8E44AD", "secondary": "#F48FB1", "accent": "#FFFFFF", "icon": "crown"},
+    {"key": "j_umax_mcqueen", "atlas": "umax_jokers", "x": 3, "y": 1, "raw_path": "jokers/j_umax_mcqueen.png", "name_zh": "目白麦昆", "name_en": "Mejiro McQueen", "awakened": false, "primary": "#B39DDB", "secondary": "#1E88E5", "accent": "#FFE082", "icon": "diamond"},
+    {"key": "j_umax_grass", "atlas": "umax_jokers", "x": 4, "y": 1, "raw_path": "jokers/j_umax_grass.png", "name_zh": "草上飞", "name_en": "Grass Wonder", "awakened": false, "primary": "#2E7D32", "secondary": "#C62828", "accent": "#F5D76E", "icon": "blade"},
+    {"key": "j_umax_cafe", "atlas": "umax_jokers", "x": 0, "y": 2, "raw_path": "jokers/j_umax_cafe.png", "name_zh": "曼城茶座", "name_en": "Manhattan Cafe", "awakened": false, "primary": "#263238", "secondary": "#607D8B", "accent": "#FFD54F", "icon": "cup"},
+    {"key": "j_umax_taishin", "atlas": "umax_jokers", "x": 1, "y": 2, "raw_path": "jokers/j_umax_taishin.png", "name_zh": "成田大进", "name_en": "Narita Taishin", "awakened": false, "primary": "#7E57C2", "secondary": "#26A69A", "accent": "#FFAB40", "icon": "bolt"},
+    {"key": "j_umax_cb", "atlas": "umax_jokers", "x": 2, "y": 2, "raw_path": "jokers/j_umax_cb.png", "name_zh": "千明代表", "name_en": "Mr. C.B.", "awakened": false, "primary": "#1B5E20", "secondary": "#1565C0", "accent": "#FFD740", "icon": "comet"},
+    {"key": "j_umax_suzuka_awake", "atlas": "umax_jokers", "x": 0, "y": 3, "raw_path": "jokers/j_umax_suzuka_awake.png", "name_zh": "无声铃鹿·觉醒", "name_en": "Silence Suzuka (Awakened)", "awakened": true, "primary": "#1DE9B6", "secondary": "#FF9100", "accent": "#FFD740", "icon": "wind"},
+    {"key": "j_umax_spe_awake", "atlas": "umax_jokers", "x": 1, "y": 3, "raw_path": "jokers/j_umax_spe_awake.png", "name_zh": "特别周·觉醒", "name_en": "Special Week (Awakened)", "awakened": true, "primary": "#AB47BC", "secondary": "#FF4081", "accent": "#FFD740", "icon": "crown"},
+    {"key": "j_umax_falco_awake", "atlas": "umax_jokers", "x": 2, "y": 3, "raw_path": "jokers/j_umax_falco_awake.png", "name_zh": "醒目飞鹰·觉醒", "name_en": "Smart Falcon (Awakened)", "awakened": true, "primary": "#FF4081", "secondary": "#D4882A", "accent": "#FFE57F", "icon": "star"},
+    {"key": "j_umax_amazon_awake", "atlas": "umax_jokers", "x": 3, "y": 3, "raw_path": "jokers/j_umax_amazon_awake.png", "name_zh": "菱亚马逊·觉醒", "name_en": "Hishi Amazon (Awakened)", "awakened": true, "primary": "#8D6E63", "secondary": "#66BB6A", "accent": "#FFD740", "icon": "moss"},
+
+    {"key": "c_umax_lay_turf", "atlas": "umax_consumables", "x": 0, "y": 0, "raw_path": "consumables/c_umax_lay_turf.png", "name_zh": "铺设草皮", "name_en": "Lay Turf", "group": "track", "primary": "#4D8B31", "secondary": "#8EC96E", "accent": "#E8F5E9", "icon": "turf"},
+    {"key": "c_umax_mud_splash", "atlas": "umax_consumables", "x": 1, "y": 0, "raw_path": "consumables/c_umax_mud_splash.png", "name_zh": "泥泞飞溅", "name_en": "Mud Splash", "group": "track", "primary": "#8D5524", "secondary": "#C68642", "accent": "#FFE0B2", "icon": "dirt"},
+    {"key": "c_umax_sakura_fete", "atlas": "umax_consumables", "x": 2, "y": 0, "raw_path": "consumables/c_umax_sakura_fete.png", "name_zh": "樱吹雪祭", "name_en": "Sakura Fete", "group": "track", "primary": "#EC6C9A", "secondary": "#F8BBD0", "accent": "#FFF8E1", "icon": "sakura"},
+    {"key": "c_umax_moss_carve", "atlas": "umax_consumables", "x": 3, "y": 0, "raw_path": "consumables/c_umax_moss_carve.png", "name_zh": "青苔古刻", "name_en": "Moss Carve", "group": "track", "primary": "#5B7F47", "secondary": "#78909C", "accent": "#C5E1A5", "icon": "moss"},
+    {"key": "c_umax_weather_sunny", "atlas": "umax_consumables", "x": 4, "y": 0, "raw_path": "consumables/c_umax_weather_sunny.png", "name_zh": "晴天·良场", "name_en": "Firm Turf", "group": "track", "primary": "#E8A838", "secondary": "#4FC3F7", "accent": "#FFF59D", "icon": "sun"},
+    {"key": "c_umax_weather_rain", "atlas": "umax_consumables", "x": 5, "y": 0, "raw_path": "consumables/c_umax_weather_rain.png", "name_zh": "暴雨·不良场", "name_en": "Heavy Dirt", "group": "track", "primary": "#3A86C8", "secondary": "#37474F", "accent": "#B3E5FC", "icon": "rain"},
+    {"key": "c_umax_train_speed", "atlas": "umax_consumables", "x": 0, "y": 1, "raw_path": "consumables/c_umax_train_speed.png", "name_zh": "速度特训", "name_en": "Speed Training", "group": "training", "primary": "#29B6F6", "secondary": "#0277BD", "accent": "#E1F5FE", "icon": "speed"},
+    {"key": "c_umax_train_stamina", "atlas": "umax_consumables", "x": 1, "y": 1, "raw_path": "consumables/c_umax_train_stamina.png", "name_zh": "耐力特训", "name_en": "Stamina Training", "group": "training", "primary": "#EF5350", "secondary": "#B71C1C", "accent": "#FFCDD2", "icon": "heart"},
+    {"key": "c_umax_train_power", "atlas": "umax_consumables", "x": 2, "y": 1, "raw_path": "consumables/c_umax_train_power.png", "name_zh": "力量特训", "name_en": "Power Training", "group": "training", "primary": "#FFA726", "secondary": "#E65100", "accent": "#FFE0B2", "icon": "power"},
+    {"key": "c_umax_train_wit", "atlas": "umax_consumables", "x": 3, "y": 1, "raw_path": "consumables/c_umax_train_wit.png", "name_zh": "智力特训", "name_en": "Wit Training", "group": "training", "primary": "#66BB6A", "secondary": "#1B5E20", "accent": "#E8F5E9", "icon": "wit"},
+    {"key": "c_umax_recreation", "atlas": "umax_consumables", "x": 4, "y": 1, "raw_path": "consumables/c_umax_recreation.png", "name_zh": "外出休养", "name_en": "Recreation", "group": "training", "primary": "#F06292", "secondary": "#AD1457", "accent": "#FFF3E0", "icon": "ribbon"},
+    {"key": "c_umax_goddess_bless", "atlas": "umax_consumables", "x": 5, "y": 1, "raw_path": "consumables/c_umax_goddess_bless.png", "name_zh": "三女神继承", "name_en": "Goddess Blessing", "group": "training", "primary": "#FFD54F", "secondary": "#6A1B9A", "accent": "#FFFFFF", "icon": "goddess"},
+
+    {"key": "v_umax_training_pass", "atlas": "umax_vouchers", "x": 0, "y": 0, "raw_path": "vouchers/v_umax_training_pass.png", "name_zh": "特雷森训练证", "name_en": "Tracen Training Pass", "tier": 1, "primary": "#E0568A", "secondary": "#4A90E2", "accent": "#FFFFFF", "icon": "pass"},
+    {"key": "v_umax_groundskeeper", "atlas": "umax_vouchers", "x": 1, "y": 0, "raw_path": "vouchers/v_umax_groundskeeper.png", "name_zh": "赛道整备员", "name_en": "Groundskeeper", "tier": 1, "primary": "#4D8B31", "secondary": "#8D5524", "accent": "#E8F5E9", "icon": "roller"},
+    {"key": "v_umax_fan_club", "atlas": "umax_vouchers", "x": 2, "y": 0, "raw_path": "vouchers/v_umax_fan_club.png", "name_zh": "粉丝应援团", "name_en": "Fan Support Club", "tier": 1, "primary": "#FF7043", "secondary": "#EC407A", "accent": "#FFF176", "icon": "flag"},
+    {"key": "v_umax_g1_license", "atlas": "umax_vouchers", "x": 0, "y": 1, "raw_path": "vouchers/v_umax_g1_license.png", "name_zh": "G1 特别通行证", "name_en": "G1 Special License", "tier": 2, "primary": "#FBC02D", "secondary": "#AD1457", "accent": "#FFFDE7", "icon": "g1_badge"},
+    {"key": "v_umax_all_weather", "atlas": "umax_vouchers", "x": 1, "y": 1, "raw_path": "vouchers/v_umax_all_weather.png", "name_zh": "全天候马场", "name_en": "All-Weather Course", "tier": 2, "primary": "#26C6DA", "secondary": "#F9A825", "accent": "#FFFFFF", "icon": "weather_dual"},
+    {"key": "v_umax_triple_hall", "atlas": "umax_vouchers", "x": 2, "y": 1, "raw_path": "vouchers/v_umax_triple_hall.png", "name_zh": "三冠殿堂", "name_en": "Triple Crown Hall", "tier": 2, "primary": "#FFD700", "secondary": "#5E35B1", "accent": "#FFFFFF", "icon": "triple_crown"},
+
+    {"key": "b_umax_tracen_season", "atlas": "umax_backs", "x": 0, "y": 0, "raw_path": "backs/b_umax_tracen_season.png", "name_zh": "特雷森赛季牌组", "name_en": "Tracen Season Deck", "primary": "#2E7D32", "secondary": "#E0568A", "accent": "#FFD54F", "icon": "horseshoe"},
+    {"key": "b_umax_dual_track", "atlas": "umax_backs", "x": 1, "y": 0, "raw_path": "backs/b_umax_dual_track.png", "name_zh": "双赛道整备牌组", "name_en": "Dual-Track Prep Deck", "primary": "#4D8B31", "secondary": "#8D5524", "accent": "#81D4FA", "icon": "dual_track"},
+    {"key": "b_umax_four_styles", "atlas": "umax_backs", "x": 2, "y": 0, "raw_path": "backs/b_umax_four_styles.png", "name_zh": "四大跑法战术牌组", "name_en": "Four-Styles Tactics Deck", "primary": "#1A237E", "secondary": "#FF5A5F", "accent": "#2EC4B6", "icon": "four_arrows"},
+    {"key": "b_umax_spark_bloodline", "atlas": "umax_backs", "x": 3, "y": 0, "raw_path": "backs/b_umax_spark_bloodline.png", "name_zh": "血脉因子继承牌组", "name_en": "Spark Bloodline Deck", "primary": "#4A148C", "secondary": "#29B6F6", "accent": "#FFD54F", "icon": "sparks"},
+
+    {"key": "p_umax_training_normal", "atlas": "umax_boosters", "x": 0, "y": 0, "raw_path": "boosters/p_umax_training_normal.png", "name_zh": "标准训练补充包", "name_en": "Training Pack", "tier": 1, "primary": "#E0568A", "secondary": "#FF9EBB", "accent": "#FFFFFF", "icon": "train_pack"},
+    {"key": "p_umax_training_mega", "atlas": "umax_boosters", "x": 1, "y": 0, "raw_path": "boosters/p_umax_training_mega.png", "name_zh": "超级训练补充包", "name_en": "Mega Training Pack", "tier": 2, "primary": "#C2185B", "secondary": "#FFD54F", "accent": "#FFFFFF", "icon": "train_mega"},
+
+    {"key": "umax_blue_spark", "atlas": "umax_seals", "x": 0, "y": 0, "raw_path": "seals/umax_blue_spark.png", "name_zh": "蓝因子封", "name_en": "Blue Spark Seal", "primary": "#29B6F6", "secondary": "#01579B", "accent": "#E1F5FE", "icon": "spark"},
+    {"key": "umax_red_spark", "atlas": "umax_seals", "x": 1, "y": 0, "raw_path": "seals/umax_red_spark.png", "name_zh": "红因子封", "name_en": "Red Spark Seal", "primary": "#EF5350", "secondary": "#8E0000", "accent": "#FFEBEE", "icon": "spark"},
+    {"key": "umax_green_spark", "atlas": "umax_seals", "x": 2, "y": 0, "raw_path": "seals/umax_green_spark.png", "name_zh": "绿因子封", "name_en": "Green Spark Seal", "primary": "#66BB6A", "secondary": "#1B5E20", "accent": "#E8F5E9", "icon": "spark"},
+    {"key": "umax_white_spark", "atlas": "umax_seals", "x": 3, "y": 0, "raw_path": "seals/umax_white_spark.png", "name_zh": "白因子封", "name_en": "White Spark Seal", "primary": "#ECEFF1", "secondary": "#78909C", "accent": "#FFD54F", "icon": "spark"},
+
+    {"key": "tag_umax_onsen", "atlas": "umax_tags", "x": 0, "y": 0, "raw_path": "tags/tag_umax_onsen.png", "name_zh": "温泉旅行标签", "name_en": "Hot Spring Trip Tag", "primary": "#FF7043", "secondary": "#4FC3F7", "accent": "#FFFFFF", "icon": "onsen"},
+    {"key": "tag_umax_summer_camp", "atlas": "umax_tags", "x": 1, "y": 0, "raw_path": "tags/tag_umax_summer_camp.png", "name_zh": "夏季合宿标签", "name_en": "Summer Camp Tag", "primary": "#FFB300", "secondary": "#29B6F6", "accent": "#FFFDE7", "icon": "camp"},
+    {"key": "tag_umax_reseed_track", "atlas": "umax_tags", "x": 2, "y": 0, "raw_path": "tags/tag_umax_reseed_track.png", "name_zh": "赛道重铺标签", "name_en": "Reseed Track Tag", "primary": "#4D8B31", "secondary": "#8D5524", "accent": "#C5E1A5", "icon": "sprout"},
+    {"key": "tag_umax_fan_fest", "atlas": "umax_tags", "x": 3, "y": 0, "raw_path": "tags/tag_umax_fan_fest.png", "name_zh": "粉丝感谢祭标签", "name_en": "Fan Festival Tag", "primary": "#E0568A", "secondary": "#FFD54F", "accent": "#FFFFFF", "icon": "star"},
+
+    {"key": "bl_umax_debut", "atlas": "umax_blinds", "x": 0, "y": 0, "raw_path": "blinds/bl_umax_debut.png", "name_zh": "出道战", "name_en": "Make Debut!", "primary": "#4CAF50", "secondary": "#1B5E20", "accent": "#FFF59D", "icon": "horseshoe"},
+    {"key": "bl_umax_satsuki", "atlas": "umax_blinds", "x": 0, "y": 1, "raw_path": "blinds/bl_umax_satsuki.png", "name_zh": "皋月赏", "name_en": "Satsuki Sho", "primary": "#EC407A", "secondary": "#880E4F", "accent": "#FCE4EC", "icon": "sakura"},
+    {"key": "bl_umax_derby", "atlas": "umax_blinds", "x": 0, "y": 2, "raw_path": "blinds/bl_umax_derby.png", "name_zh": "日本德比", "name_en": "Tokyo Yushun", "primary": "#1E88E5", "secondary": "#0D47A1", "accent": "#FFD54F", "icon": "trophy"},
+    {"key": "bl_umax_kikuka", "atlas": "umax_blinds", "x": 0, "y": 3, "raw_path": "blinds/bl_umax_kikuka.png", "name_zh": "菊花赏", "name_en": "Kikuka Sho", "primary": "#AB47BC", "secondary": "#4A148C", "accent": "#FFE082", "icon": "flower"},
+    {"key": "bl_umax_tenno_spring", "atlas": "umax_blinds", "x": 0, "y": 4, "raw_path": "blinds/bl_umax_tenno_spring.png", "name_zh": "天皇赏·春", "name_en": "Tenno Sho (Spring)", "primary": "#D32F2F", "secondary": "#7F0000", "accent": "#FFD700", "icon": "crown"},
+    {"key": "bl_umax_takamatsunomiya", "atlas": "umax_blinds", "x": 0, "y": 5, "raw_path": "blinds/bl_umax_takamatsunomiya.png", "name_zh": "高松宫纪念", "name_en": "Takamatsunomiya Kinen", "primary": "#00ACC1", "secondary": "#006064", "accent": "#E0F7FA", "icon": "wind"},
+    {"key": "bl_umax_tokyo_daishoten", "atlas": "umax_blinds", "x": 0, "y": 6, "raw_path": "blinds/bl_umax_tokyo_daishoten.png", "name_zh": "东京大赏典", "name_en": "Tokyo Daishoten", "primary": "#A1662F", "secondary": "#4E342E", "accent": "#FFD54F", "icon": "star"},
+    {"key": "bl_umax_arima", "atlas": "umax_blinds", "x": 0, "y": 7, "raw_path": "blinds/bl_umax_arima.png", "name_zh": "有马纪念", "name_en": "Arima Kinen", "primary": "#C62828", "secondary": "#1B5E20", "accent": "#FFF176", "icon": "wreath"},
+    {"key": "bl_umax_ura_finale", "atlas": "umax_blinds", "x": 0, "y": 8, "raw_path": "blinds/bl_umax_ura_finale.png", "name_zh": "URA 决赛", "name_en": "URA Finale", "primary": "#FFB300", "secondary": "#E0568A", "accent": "#FFFFFF", "icon": "triple_crown"},
+    {"key": "bl_umax_arc", "atlas": "umax_blinds", "x": 0, "y": 9, "raw_path": "blinds/bl_umax_arc.png", "name_zh": "凯旋门赏", "name_en": "Prix de l'Arc", "primary": "#3949AB", "secondary": "#B71C1C", "accent": "#FFD700", "icon": "arch"},
+
+    {"key": "modicon", "atlas": "modicon", "x": 0, "y": 0, "raw_path": "modicon/modicon.png", "name_zh": "UMA+ 图标", "name_en": "UMA+ Mod Icon", "primary": "#E0568A", "secondary": "#2E7D32", "accent": "#FFD54F", "icon": "horseshoe"}
+  ]
+}
