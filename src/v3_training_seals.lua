@@ -544,7 +544,7 @@ function UmaX.apply_tracen_uma_growth(uma_card, train_kind, mult_factor)
     local col = G.C.UMAX.TRAIN
 
     if kind == "speed" then
-        local add_c = 6 * f
+        local add_c = 4 * f
         ex.umax_train_chips = (tonumber(ex.umax_train_chips) or 0) + add_c
         msg = UmaX.loc_text("育成 +" .. tostring(add_c) .. "筹！", "Train +" .. tostring(add_c) .. " Chips!")
         col = G.C.CHIPS or G.C.UMAX.BLUE_SPARK
@@ -561,9 +561,9 @@ function UmaX.apply_tracen_uma_growth(uma_card, train_kind, mult_factor)
         msg = UmaX.loc_text("育成 +" .. tostring(add_c) .. "筹+" .. tostring(add_m) .. "倍！", "Train +" .. tostring(add_c) .. "/+" .. tostring(add_m) .. "!")
         col = G.C.UMAX.GOLD_PEARL
     elseif kind == "wit" then
-        local max_tx = 0.5
+        local max_tx = 0.20
         local cur_tx = tonumber(ex.umax_train_xmult) or 0
-        local add_x = 0.04 * f
+        local add_x = 0.02 * f
         local next_tx = math.min(max_tx, math.floor((cur_tx + add_x) * 100 + 0.5) / 100)
         local gained_x = math.floor((next_tx - cur_tx) * 100 + 0.5) / 100
         ex.umax_train_xmult = next_tx
@@ -623,7 +623,7 @@ function UmaX.trigger_tracen_training(source_card, train_kind)
     if st.next_train_guaranteed_rainbow then
         st.next_train_guaranteed_rainbow = false
         st.round_rainbow_crits = (tonumber(st.round_rainbow_crits) or 0) + 1
-        apply_success(1, 2, 2, true)
+        apply_success(1, 1, 0, true)
         st.stamina_state = "tired"
         return "rainbow_guaranteed"
     end
@@ -638,16 +638,16 @@ function UmaX.trigger_tracen_training(source_card, train_kind)
     -- Tired: Rainbow Training Gamble (1/3 base odds -> 2/3 with Agnes Tachyon / Chrono Genesis; max 2 Rainbow crits/round)
     local success = false
     if SMODS and SMODS.pseudorandom_probability then
-        success = SMODS.pseudorandom_probability(source_card, "umax_rainbow_train", 1, 3, "umax_rainbow_train")
+        success = SMODS.pseudorandom_probability(source_card, "umax_rainbow_train", 1, 5, "umax_rainbow_train")
     else
-        success = (pseudorandom and pseudorandom("umax_rainbow_train") < (1 / 3)) or false
+        success = (pseudorandom and pseudorandom("umax_rainbow_train") < (1 / 5)) or false
     end
 
     if success then
         local crits = tonumber(st.round_rainbow_crits) or 0
-        if crits < 2 then
+        if crits < 1 then
             st.round_rainbow_crits = crits + 1
-            apply_success(1, 2, 2, true)
+            apply_success(1, 1, 0, true)
             return "rainbow_success"
         else
             apply_success(0, 1, 0, false)

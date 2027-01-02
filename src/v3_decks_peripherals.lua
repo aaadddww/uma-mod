@@ -407,7 +407,7 @@ UmaX.register_global_calculator("v3_bloodline_engine", function(context)
         local c = context.other_card
         if c.seal and UmaX.is_spark_seal and UmaX.is_spark_seal(c.seal) then
             local star = UmaX.get_spark_star and UmaX.get_spark_star(c) or 1
-            return { chips = 10 * star, colour = G.C.UMAX.PINK }
+            return { chips = 1 * star, colour = G.C.UMAX.PINK }
         end
     end
 
@@ -498,26 +498,26 @@ function UmaX.get_tactic_scaling_stats(tactic_id, bounties)
     local b = math.max(0, math.floor(tonumber(bounties) or 0))
     if tactic_id == "front" then
         return {
-            retrig_cards = (b >= 5) and 2 or 1,
-            xmult = math.min(1.65, math.floor((1.35 + b * 0.035) * 100 + 0.5) / 100),
+            retrig_cards = (b >= 7) and 2 or 1,
+            xmult = math.min(1.18, math.floor((1.02 + b * 0.018) * 100 + 0.5) / 100),
             bounties = b,
         }
     elseif tactic_id == "pace" then
         return {
-            chips = 2 + math.min(3, math.floor(b / 3)),
-            mult = (b >= 8) and 1 or 0,
+            chips = 19 + math.min(15, b * 2),
+            mult = 3 + math.min(4, math.floor(b / 3)),
             bounties = b,
         }
     elseif tactic_id == "late" then
         return {
-            chips_per = 4 + math.min(4, math.floor(b / 2)),
-            xmult_per = math.min(0.03, math.floor((0.01 + b * 0.002) * 1000 + 0.5) / 1000),
+            chips_per = 9 + math.min(6, math.floor(b / 2)),
+            xmult_per = math.min(0.055, math.floor((0.02 + b * 0.004) * 1000 + 0.5) / 1000),
             bounties = b,
         }
     else
         return {
-            penult_xmult = 1.22,
-            final_xmult = math.min(2.20, math.floor((1.55 + b * 0.07) * 100 + 0.5) / 100),
+            penult_xmult = 1.15,
+            final_xmult = math.min(1.92, math.floor((1.40 + b * 0.06) * 100 + 0.5) / 100),
             bounties = b,
         }
     end
@@ -869,12 +869,18 @@ UmaX.register_global_calculator("v3_tactic_bounty_engine", function(context)
         end
     end
 
-    -- Pace Chaser: non-1st hands -> each scoring card gets scaling Chips & Mult
+    -- Pace Chaser: 1st hand gets steady warm-up bonus; subsequent hands get full scaling Chips & Mult
     if tactic == "pace" and context.individual and context.cardarea == G.play and context.other_card and not context.other_card.debuff then
         if not UmaX.is_first_hand() then
             return {
                 chips = stats.chips,
                 mult = stats.mult,
+                colour = G.C.UMAX.PACE,
+            }
+        else
+            return {
+                chips = math.max(8, math.floor(stats.chips * 0.65)),
+                mult = 2,
                 colour = G.C.UMAX.PACE,
             }
         end
@@ -890,8 +896,8 @@ UmaX.register_global_calculator("v3_tactic_bounty_engine", function(context)
                 }
             else
                 return {
-                    chips = 25,
-                    mult = 3,
+                    chips = 6,
+                    mult = 1,
                     colour = G.C.UMAX.CRIMSON,
                 }
             end
@@ -1101,9 +1107,8 @@ SMODS.Back({
                 local sk = ordered_seals[i] or UmaX.random_spark_seal("umax_bl_seal_" .. tostring(i))
                 UmaX.set_spark_seal(c, sk, 1)
                 c.ability = c.ability or {}
-                c.ability.perma_bonus = (tonumber(c.ability.perma_bonus) or 0) + 45
+                c.ability.perma_bonus = (tonumber(c.ability.perma_bonus) or 0) + 4
             end
-            UmaX.give_dollars(5)
             spawn_starter_consumable("uma_ccs", "c_uma_posterity", true)
             spawn_starter_consumable("uma_ccs", "c_uma_pedigree", true)
             UmaX.refresh_v3_shop_rates()

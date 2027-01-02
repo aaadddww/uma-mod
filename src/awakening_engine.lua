@@ -6,50 +6,50 @@ UmaX.AWAKENING_DEFS = {
     -- ========================================================================
     -- 4.1 Existing 18 Core Awakenings (umax_awakened 10x4: slots 0..17)
     -- ========================================================================
-    j_uma_teio = { id = "teio", base_req = 2, awake_atlas = "umax_awakened", awake_pos = { x = 0, y = 0 } },
-    j_uma_haru = { id = "haru", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 1, y = 0 } },
-    j_uma_bakushin = { id = "bakushin", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 2, y = 0 } },
+    j_uma_teio = { id = "teio", base_req = 5, awake_atlas = "umax_awakened", awake_pos = { x = 0, y = 0 } },
+    j_uma_haru = { id = "haru", base_req = 2, awake_atlas = "umax_awakened", awake_pos = { x = 1, y = 0 } },
+    j_uma_bakushin = { id = "bakushin", base_req = 7, awake_atlas = "umax_awakened", awake_pos = { x = 2, y = 0 } },
     j_uma_tamamo = { id = "tamamo", base_req = 1, awake_atlas = "umax_awakened", awake_pos = { x = 3, y = 0 } },
-    j_umax_suzuka = { id = "suzuka", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 4, y = 0 } },
+    j_umax_suzuka = { id = "suzuka", base_req = 7, awake_atlas = "umax_awakened", awake_pos = { x = 4, y = 0 } },
     j_umax_spe = { id = "spe", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 5, y = 0 } },
-    j_umax_falco = { id = "falco", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 6, y = 0 } },
-    j_umax_amazon = { id = "amazon", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 7, y = 0 } },
+    j_umax_falco = { id = "falco", base_req = 13, awake_atlas = "umax_awakened", awake_pos = { x = 6, y = 0 } },
+    j_umax_amazon = { id = "amazon", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 7, y = 0 } },
     j_uma_oguri = { id = "oguri", base_req = 5, awake_atlas = "umax_awakened", awake_pos = { x = 8, y = 0 } },
     j_uma_chiyono = { id = "chiyono", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 9, y = 0 } },
     j_uma_vodka = { id = "vodka", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 0, y = 1 } },
-    j_uma_bourbon = { id = "bourbon", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 1, y = 1 } },
+    j_uma_bourbon = { id = "bourbon", base_req = 8, awake_atlas = "umax_awakened", awake_pos = { x = 1, y = 1 } },
     j_uma_doto = { id = "doto", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 2, y = 1 } },
     j_uma_goldship = { id = "goldship", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 3, y = 1 } },
-    j_uma_seek = { id = "seek", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 4, y = 1 } },
-    j_umax_grass = { id = "grass", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 5, y = 1 } },
-    j_umax_mcqueen = { id = "mcqueen", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 6, y = 1 } },
+    j_uma_seek = { id = "seek", base_req = 6, awake_atlas = "umax_awakened", awake_pos = { x = 4, y = 1 } },
+    j_umax_grass = { id = "grass", base_req = 7, awake_atlas = "umax_awakened", awake_pos = { x = 5, y = 1 } },
+    j_umax_mcqueen = { id = "mcqueen", base_req = 2, awake_atlas = "umax_awakened", awake_pos = { x = 6, y = 1 } },
     j_umax_taishin = { id = "taishin", base_req = 2, awake_atlas = "umax_awakened", awake_pos = { x = 7, y = 1 } },
 
     -- ========================================================================
     -- 4.2 New 22 V2 Awakenings (umax_awakened 10x4: slots 18..39)
     -- ========================================================================
-    j_umax_acute = { id = "acute", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 8, y = 1 } },
-    j_umax_condor = { id = "condor", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 9, y = 1 } },
+    j_umax_acute = { id = "acute", base_req = 8, awake_atlas = "umax_awakened", awake_pos = { x = 8, y = 1 } },
+    j_umax_condor = { id = "condor", base_req = 6, awake_atlas = "umax_awakened", awake_pos = { x = 9, y = 1 } },
     j_umax_kawakami = { id = "kawakami", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 0, y = 2 } },
     j_umax_kinghalo = { id = "kinghalo", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 1, y = 2 } },
-    j_umax_machan = { id = "machan", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 2, y = 2 } },
-    j_umax_ines = { id = "ines", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 3, y = 2 } },
-    j_umax_ticket = { id = "ticket", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 4, y = 2 } },
+    j_umax_machan = { id = "machan", base_req = 2, awake_atlas = "umax_awakened", awake_pos = { x = 2, y = 2 } },
+    j_umax_ines = { id = "ines", base_req = 8, awake_atlas = "umax_awakened", awake_pos = { x = 3, y = 2 } },
+    j_umax_ticket = { id = "ticket", base_req = 8, awake_atlas = "umax_awakened", awake_pos = { x = 4, y = 2 } },
     j_umax_rice = { id = "rice", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 5, y = 2 } },
     j_umax_miracle = { id = "miracle", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 6, y = 2 } },
     j_umax_verxina = { id = "verxina", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 7, y = 2 } },
-    j_umax_diamond = { id = "diamond", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 8, y = 2 } },
-    j_umax_tsuyoshi = { id = "tsuyoshi", base_req = 2, awake_atlas = "umax_awakened", awake_pos = { x = 9, y = 2 } },
-    j_umax_staygold = { id = "staygold", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 0, y = 3 } },
+    j_umax_diamond = { id = "diamond", base_req = 8, awake_atlas = "umax_awakened", awake_pos = { x = 8, y = 2 } },
+    j_umax_tsuyoshi = { id = "tsuyoshi", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 9, y = 2 } },
+    j_umax_staygold = { id = "staygold", base_req = 2, awake_atlas = "umax_awakened", awake_pos = { x = 0, y = 3 } },
     j_umax_windy = { id = "windy", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 1, y = 3 } },
-    j_umax_flash = { id = "flash", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 2, y = 3 } },
+    j_umax_flash = { id = "flash", base_req = 6, awake_atlas = "umax_awakened", awake_pos = { x = 2, y = 3 } },
     j_umax_pocket = { id = "pocket", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 3, y = 3 } },
-    j_umax_ntr = { id = "ntr", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 4, y = 3 } },
-    j_umax_robroy = { id = "robroy", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 5, y = 3 } },
+    j_umax_ntr = { id = "ntr", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 4, y = 3 } },
+    j_umax_robroy = { id = "robroy", base_req = 2, awake_atlas = "umax_awakened", awake_pos = { x = 5, y = 3 } },
     j_umax_sounds = { id = "sounds", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 6, y = 3 } },
     j_umax_dantsu = { id = "dantsu", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 7, y = 3 } },
     j_umax_kraft = { id = "kraft", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 8, y = 3 } },
-    j_umax_buena = { id = "buena", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 9, y = 3 } },
+    j_umax_buena = { id = "buena", base_req = 8, awake_atlas = "umax_awakened", awake_pos = { x = 9, y = 3 } },
 }
 
 -- On-awaken one-time state mutations (all idempotent and primitive)
@@ -718,7 +718,7 @@ wrap_awakening_center("j_umax_spe", function(self, card, context, orig_calc)
         if UmaX.is_highest_level_hand(context.scoring_name) then
             local h = G and G.GAME and G.GAME.hands and G.GAME.hands[context.scoring_name]
             local lvl = (h and tonumber(h.level)) or 1
-            res = merge_calc_res(res, { xmult = 1 + lvl * 0.1, colour = G.C.UMAX.AWAKE })
+            res = merge_calc_res(res, { xmult = 1 + math.min(10, lvl) * 0.06, colour = G.C.UMAX.AWAKE })
         end
     end
 
@@ -737,7 +737,7 @@ wrap_awakening_center("j_umax_falco", function(self, card, context, orig_calc)
 
     if UmaX.is_awakened(card) and context.individual and context.cardarea == G.play and context.other_card and not context.other_card.debuff then
         if UmaX.has_enhancement(context.other_card, "m_uma_dirt") then
-            res = merge_calc_res(res, { xmult = 1.2, colour = G.C.UMAX.AWAKE })
+            res = merge_calc_res(res, { xmult = 1.06, colour = G.C.UMAX.AWAKE })
         end
     end
 
@@ -812,6 +812,8 @@ wrap_awakening_center("j_umax_amazon", function(self, card, context, orig_calc)
                 UmaX.advance_awakening(card, big_mossy, true)
             elseif UmaX.count_deck_enhancement("m_uma_mossy") > 0 then
                 UmaX.advance_awakening(card, 1)
+            elseif G and G.GAME and G.GAME.round_resets and (G.GAME.round_resets.ante or 1) >= 2 then
+                UmaX.advance_awakening_once_per_round(card, 1)
             end
         end
     end
@@ -1511,7 +1513,14 @@ wrap_awakening_center("j_umax_ntr", function(self, card, context, orig_calc)
     if not UmaX.is_awakened(card) and context.after and context.scoring_hand and not context.blueprint and not context.retrigger_joker then
         local is_straight = (context.poker_hands and next(context.poker_hands["Straight"] or {}) ~= nil)
             or context.scoring_name == "Straight" or context.scoring_name == "Straight Flush" or context.scoring_name == "Royal Flush"
+        local distinct_r, rseen = 0, {}
+        for _, c in ipairs(context.scoring_hand) do
+            local id = UmaX.get_card_rank_id(c)
+            if id and not rseen[id] then rseen[id] = true; distinct_r = distinct_r + 1 end
+        end
         if is_straight then
+            UmaX.advance_awakening_once_per_round(card, 2)
+        elseif distinct_r >= 4 then
             UmaX.advance_awakening_once_per_round(card, 1)
         end
     end
@@ -1555,7 +1564,7 @@ wrap_awakening_center("j_umax_sounds", function(self, card, context, orig_calc)
         end
         local src_rc, src_sc = count_rs(context.scoring_hand)
         local full_rc, full_sc = count_rs(context.full_hand)
-        if (src_rc >= 4 and src_sc >= 3) or (full_rc >= 4 and full_sc >= 4) then
+        if (src_rc >= 2 and src_sc >= 2) or (full_sc >= 3) then
             UmaX.advance_awakening_once_per_round(card, 1)
         end
     end

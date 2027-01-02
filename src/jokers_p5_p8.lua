@@ -296,7 +296,7 @@ reg_v2_joker({
     cost = 8,
     pos = p_pos(39),
     blueprint_compat = true,
-    config = { extra = { xmult_per = 1.22, race = { r1 = 8, r2 = 4, r3 = 4, rt = 16 } } },
+    config = { extra = { xmult_per = 1.08, race = { r1 = 8, r2 = 4, r3 = 4, rt = 16 } } },
     add_to_deck = function(self, card, from_debuff)
         if G and G.GAME then
             G.GAME.uma_placing_req = (G.GAME.uma_placing_req or 0) + 1
@@ -319,7 +319,7 @@ reg_v2_joker({
             end
         end
         UmaX.add_race_stats_tooltip(info_queue, card, self.config.extra.race)
-        return { vars = { extra.xmult_per or 1.22, cnt } }
+        return { vars = { extra.xmult_per or 1.08, cnt } }
     end,
     calculate = function(self, card, context)
         if not (card and card.ability and card.ability.extra and context) then return end
@@ -332,7 +332,7 @@ reg_v2_joker({
                 if ratio ~= nil and ratio >= 0.75 then cnt = cnt + 1 end
             end
             if cnt > 0 then
-                return { xmult = (extra.xmult_per or 1.22) ^ cnt, colour = G.C.UMAX.END }
+                return { xmult = (extra.xmult_per or 1.08) ^ cnt, colour = G.C.UMAX.END }
             end
         end
 
@@ -533,7 +533,7 @@ reg_v2_joker({
     cost = 5,
     pos = p_pos(43),
     blueprint_compat = true,
-    config = { extra = { dollars_per = 2, max_tiers = 4, xmult = 1, race = { r1 = 6, r2 = 3, r3 = 7, rt = 27 } } },
+    config = { extra = { dollars_per = 1, max_tiers = 3, xmult = 1, race = { r1 = 6, r2 = 3, r3 = 7, rt = 27 } } },
     loc_vars = function(self, info_queue, card)
         local extra = (card and card.ability and card.ability.extra) or self.config.extra
         UmaX.add_race_stats_tooltip(info_queue, card, self.config.extra.race)
@@ -570,9 +570,9 @@ reg_v2_joker({
                 local pay = tiers * (extra.dollars_per or 2)
                 if pay > 0 then UmaX.give_dollars(pay) end
                 if extra.umax_awakened then
-                    local x_steps = math.min(5, math.floor(over_ratio / 0.5))
+                    local x_steps = math.min(2, math.floor(over_ratio / 0.5))
                     if x_steps > 0 then
-                        extra.xmult = math.floor(((extra.xmult or 1) + x_steps * 0.2) * 100 + 0.5) / 100
+                        extra.xmult = math.min(2.4, math.floor(((extra.xmult or 1) + x_steps * 0.1) * 100 + 0.5) / 100)
                     end
                 end
                 if pay > 0 then return { message = "$" .. tostring(pay), colour = G.C.MONEY } end
@@ -785,11 +785,11 @@ reg_v2_joker({
     cost = 20,
     pos = p_pos(48),
     blueprint_compat = true,
-    config = { extra = { xmult = 1.25, xmult_gain = 0.25, blind_boost = 50, race = { r1 = 12, r2 = 3, r3 = 1, rt = 21 } } },
+    config = { extra = { xmult = 1.0, xmult_gain = 0.03, blind_boost = 50, race = { r1 = 12, r2 = 3, r3 = 1, rt = 21 } } },
     loc_vars = function(self, info_queue, card)
         local extra = (card and card.ability and card.ability.extra) or self.config.extra
         UmaX.add_race_stats_tooltip(info_queue, card, self.config.extra.race)
-        return { vars = { extra.blind_boost or 50, extra.xmult_gain or 0.25, extra.xmult or 1.25 } }
+        return { vars = { extra.blind_boost or 50, extra.xmult_gain or 0.03, extra.xmult or 1.0 } }
     end,
     calculate = function(self, card, context)
         if not (card and card.ability and card.ability.extra and context) then return end
@@ -803,11 +803,11 @@ reg_v2_joker({
         end
 
         if context.joker_main then
-            return { xmult = extra.xmult or 1.25, colour = G.C.UMAX.CRIMSON }
+            return { xmult = extra.xmult or 1.0, colour = G.C.UMAX.CRIMSON }
         end
 
         if UmaX.is_end_of_round_main(context) and not context.blueprint and not context.retrigger_joker then
-            extra.xmult = (extra.xmult or 1.25) + (extra.xmult_gain or 0.25)
+            extra.xmult = (extra.xmult or 1.0) + (extra.xmult_gain or 0.03)
             return { message = localize({ type = "variable", key = "a_xmult", vars = { extra.xmult } }), colour = G.C.UMAX.CRIMSON }
         end
 
@@ -1146,6 +1146,7 @@ reg_v2_joker({
                     return { xmult = (extra.xmult_per_gap or 1.25) ^ gaps, colour = G.C.UMAX.GOLD_PEARL }
                 end
             end
+            return { chips = 30, mult = 5, colour = G.C.UMAX.GOLD_PEARL }
         end
     end,
 })
@@ -1199,6 +1200,7 @@ reg_v2_joker({
             if diff and diff >= (extra.min_diff or 8) then
                 return { xmult = extra.xmult or 2.25, colour = G.C.UMAX.CRIMSON }
             end
+            return { chips = 25, mult = 4, colour = G.C.UMAX.CRIMSON }
         end
     end,
 })
@@ -1244,6 +1246,8 @@ reg_v2_joker({
                 xmult = (extra.xmult_step or 1.35) ^ chain,
                 colour = G.C.UMAX.PINK,
             }
+        elseif context.joker_main then
+            return { chips = 35, mult = 6, colour = G.C.UMAX.PINK }
         end
     end,
 })
@@ -1434,6 +1438,10 @@ reg_v2_joker({
         if not (card and card.ability and card.ability.extra and context) then return end
         local extra = card.ability.extra
 
+        if context.joker_main then
+            return { chips = 35, mult = 6, colour = G.C.CHIPS }
+        end
+
         if context.after and context.scoring_hand and #context.scoring_hand > 0 and not context.blueprint and not context.retrigger_joker then
             local last_c = context.scoring_hand[#context.scoring_hand]
             pandora_last_scoring_card[card] = last_c
@@ -1566,6 +1574,7 @@ reg_v2_joker({
             if used > 0 then
                 return { xmult = (extra.xmult_per or 1.25) ^ used, colour = G.C.UMAX.GOLD_PEARL }
             end
+            return { chips = 38, mult = 7, colour = G.C.UMAX.GOLD_PEARL }
         end
     end,
 })

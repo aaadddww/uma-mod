@@ -1,8 +1,11 @@
 -- UmaSeasonExpanded V5: 165/165 Full-Roster Awakened SSR Media Module
--- 1. 161 Character-Tailored Official Cygames CV Awakening Voices (+ universal sparkle chime fallback) via SMODS.Sound
--- 2. 165 Animated Awakened SSR Cards (17 strip atlases x 10 cards x 16 frames @ 10 FPS) via O(1) Sprite viewport animation
--- 3. In-game SMODS config tab toggles (Pure Uma Pool / Awakening Voices / Animated SSR)
--- Strictly non-destructive, zero GC frame updates, zero G.GAME serialization pollution, headless-test safe.
+-- 1. 161 Character-Tailored Official Cygames CV Awakening Voices (+ universal sparkle chime fallback)
+--    Loaded LAZILY on demand to keep Balatro's LuaJIT 2.0.5 low-memory footprint minimal at boot.
+-- 2. 165 Animated Awakened SSR Cards (17 strip atlases x 10 cards x 16 frames @ 10 FPS)
+--    Loaded LAZILY on demand via O(1) Sprite viewport animation (saves ~685 MB RAM+VRAM at boot).
+-- 3. Automatic post-inject CPU ImageData release + GC before init_localization to prevent
+--    r2modman / Steam Overlay LuaJIT 2.0.5 "not enough memory" startup crashes!
+-- 4. In-game SMODS config tab toggles (Pure Uma Pool / Awakening Voices / Animated SSR).
 
 UmaX = UmaX or {}
 UmaX.ANIM_SSR_FRAMES = 16
@@ -10,22 +13,124 @@ UmaX.ANIM_SSR_FPS = 10
 
 -- Weak-keyed runtime animation tracker (NEVER serialized into save files)
 local anim_runtime_cache = setmetatable({}, { __mode = "k" })
+local anim_load_failed = {}
+local loaded_cv_sounds = {}
+local UMAX_MOD_PATH = (SMODS and SMODS.current_mod and SMODS.current_mod.path) or nil
+
+local function get_umax_mod_path()
+    return UMAX_MOD_PATH
+        or (SMODS and SMODS.Mods and SMODS.Mods.UmaSeasonExpanded and SMODS.Mods.UmaSeasonExpanded.path)
+        or nil
+end
 
 -- ============================================================================
--- 1. Animated SSR Atlases (17 atlases: umax_awakened_anim_0..16, each 16x10 tiles)
+-- 0. LuaJIT 2.0.5 Low-Memory Shield (Fixes r2modman / Steam launcher OOM!)
+--    Steamodded retains CPU-side `atlas.image_data` (~135+ MB) forever after
+--    uploading `atlas.image` to GPU, even though nothing reads `image_data`
+--    again. Under Steam Overlay pre-injection, that exhausts LuaJIT 2.0.5's
+--    lower-2GB virtual address space right during init_localization / STR_UNPACK.
+-- ============================================================================
+function UmaX.free_redundant_atlas_image_data()
+    if not (G and G.ASSET_ATLAS) then return 0 end
+    local freed = 0
+    for _, atlas in pairs(G.ASSET_ATLAS) do
+        if type(atlas) == "table" and atlas.image and atlas.image_data then
+            if type(atlas.image_data.release) == "function" then
+                pcall(atlas.image_data.release, atlas.image_data)
+            end
+            atlas.image_data = nil
+            freed = freed + 1
+        end
+    end
+    collectgarbage("collect")
+    return freed
+end
+
+if type(init_localization) == "function" and not UmaX._init_loc_mem_hooked then
+    UmaX._init_loc_mem_hooked = true
+    local prev_init_loc = init_localization
+    function init_localization(...)
+        pcall(UmaX.free_redundant_atlas_image_data)
+        local ret = prev_init_loc(...)
+        collectgarbage("collect")
+        return ret
+    end
+end
+
+-- ============================================================================
+-- 1. Lazy-Loaded Animated SSR Atlases (17 atlases: umax_awakened_anim_0..16, each 16x10 tiles)
 --    Mapping: def.awake_pos = { x = 0..9, y = 0..16 }
 --             -> atlas = "umax_awakened_anim_" .. y, row = x, col = frame (0..15)
 -- ============================================================================
-if SMODS and SMODS.Atlas then
-    for grp = 0, 16 do
-        SMODS.Atlas({
-            key = "umax_awakened_anim_" .. tostring(grp),
-            prefix_config = { key = false },
-            path = "umax_awakened_anim_" .. tostring(grp) .. ".png",
+function UmaX.get_or_load_awakened_anim_atlas(grp)
+    grp = tonumber(grp)
+    if not grp or grp < 0 or grp > 16 then return nil end
+    local akey = "umax_awakened_anim_" .. tostring(grp)
+    if G and G.ASSET_ATLAS and G.ASSET_ATLAS[akey] then
+        return G.ASSET_ATLAS[akey]
+    end
+    if SMODS and type(SMODS.get_atlas) == "function" then
+        local existing = SMODS.get_atlas(akey)
+        if existing then return existing end
+    end
+    if anim_load_failed[grp] then return nil end
+    if not (love and love.graphics and love.graphics.newImage and NFS and G and G.ASSET_ATLAS) then
+        return nil
+    end
+
+    local mod_path = get_umax_mod_path()
+    if not mod_path then
+        anim_load_failed[grp] = true
+        return nil
+    end
+
+    local scale = (G.SETTINGS and G.SETTINGS.GRAPHICS and G.SETTINGS.GRAPHICS.texture_scaling) or 2
+    if scale ~= 1 and scale ~= 2 then scale = 2 end
+    local fname = akey .. ".png"
+
+    local ok, atlas_obj = pcall(function()
+        local file_data = nil
+        local used_scale = scale
+        for _, sc in ipairs({ scale, 3 - scale }) do
+            local rel = mod_path .. "assets/" .. tostring(sc) .. "x/" .. fname
+            local full = (NFS.getNormalizedPath and NFS.getNormalizedPath(rel)) or rel
+            local fd = NFS.newFileData and NFS.newFileData(full) or nil
+            if fd then
+                file_data = fd
+                used_scale = sc
+                break
+            end
+        end
+        if not file_data then return nil end
+
+        local img = love.graphics.newImage(file_data, { mipmaps = true, dpiscale = used_scale })
+        if type(file_data.release) == "function" then
+            pcall(file_data.release, file_data)
+        end
+        if SMODS and SMODS.config and SMODS.config.graphics_mipmap_level_options and SMODS.config.graphics_mipmap_level then
+            local ml = SMODS.config.graphics_mipmap_level_options[SMODS.config.graphics_mipmap_level]
+            if ml and ml > 0 and img.setMipmapFilter then
+                pcall(img.setMipmapFilter, img, "linear", ml)
+            end
+        end
+        return {
+            name = akey,
+            key = akey,
+            image = img,
             px = 71,
             py = 95,
-        })
+            type = 0,
+            columns = img:getWidth() / 71,
+            rows = img:getHeight() / 95,
+        }
+    end)
+
+    if ok and atlas_obj and atlas_obj.image then
+        G.ASSET_ATLAS[akey] = atlas_obj
+        return atlas_obj
     end
+    anim_load_failed[grp] = true
+    return nil
 end
 
 function UmaX.get_awakened_anim_spec(card_or_key)
@@ -34,6 +139,7 @@ function UmaX.get_awakened_anim_spec(card_or_key)
     local grp = tonumber(def.awake_pos.y) or 0
     local row = tonumber(def.awake_pos.x) or 0
     return {
+        grp = grp,
         atlas_key = "umax_awakened_anim_" .. tostring(grp),
         row = row,
         frames = UmaX.ANIM_SSR_FRAMES,
@@ -48,15 +154,31 @@ function UmaX.is_awakened_anim_atlas_obj(atlas_obj, def)
 end
 
 -- ============================================================================
--- 2. 161 Official Cygames CV Awakening Voices (assets/sounds/awake_*.ogg)
---    4 Cinderella Gray manga-only characters cleanly fall back to awake_chime.ogg
+-- 2. 161 Official Cygames CV Awakening Voices (LAZY-LOADED on first awakening!)
+--    Only umax_awake_chime is registered eagerly at boot; character CV .ogg files
+--    are pushed to G.SOUND_MANAGER.channel on first play -> 0 boot memory overhead.
 -- ============================================================================
 UmaX.AWAKENING_VOICE_KEYS = {}
 UmaX.AWAKENING_CHIME_ONLY_IDS = {
+    -- Manga-only / NPC / Three Goddesses / Historic figures without umamusume.jp CV pages
     norn = true,
     obey = true,
     mini = true,
     belno = true,
+    casino = true,
+    meek = true,
+    glasse = true,
+    cocon = true,
+    rigantona = true,
+    sonon = true,
+    sugarlights = true,
+    saintlite = true,
+    speedsymboli = true,
+    venus = true,
+    godolphin = true,
+    byerley = true,
+    haiseiko = true,
+    darley = true,
 }
 
 if SMODS and SMODS.Sound then
@@ -67,24 +189,52 @@ if SMODS and SMODS.Sound then
         volume = 0.85,
         pitch = 1.0,
     })
+end
 
-    for jkey, def in pairs(UmaX.AWAKENING_DEFS or {}) do
-        if def and type(def.id) == "string" and def.id ~= "" then
-            if UmaX.AWAKENING_CHIME_ONLY_IDS[def.id] then
-                UmaX.AWAKENING_VOICE_KEYS[jkey] = "umax_awake_chime"
-            else
-                local skey = "umax_awake_" .. def.id
-                UmaX.AWAKENING_VOICE_KEYS[jkey] = skey
-                SMODS.Sound({
-                    key = skey,
-                    prefix_config = { key = false },
-                    path = "awake_" .. def.id .. ".ogg",
-                    volume = 0.90,
-                    pitch = 1.0,
-                })
-            end
+for jkey, def in pairs(UmaX.AWAKENING_DEFS or {}) do
+    if def and type(def.id) == "string" and def.id ~= "" then
+        if UmaX.AWAKENING_CHIME_ONLY_IDS[def.id] then
+            UmaX.AWAKENING_VOICE_KEYS[jkey] = "umax_awake_chime"
+        else
+            UmaX.AWAKENING_VOICE_KEYS[jkey] = "umax_awake_" .. def.id
         end
     end
+end
+
+local function ensure_cv_sound_loaded(sound_code, uma_id)
+    if loaded_cv_sounds[sound_code] then return true end
+    if SMODS and SMODS.Sounds and SMODS.Sounds[sound_code] then
+        loaded_cv_sounds[sound_code] = true
+        return true
+    end
+    if not (uma_id and NFS and G and G.SOUND_MANAGER and G.SOUND_MANAGER.channel) then
+        return false
+    end
+    local mod_path = get_umax_mod_path()
+    if not mod_path then return false end
+    local ok, loaded = pcall(function()
+        local rel = mod_path .. "assets/sounds/awake_" .. tostring(uma_id) .. ".ogg"
+        local full = (NFS.getNormalizedPath and NFS.getNormalizedPath(rel)) or rel
+        local data = NFS.read("data", full)
+        if not data then return false end
+        G.SOUND_MANAGER.channel:push({
+            type = "sound_source",
+            sound_code = sound_code,
+            data = data,
+            should_stream = false,
+            per = 1.0,
+            vol = 0.90,
+        })
+        if SMODS and SMODS.Sounds then
+            SMODS.Sounds[sound_code] = SMODS.Sounds[sound_code] or { sound_code = sound_code, key = sound_code }
+        end
+        return true
+    end)
+    if ok and loaded then
+        loaded_cv_sounds[sound_code] = true
+        return true
+    end
+    return false
 end
 
 function UmaX.play_awakening_voice(card_or_key)
@@ -97,7 +247,10 @@ function UmaX.play_awakening_voice(card_or_key)
     local def = UmaX.get_awakening_def and UmaX.get_awakening_def(card_or_key) or nil
     local sound_code = "umax_awake_chime"
     if def and def.id and not UmaX.AWAKENING_CHIME_ONLY_IDS[def.id] then
-        sound_code = "umax_awake_" .. def.id
+        local target_code = "umax_awake_" .. def.id
+        if ensure_cv_sound_loaded(target_code, def.id) then
+            sound_code = target_code
+        end
     end
     if SMODS and SMODS.Sounds and not SMODS.Sounds[sound_code] then
         if SMODS.Sounds["umax_awake_chime"] then
@@ -136,7 +289,8 @@ function UmaX.step_awakened_card_animation(card, dt)
         return false
     end
 
-    local anim_atlas = (G and G.ASSET_ATLAS and G.ASSET_ATLAS[spec.atlas_key])
+    local anim_atlas = UmaX.get_or_load_awakened_anim_atlas(spec.grp)
+        or (G and G.ASSET_ATLAS and G.ASSET_ATLAS[spec.atlas_key])
         or (SMODS and type(SMODS.get_atlas) == "function" and SMODS.get_atlas(spec.atlas_key))
         or nil
     -- Only engage animated strip when real image texture is loaded (or in explicit animation unit test)
@@ -205,7 +359,7 @@ function UmaX.step_awakened_card_animation(card, dt)
     return true
 end
 
--- Attach non-destructive center.update wrappers for all 40 awakenable Umamusume
+-- Attach non-destructive center.update wrappers for all 165 awakenable Umamusume
 function UmaX.install_awakened_anim_wrappers()
     local wrapped = 0
     for key, _ in pairs(UmaX.AWAKENING_DEFS or {}) do
@@ -230,6 +384,7 @@ end
 UmaX.install_awakened_anim_wrappers()
 if UmaX.register_post_inject then
     UmaX.register_post_inject("awakened_anim_ssr_165", UmaX.install_awakened_anim_wrappers)
+    UmaX.register_post_inject("free_redundant_atlas_image_data", UmaX.free_redundant_atlas_image_data)
 end
 
 -- Refresh all currently owned awakened jokers immediately when toggling style in-game

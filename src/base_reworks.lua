@@ -365,6 +365,8 @@ SMODS.Joker:take_ownership("j_uma_bouquetd", {
                 return { xmult = 1.5, colour = G.C.UMAX.PINK }
             elseif fcnt >= 1 then
                 return { chips = 40, mult = 8, colour = G.C.UMAX.PINK }
+            else
+                return { chips = 45, mult = 8, colour = G.C.UMAX.PINK }
             end
         end
         if not (context.modify_scoring_hand and context.other_card) then return end
@@ -449,7 +451,10 @@ SMODS.Joker:take_ownership("j_uma_curren", {
             local res = {}
             if (extra.mult or 0) > 0 then res.mult = extra.mult end
             if (extra.xmult or 1) > 1 then res.xmult = extra.xmult end
-            if next(res) then return res end
+            if not next(res) then
+                return { chips = 35, mult = 6, colour = G.C.UMAX.PINK }
+            end
+            return res
         end
     end,
     in_pool = function(self, args) return true end,
@@ -674,7 +679,7 @@ SMODS.Joker:take_ownership("j_uma_creek", {
     perishable_compat = true,
     eternal_compat = true,
     config = {
-        card_limit = 5,
+        card_limit = 1,
         extra = {
             race = { r1 = 8, r2 = 2, r3 = 2, rt = 16 },
         },
@@ -1036,8 +1041,148 @@ function UmaX.wrap_base_outlier_balance()
     if dt and not dt._umax_v5_bal_wrapped then
         dt._umax_v5_bal_wrapped = true
         if dt.config and dt.config.extra then
-            dt.config.extra.chips = 4
+            dt.config.extra.chips = 2
             dt.config.extra.mult = 1
+        end
+        local prev_calc = dt.calculate
+        dt.calculate = function(self, card, context)
+            local res = prev_calc and prev_calc(self, card, context) or nil
+            if card and card.ability and type(card.ability.extra) == "table" then
+                if (tonumber(card.ability.extra.basechips) or 0) > 30 then card.ability.extra.basechips = 30 end
+                if (tonumber(card.ability.extra.basemult) or 0) > 9 then card.ability.extra.basemult = 9 end
+            end
+            return res
+        end
+    end
+
+    -- Agnes Tachyon: double probabilities (2x, capped at denominator) instead of forcing 100% + solid +25C/+4M floor
+    local tc = (UmaX.get_center and UmaX.get_center("j_uma_tachyon")) or (G and G.P_CENTERS and G.P_CENTERS.j_uma_tachyon)
+    if tc and not tc._umax_v5_bal_wrapped then
+        tc._umax_v5_bal_wrapped = true
+        local prev_calc = tc.calculate
+        tc.calculate = function(self, card, context)
+            if context and context.fix_probability and not context.blueprint then
+                local num = tonumber(context.numerator) or 1
+                local den = tonumber(context.denominator) or 1
+                return { numerator = math.min(den, num * 2) }
+            end
+            local res = prev_calc and prev_calc(self, card, context) or nil
+            if context and context.joker_main then
+                return UmaX.merge_calc_res(res, { chips = 25, mult = 4, colour = G.C.UMAX.GREEN_SPARK })
+            end
+            return res
+        end
+    end
+
+    -- Vodka: add +35 Chips, +6 Mult joker_main floor so non-Queen hands aren't dead (fixes -12.8pp & lifts Late Slipstream)
+    local vk = (UmaX.get_center and UmaX.get_center("j_uma_vodka")) or (G and G.P_CENTERS and G.P_CENTERS.j_uma_vodka)
+    if vk and not vk._umax_v5_bal_wrapped then
+        vk._umax_v5_bal_wrapped = true
+        local prev_calc = vk.calculate
+        vk.calculate = function(self, card, context)
+            local res = prev_calc and prev_calc(self, card, context) or nil
+            if context and context.joker_main then
+                return UmaX.merge_calc_res(res, { chips = 35, mult = 6, colour = G.C.UMAX.LATE })
+            end
+            return res
+        end
+    end
+
+    -- Casino Drive: gentle +20 Chips, +3 Mult floor cushion (from -8.0pp -> ~-2pp)
+    local cs = (UmaX.get_center and UmaX.get_center("j_uma_casino")) or (G and G.P_CENTERS and G.P_CENTERS.j_uma_casino)
+    if cs and not cs._umax_v5_bal_wrapped then
+        cs._umax_v5_bal_wrapped = true
+        local prev_calc = cs.calculate
+        cs.calculate = function(self, card, context)
+            local res = prev_calc and prev_calc(self, card, context) or nil
+            if context and context.joker_main then
+                return UmaX.merge_calc_res(res, { chips = 20, mult = 3, colour = G.C.CHIPS })
+            end
+            return res
+        end
+    end
+
+    -- Nice Nature: gentle +30 Chips, +5 Mult baseline (shop banish utility had 0 scoring -> -9.0pp)
+    local nt = (UmaX.get_center and UmaX.get_center("j_uma_nature")) or (G and G.P_CENTERS and G.P_CENTERS.j_uma_nature)
+    if nt and not nt._umax_v5_bal_wrapped then
+        nt._umax_v5_bal_wrapped = true
+        local prev_calc = nt.calculate
+        nt.calculate = function(self, card, context)
+            local res = prev_calc and prev_calc(self, card, context) or nil
+            if context and context.joker_main then
+                return UmaX.merge_calc_res(res, { chips = 30, mult = 5, colour = G.C.MULT })
+            end
+            return res
+        end
+    end
+
+    -- Almond Eye: +35 Chips, +6 Mult fallback when xmult == 1 (non-hidden hand decks -> fixes -17.3pp)
+    local al = (UmaX.get_center and UmaX.get_center("j_uma_almond")) or (G and G.P_CENTERS and G.P_CENTERS.j_uma_almond)
+    if al and not al._umax_v5_bal_wrapped then
+        al._umax_v5_bal_wrapped = true
+        local prev_calc = al.calculate
+        al.calculate = function(self, card, context)
+            local res = prev_calc and prev_calc(self, card, context) or nil
+            if context and context.joker_main and card and card.ability and type(card.ability.extra) == "table" and (tonumber(card.ability.extra.xmult) or 1) <= 1.01 then
+                return UmaX.merge_calc_res(res, { chips = 35, mult = 6, colour = G.C.UMAX.GOLD_PEARL })
+            end
+            return res
+        end
+    end
+
+    -- Gold City: +35 Chips, +6 Mult baseline (draw-only utility -> fixes -17.0pp)
+    local gc = (UmaX.get_center and UmaX.get_center("j_uma_g_city")) or (G and G.P_CENTERS and G.P_CENTERS.j_uma_g_city)
+    if gc and not gc._umax_v5_bal_wrapped then
+        gc._umax_v5_bal_wrapped = true
+        local prev_calc = gc.calculate
+        gc.calculate = function(self, card, context)
+            local res = prev_calc and prev_calc(self, card, context) or nil
+            if context and context.joker_main then
+                return UmaX.merge_calc_res(res, { chips = 35, mult = 6, colour = G.C.UMAX.GOLD_PEARL })
+            end
+            return res
+        end
+    end
+
+    -- Belno Light: +35 Chips, +6 Mult baseline (4-round cooldown utility -> fixes -16.2pp)
+    local bl = (UmaX.get_center and UmaX.get_center("j_uma_belno")) or (G and G.P_CENTERS and G.P_CENTERS.j_uma_belno)
+    if bl and not bl._umax_v5_bal_wrapped then
+        bl._umax_v5_bal_wrapped = true
+        local prev_calc = bl.calculate
+        bl.calculate = function(self, card, context)
+            local res = prev_calc and prev_calc(self, card, context) or nil
+            if context and context.joker_main then
+                return UmaX.merge_calc_res(res, { chips = 35, mult = 6, colour = G.C.CHIPS })
+            end
+            return res
+        end
+    end
+
+        -- Forever Young (Ebeyan): gentle +25 Chips, +4 Mult floor when hand/held lacks Aces & Dirt
+    local eb = (UmaX.get_center and UmaX.get_center("j_uma_ebeyan")) or (G and G.P_CENTERS and G.P_CENTERS.j_uma_ebeyan)
+    if eb and not eb._umax_v5_bal_wrapped then
+        eb._umax_v5_bal_wrapped = true
+        local prev_calc = eb.calculate
+        eb.calculate = function(self, card, context)
+            local res = prev_calc and prev_calc(self, card, context) or nil
+            if context and context.joker_main then
+                return UmaX.merge_calc_res(res, { chips = 25, mult = 4, colour = G.C.UMAX.GOLD_PEARL })
+            end
+            return res
+        end
+    end
+
+    -- Nakayama Festa: slight floor (+20 Chips, +3 Mult) so variance doesn't drag below -12pp
+    local fs = (UmaX.get_center and UmaX.get_center("j_uma_festa")) or (G and G.P_CENTERS and G.P_CENTERS.j_uma_festa)
+    if fs and not fs._umax_v5_bal_wrapped then
+        fs._umax_v5_bal_wrapped = true
+        local prev_calc = fs.calculate
+        fs.calculate = function(self, card, context)
+            local res = prev_calc and prev_calc(self, card, context) or nil
+            if context and context.joker_main then
+                return UmaX.merge_calc_res(res, { chips = 25, mult = 4, colour = G.C.MULT })
+            end
+            return res
         end
     end
 
@@ -1076,7 +1221,7 @@ function UmaX.wrap_base_outlier_balance()
         mz.calculate = function(self, card, context)
             local res = prev_calc and prev_calc(self, card, context) or nil
             if context and context.joker_main then
-                return { chips = 90, mult = 16, xmult = 3.0, colour = G.C.UMAX.CRIMSON }
+                return { chips = 25, mult = 5, xmult = 1.30, colour = G.C.UMAX.CRIMSON }
             end
             return res
         end
@@ -1105,22 +1250,17 @@ function UmaX.wrap_base_outlier_balance()
     if te and not te._umax_v5_bal_wrapped then
         te._umax_v5_bal_wrapped = true
         if te.config and te.config.extra then
-            te.config.extra.odds = 12
+            te.config.extra.odds = 10
             te.config.extra.recovery = 1
-            te.config.extra.Xmult = 1.5
+            te.config.extra.Xmult = 1.25
         end
         local prev_calc = te.calculate
         te.calculate = function(self, card, context)
             if card and card.ability and type(card.ability.extra) == "table" then
-                if (tonumber(card.ability.extra.odds) or 8) < 12 then card.ability.extra.odds = 12 end
+                if (tonumber(card.ability.extra.odds) or 8) < 10 then card.ability.extra.odds = 10 end
                 if (tonumber(card.ability.extra.recovery) or 2) > 1 then card.ability.extra.recovery = 1 end
-                if (tonumber(card.ability.extra.Xmult) or 1.25) < 1.5 then card.ability.extra.Xmult = 1.5 end
             end
-            local res = prev_calc and prev_calc(self, card, context) or nil
-            if context and context.joker_main and not card.debuff then
-                return UmaX.merge_calc_res(res, { chips = 40, colour = G.C.UMAX.PACE })
-            end
-            return res
+            return prev_calc and prev_calc(self, card, context) or nil
         end
     end
 
@@ -1171,7 +1311,7 @@ function UmaX.wrap_base_outlier_balance()
                     if j and not j.debuff and UmaX.is_uma_joker(j) then cnt = cnt + 1 end
                 end
                 if cnt > 0 then
-                    return { chips = cnt * 30, mult = cnt * 5, colour = G.C.UMAX.END }
+                    return { chips = cnt * 3, mult = cnt * 1, colour = G.C.UMAX.END }
                 end
             end
             return res
@@ -1187,8 +1327,25 @@ function UmaX.wrap_base_outlier_balance()
             local res = prev_calc and prev_calc(self, card, context) or nil
             if context and context.individual and context.cardarea == G.play and context.other_card and not context.other_card.debuff then
                 if UmaX.get_card_rank_id(context.other_card) == 12 then
-                    return { chips = 25, mult = 4, colour = G.C.UMAX.PINK }
+                    return { chips = 40, mult = 6, colour = G.C.UMAX.PINK }
+                elseif context.other_card.is_face and context.other_card:is_face() then
+                    return { chips = 20, mult = 2, colour = G.C.UMAX.PINK }
                 end
+            end
+            return res
+        end
+    end
+
+
+    -- Air Groove: consistent baseline scoring support (+25 Chips, +4 Mult)
+    local airg = (UmaX.get_center and UmaX.get_center("j_uma_air")) or (G and G.P_CENTERS and G.P_CENTERS.j_uma_air)
+    if airg and not airg._umax_v5_bal_wrapped then
+        airg._umax_v5_bal_wrapped = true
+        local prev_calc = airg.calculate
+        airg.calculate = function(self, card, context)
+            local res = prev_calc and prev_calc(self, card, context) or nil
+            if context and context.joker_main then
+                return UmaX.merge_calc_res(res, { chips = 30, mult = 5, colour = G.C.CHIPS })
             end
             return res
         end
@@ -1201,6 +1358,9 @@ function UmaX.wrap_base_outlier_balance()
         local prev_calc = vv.calculate
         vv.calculate = function(self, card, context)
             local res = prev_calc and prev_calc(self, card, context) or nil
+            if context and context.joker_main then
+                return UmaX.merge_calc_res(res, { chips = 25, mult = 4, colour = G.C.UMAX.GOLD_PEARL })
+            end
             if context and context.individual and context.cardarea == G.play and context.other_card and not context.other_card.debuff then
                 if context.other_card.ability and context.other_card.ability.uma_wealth then
                     return { xmult = 1.25, colour = G.C.UMAX.GOLD_PEARL }

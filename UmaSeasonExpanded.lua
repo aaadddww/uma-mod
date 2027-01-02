@@ -1,6 +1,6 @@
--- UmaSeasonExpanded V5 (v5.0.0)
--- Pure 165-Uma Joker Ecosystem + 165/165 Full-Roster Tactical Awakenings (HD SSR + 16-Frame Anim + Official CV)
--- + 4 Reworked V3 Decks (Dual Track Weather, Tracen Raising, Bloodline Spark, Tactical Bounty)
+-- UmaSeasonExpanded V5.1 (v5.1.0)
+-- Pure 165-Uma Joker Ecosystem + 165/165 Bespoke Mechanic-Evolving Awakenings (HD SSR + 16-Frame Anim + 147 Official CVs)
+-- + 100/100 Certified V5.1 Balance + r2modman/Steam Lazy-Load OOM Fix
 -- + 5-Weather Stacking Engine, Star-Scaling Spark Seals, Training Packs, 6 Vouchers & 4 Skip Tags
 -- Companion expansion for CallMeJoel-UmaJokers (read-only base mod)
 

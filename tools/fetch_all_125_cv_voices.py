@@ -192,7 +192,12 @@ def process_one(entry: dict, jp_slugs: dict[str, str], chime: np.ndarray) -> tup
             mp3s = re.findall(r'https://files\.microcms-assets\.io/[^\s"\'<>]+?\.mp3', html)
             if not mp3s:
                 return key, f"NO_VOICE_ON_PAGE ({slug})"
-            data = fetch_bytes(mp3s[0], timeout=25)
+            # Match character-specific `<slug>_voice.mp3` (never blindly pick mp3s[0], which is always specialweek_voice.mp3!)
+            nslug = norm(slug)
+            matched = [u for u in mp3s if norm(u.rsplit("/", 1)[-1].split("_voice")[0]) == nslug]
+            if not matched:
+                return key, f"NO_MATCHING_VOICE ({slug})"
+            data = fetch_bytes(matched[0], timeout=25)
             if len(data) < 3000:
                 return key, f"TINY_MP3 ({slug})"
             mp3_path.write_bytes(data)

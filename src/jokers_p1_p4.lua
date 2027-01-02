@@ -87,11 +87,11 @@ reg_v2_joker({
     cost = 4,
     pos = p_pos(1),
     blueprint_compat = true,
-    config = { extra = { mult = 8, chips = 55, race = { r1 = 8, r2 = 6, r3 = 5, rt = 39 } } },
+    config = { extra = { mult = 2, chips = 55, race = { r1 = 8, r2 = 6, r3 = 5, rt = 39 } } },
     loc_vars = function(self, info_queue, card)
         local extra = (card and card.ability and card.ability.extra) or self.config.extra
         UmaX.add_race_stats_tooltip(info_queue, card, self.config.extra.race)
-        return { vars = { extra.mult or 8, extra.chips or 55 } }
+        return { vars = { extra.mult or 2, extra.chips or 55 } }
     end,
     calculate = function(self, card, context)
         if not (card and card.ability and card.ability.extra and context) then return end
@@ -99,7 +99,7 @@ reg_v2_joker({
 
         if context.individual and context.cardarea == G.play and context.other_card and not context.other_card.debuff then
             if UmaX.has_enhancement(context.other_card, "m_uma_dirt") or UmaX.has_enhancement(context.other_card, "m_stone") then
-                return { mult = extra.mult or 8 }
+                return { mult = extra.mult or 2 }
             end
         end
 
@@ -108,6 +108,8 @@ reg_v2_joker({
             local has_stone = UmaX.count_enhancement_in_list(context.scoring_hand, "m_stone", true) > 0
             if has_dirt and has_stone then
                 return { chips = extra.chips or 55 }
+            elseif not has_dirt and not has_stone then
+                return { chips = 30, mult = 5 }
             end
         end
     end,
@@ -162,7 +164,7 @@ reg_v2_joker({
     cost = 5,
     pos = p_pos(3),
     blueprint_compat = true,
-    config = { extra = { h_mult = 8, race = { r1 = 13, r2 = 13, r3 = 9, rt = 48 } } },
+    config = { extra = { h_mult = 4, race = { r1 = 13, r2 = 13, r3 = 9, rt = 48 } } },
     loc_vars = function(self, info_queue, card)
         local extra = (card and card.ability and card.ability.extra) or self.config.extra
         if info_queue and G and G.P_CENTERS and G.P_CENTERS.m_uma_dirt then
@@ -179,9 +181,9 @@ reg_v2_joker({
             if not context.other_card.debuff and UmaX.has_enhancement(context.other_card, "m_uma_dirt") then
                 if extra.umax_awakened then
                     if G and G.GAME then G.GAME.uma_dirt_value = (G.GAME.uma_dirt_value or 0) + 1 end
-                    return { mult = extra.h_mult or 8, xmult = 1.15, colour = (G.C.UMA and G.C.UMA.DIRT) or G.C.MULT }
+                    return { mult = extra.h_mult or 4, xmult = 1.10, colour = (G.C.UMA and G.C.UMA.DIRT) or G.C.MULT }
                 end
-                return { mult = extra.h_mult or 8, colour = (G.C.UMA and G.C.UMA.DIRT) or G.C.MULT }
+                return { mult = extra.h_mult or 4, colour = (G.C.UMA and G.C.UMA.DIRT) or G.C.MULT }
             end
         end
 
@@ -303,9 +305,13 @@ reg_v2_joker({
             if UmaX.is_turf_or_blossom(context.other_card) and hand_has_both(context.scoring_hand) then
                 if G and G.GAME then
                     G.GAME.uma_dirt_value = (G.GAME.uma_dirt_value or 0) + 1
-                    return { mult = G.GAME.uma_dirt_value, colour = (G.C.UMA and G.C.UMA.DIRT) or G.C.MULT }
+                    return { chips = 25, mult = G.GAME.uma_dirt_value + 4, colour = (G.C.UMA and G.C.UMA.DIRT) or G.C.MULT }
                 end
+            elseif UmaX.is_turf_or_blossom(context.other_card) or UmaX.has_enhancement(context.other_card, "m_uma_dirt") then
+                return { chips = 20, mult = 3, colour = (G.C.UMA and G.C.UMA.TURF) or G.C.CHIPS }
             end
+        elseif context.joker_main then
+            return { chips = 35, mult = 5, colour = G.C.MULT }
         end
 
         if context.after and context.scoring_hand and not context.blueprint and not context.retrigger_joker then
@@ -339,6 +345,10 @@ reg_v2_joker({
     end,
     calculate = function(self, card, context)
         if not (card and card.ability and card.ability.extra and context) then return end
+
+        if context.joker_main and UmaX.count_deck_enhancement("m_uma_turf") == 0 and UmaX.count_deck_enhancement("m_uma_blossom") == 0 then
+            return { chips = 42, mult = 7, colour = G.C.UMAX.TRACK }
+        end
 
         if context.before and not context.blueprint and not context.retrigger_joker then
             if type(context.scoring_hand) == "table" then
@@ -723,6 +733,10 @@ reg_v2_joker({
         if not (card and card.ability and card.ability.extra and context) then return end
         local extra = card.ability.extra
 
+        if context.joker_main then
+            return { chips = 30, mult = 5, colour = G.C.UMAX.END }
+        end
+
         if context.individual and context.cardarea == G.play and context.other_card and not context.other_card.debuff then
             if UmaX.has_enhancement(context.other_card, "m_glass")
                 and SMODS.pseudorandom_probability(card, "umax_sweep_glass", 1, extra.odds or 3)
@@ -776,6 +790,13 @@ reg_v2_joker({
     calculate = function(self, card, context)
         if not (card and card.ability and card.ability.extra and context) then return end
         local extra = card.ability.extra
+
+        if context.joker_main then
+            local st = UmaX.ensure_state()
+            if not (st and st.fine_low_cash_armed) then
+                return { chips = 30, mult = 5, colour = G.C.UMAX.GOLD_PEARL }
+            end
+        end
 
         if context.individual and context.cardarea == G.play and context.other_card and not context.other_card.debuff then
             local st = UmaX.ensure_state()
@@ -1079,17 +1100,20 @@ reg_v2_joker({
         if not (card and card.ability and card.ability.extra and context) then return end
         local extra = card.ability.extra
 
-        if context.joker_main and UmaX.is_first_hand() then
-            local hl = (G and G.GAME and G.GAME.current_round and G.GAME.current_round.hands_left) or 0
-            if hl > 0 then
-                local c = hl * (extra.chips_per or 15)
-                local m = hl * (extra.mult_per or 3)
-                if UmaX.has_discarded_this_round() then
-                    c = math.floor(c / 2)
-                    m = math.floor(m / 2)
+        if context.joker_main then
+            if UmaX.is_first_hand() then
+                local hl = (G and G.GAME and G.GAME.current_round and G.GAME.current_round.hands_left) or 0
+                if hl > 0 then
+                    local c = hl * (extra.chips_per or 15)
+                    local m = hl * (extra.mult_per or 3)
+                    if UmaX.has_discarded_this_round() then
+                        c = math.floor(c / 2)
+                        m = math.floor(m / 2)
+                    end
+                    return { chips = c, mult = m }
                 end
-                return { chips = c, mult = m }
             end
+            return { chips = 30, mult = 5 }
         end
     end,
 })
@@ -1548,6 +1572,14 @@ reg_v2_joker({
     calculate = function(self, card, context)
         if not (card and card.ability and card.ability.extra and context) then return end
         local extra = card.ability.extra
+        if context.joker_main and type(context.scoring_hand) == "table" then
+            local has_sp = false
+            for _, c in ipairs(context.scoring_hand) do
+                if c and not c.debuff and UmaX.card_matches_suit(c, "Spades") then has_sp = true; break end
+            end
+            if not has_sp then return { chips = 25, mult = 4, colour = G.C.SPADES } end
+        end
+
         if context.individual and context.cardarea == G.play and context.other_card and not context.other_card.debuff then
             if UmaX.card_matches_suit(context.other_card, "Spades") then
                 local st = UmaX.ensure_state()
