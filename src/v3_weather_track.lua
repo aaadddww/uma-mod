@@ -127,15 +127,15 @@ end
 
 function UmaX.get_weather_effect_summary(w)
     if w == "sunny" then
-        return UmaX.safe_localize("umax_weather_eff_sunny", "草/樱+15筹且蔓延+1", "Turf+15 & +1 spread")
+        return UmaX.safe_localize("umax_weather_eff_sunny", "草/樱+20筹且蔓延+1", "Turf+20 & +1 spread")
     elseif w == "heatwave" then
-        return UmaX.safe_localize("umax_weather_eff_heatwave", "草/樱+30筹X1.2；3手-1上限", "Turf+30 X1.2; H3 -1 hand")
+        return UmaX.safe_localize("umax_weather_eff_heatwave", "草/樱+35筹X1.25；3手-1上限", "Turf+35 X1.25; H3 -1 hand")
     elseif w == "rain" then
-        return UmaX.safe_localize("umax_weather_eff_rain", "泥+4倍且免削弱；苔+25筹", "Dirt+4 no debuff; Moss+25")
+        return UmaX.safe_localize("umax_weather_eff_rain", "泥+5倍且免削弱；苔+35筹", "Dirt+5 no debuff; Moss+35")
     elseif w == "typhoon" then
-        return UmaX.safe_localize("umax_weather_eff_typhoon", "泥+8倍双递增；苔+50筹", "Dirt+8 2x ramp; Moss+50")
+        return UmaX.safe_localize("umax_weather_eff_typhoon", "泥+10倍双递增；苔+65筹", "Dirt+10 2x ramp; Moss+65")
     elseif w == "sunshower" then
-        return UmaX.safe_localize("umax_weather_eff_sunshower", "无阻力！草+泥同手X1.5", "No debuff! Turf+Dirt X1.5")
+        return UmaX.safe_localize("umax_weather_eff_sunshower", "无阻力！草+泥同手X1.75", "No debuff! Turf+Dirt X1.75")
     end
     return UmaX.safe_localize("umax_weather_eff_none", "使用晴天或暴雨叠天象", "Use Sunny or Rain")
 end
@@ -327,25 +327,25 @@ UmaX.register_global_calculator("v3_weather_engine", function(context)
                 out.chips = (out.chips or 0) + 15
                 out.colour = G.C.UMAX.WEATHER_SUN
             elseif is_dual and is_dirt and cur_chips > 0 then
-                out.chips = (out.chips or 0) - math.min(10, cur_chips)
+                out.chips = (out.chips or 0) - math.min(5, cur_chips)
             end
         elseif w == "heatwave" then
             if is_turf then
-                out.chips = (out.chips or 0) + 30
+                out.chips = (out.chips or 0) + 28
                 out.xmult = 1.2
                 out.colour = G.C.UMAX.WEATHER_SUN
             elseif is_dual and is_dirt and cur_chips > 0 then
-                out.chips = (out.chips or 0) - math.min(10, cur_chips)
+                out.chips = (out.chips or 0) - math.min(5, cur_chips)
             end
         elseif w == "rain" then
             if is_dirt then
                 out.mult = (out.mult or 0) + 4
                 out.colour = G.C.UMAX.WEATHER_RAIN
             elseif is_mossy then
-                out.chips = (out.chips or 0) + 25
+                out.chips = (out.chips or 0) + 28
                 out.colour = G.C.UMAX.MOSSY
             elseif is_dual and is_turf and cur_chips > 0 then
-                out.chips = (out.chips or 0) - math.min(10, cur_chips)
+                out.chips = (out.chips or 0) - math.min(5, cur_chips)
             end
         elseif w == "typhoon" then
             if is_dirt then
@@ -358,9 +358,9 @@ UmaX.register_global_calculator("v3_weather_engine", function(context)
                 out.chips = (out.chips or 0) + 50
                 out.colour = G.C.UMAX.MOSSY
             elseif is_dual and is_turf and cur_chips > 0 then
-                out.chips = (out.chips or 0) - math.min(10, cur_chips)
+                out.chips = (out.chips or 0) - math.min(5, cur_chips)
             elseif is_plain and not all_weather and cur_chips > 0 then
-                local pen = math.floor(cur_chips / 2)
+                local pen = math.floor(cur_chips / 3)
                 if pen > 0 then
                     out.chips = (out.chips or 0) - pen
                 end
@@ -373,7 +373,7 @@ UmaX.register_global_calculator("v3_weather_engine", function(context)
                 out.mult = (out.mult or 0) + 4
                 out.colour = G.C.UMAX.GOLD_PEARL
             elseif is_mossy then
-                out.chips = (out.chips or 0) + 25
+                out.chips = (out.chips or 0) + 28
                 out.colour = G.C.UMAX.GOLD_PEARL
             end
         end
@@ -383,7 +383,7 @@ UmaX.register_global_calculator("v3_weather_engine", function(context)
         end
     end
 
-    -- Sunshower dual-terrain synergy X1.5 Mult on mod main_scoring
+    -- Sunshower dual-terrain synergy X1.5
     if w == "sunshower" and UmaX.is_mod_main_scoring(context) and type(context.scoring_hand) == "table" then
         local has_turf, has_dirt = false, false
         for _, c in ipairs(context.scoring_hand) do

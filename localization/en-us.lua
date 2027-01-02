@@ -7,16 +7,15 @@ return {
             j_uma_transcend = {
                 name = "Transcend",
                 text = {
-                    "Each scoring {C:attention}J{}, {C:attention}Q{}, or {C:attention}K{}",
-                    "has {C:green}X/52{} chance to",
-                    "become a {C:attention}Glass{} card",
+                    "Scoring Face cards {C:chips}+35{}/{C:mult}+6{}; shattered Glass",
+                    "adds 1 King; {C:green}2X/52{} chance to turn {C:attention}Glass{}",
                 },
             },
             j_uma_bouquetd = {
                 name = "Curren Bouquetd'or",
                 text = {
-                    "{C:attention}Face cards{} {C:green}always{} score",
-                    "Other cards {C:red}never{} score",
+                    "{C:attention}Face cards{} {C:green}always{} score ({C:chips}+45{}/{C:mult}+9{}); others {C:red}never{}",
+                    "2+ scoring Faces give {X:mult,C:white}X1.5{}; 3+ give {X:mult,C:white}X2.0{}",
                 },
             },
             j_uma_curren = {
@@ -39,10 +38,10 @@ return {
             j_uma_donna = {
                 name = "Gentildonna",
                 text = {
-                    "Before play {C:green}#1#/#2#{} chance to",
-                    "destroy an Uma with lower",
-                    "top-3 rate for {C:money}#3#x{} value & {X:mult,C:white}+X#4#{}",
-                    "{C:inactive}(Currently {X:mult,C:white}X#5#{C:inactive} Mult)",
+                    "Before play {C:green}#1#/#2#{} to destroy",
+                    "an Uma below {C:attention}#6#{} top-3 rate",
+                    "for {C:money}#3#x{} value & {X:mult,C:white}+X#4#{} Mult",
+                    "{C:inactive}(Now {X:mult,C:white}X#5#{C:inactive} | Targets: {C:attention}#7#{C:inactive})",
                 },
             },
             j_uma_creek = {
@@ -56,10 +55,10 @@ return {
             j_uma_bourbon = {
                 name = "Mihono Bourbon",
                 text = {
-                    "Same hands as last round: +1 streak",
-                    "{C:money}$#1#{}x streak (cap {C:attention}#2#{}x), {C:chips}+#3#{}",
+                    "{C:chips}+#4#{} Chips & {C:mult}+10{} Mult (+2 per streak)",
+                    "Same hands: +1 streak, {C:chips}+#3#{} & {C:money}$#1#{}x streak",
                     "Every 2 streak spawns a consumable",
-                    "{C:inactive}({C:chips}+#4#{C:inactive}, Streak #5#, Prev #6#)",
+                    "{C:inactive}(Cap #2#x | Streak #5#, Prev #6#)",
                 },
             },
             j_uma_tamamo = {
@@ -78,9 +77,9 @@ return {
             j_umax_nishino = {
                 name = "Nishino Flower",
                 text = {
-                    "Each extra scoring Turf/Blossom",
-                    "spreads 1 more; 5 scoring Turf/",
-                    "Blossom give {X:mult,C:white}X#1#{} Mult",
+                    "Scoring Turf/Blossom: {C:chips}+25{} & {C:mult}+4{} (else {C:chips}+30{}/{C:mult}+5{})",
+                    "Extra Turf/Blossom spreads 1 more; 3+ gives {X:mult,C:white}X1.6{}",
+                    "5 Turf/Blossom give {X:mult,C:white}X#1#{} Mult",
                 },
             },
             j_umax_laurel = {
@@ -94,9 +93,8 @@ return {
             j_umax_falco = {
                 name = "Smart Falcon",
                 text = {
-                    "With {C:attention}#1#+{} scoring Dirt cards,",
-                    "each gives extra Dirt ramp",
-                    "Mult and {C:money}$#2#{}",
+                    "Base {C:chips}+45{}/{C:mult}+7{} (seeds 1 Dirt if none);",
+                    "{C:attention}#1#+{} scoring Dirt give extra ramp & {C:money}$#2#{}",
                 },
             },
             j_umax_inari = {
@@ -110,9 +108,8 @@ return {
             j_umax_amazon = {
                 name = "Hishi Amazon",
                 text = {
-                    "Scoring Mossy gains {C:chips}+#1#{} Chips",
-                    "At {C:attention}#2#+{}, each gives {X:mult,C:white}X#3#{} Mult",
-                    "EOR turns held Stone to Mossy",
+                    "Base {C:chips}+40{}/{C:mult}+6{}; scoring Mossy gains {C:chips}+#1#{}",
+                    "At {C:attention}#2#+{}, {X:mult,C:white}X#3#{} each; EOR Stone -> Mossy",
                 },
             },
             j_umax_suzuka = {
@@ -171,9 +168,8 @@ return {
             j_umax_taishin = {
                 name = "Narita Taishin",
                 text = {
-                    "Last hand under {C:attention}#1#%{} of Blind:",
-                    "retrigger scoring cards and",
-                    "left adjacent Uma {C:attention}#2#{}x",
+                    "Base {C:chips}+50{}/{C:mult}+9{}; last hand under {C:attention}#1#%{} gives",
+                    "{X:mult,C:white}X1.6{} & retriggers cards + left Uma {C:attention}#2#{}x",
                 },
             },
             j_umax_cb = {
@@ -208,7 +204,7 @@ return {
             j_umax_akebono = {
                 name = "Hishi Akebono",
                 text = {
-                    "5 scoring cards with terrain:",
+                    "3+ scoring cards with terrain:",
                     "{C:chips}+#1#{} Chips; held Stone at EOR",
                     "grants +1 hand size next round",
                     "{C:inactive}(Currently {C:chips}+#2#{C:inactive} Chips)",
@@ -225,10 +221,9 @@ return {
             j_umax_tarumae = {
                 name = "Hokko Tarumae",
                 text = {
-                    "Earn {C:money}$#2#{} per {C:attention}#1#{} Dirt triggers",
-                    "this round; 3+ Dirt suits",
-                    "scored spawns 1 Tarot card",
-                    "{C:inactive}(Dirt triggers: {C:attention}#3#{C:inactive})",
+                    "{C:chips}+40{} & {C:mult}+6{} (+10 Chips per Dirt in deck)",
+                    "Earn {C:money}$#2#{} per {C:attention}#1#{} Dirt triggers; 3+ suits",
+                    "spawns 1 Tarot {C:inactive}(Triggers: #3#)",
                 },
             },
             j_umax_taiki = {
@@ -268,9 +263,9 @@ return {
             j_umax_kinghalo = {
                 name = "King Halo",
                 text = {
-                    "Scoring Kings give {C:chips}+#1#{} Chips",
+                    "Scoring Face cards {C:chips}+25{}/{C:mult}+4{} (Kings {C:chips}+55{}/{C:mult}+6{})",
                     "If a Queen is held, all scoring",
-                    "Face cards give {C:mult}+#2#{} Mult",
+                    "Face cards gain {C:mult}+#2#{} Mult",
                 },
             },
             j_umax_machan = {
@@ -317,9 +312,9 @@ return {
             j_umax_ramonu = {
                 name = "Mejiro Ramonu",
                 text = {
-                    "Shattered Glass returns to hand",
-                    "as plain Heart Q (counts break)",
-                    "Scoring Queens give {X:mult,C:white}X#1#{} Mult",
+                    "Shattered Glass returns as Heart Q",
+                    "Scoring Queens give {C:chips}+30{} & {X:mult,C:white}X#1#{}",
+                    "Other scoring {C:hearts}Hearts{} give {C:chips}+30{}",
                 },
             },
             j_umax_ines = {
@@ -402,15 +397,15 @@ return {
             j_umax_miracle = {
                 name = "Hishi Miracle",
                 text = {
-                    "1st hand/round with Lucky or",
-                    "Two Pair gives {C:mult}+#1#{} Mult",
+                    "Hands with Lucky or Two Pair",
+                    "give {C:mult}+#1#{} Mult & {X:mult,C:white}X1.25{}",
                     "Missed Lucky trigger pays {C:money}$#2#{}",
                 },
             },
             j_umax_palmer = {
                 name = "Mejiro Palmer",
                 text = {
-                    "Scoring Hearts/Diamonds: {C:chips}+#1#{}",
+                    "Scoring Hearts/Diamonds: {C:chips}+25{}/{C:mult}+4{}; Flush {X:mult,C:white}X1.6{}",
                     "Pure single-suit Flush converts",
                     "1 off-suit card at round end",
                 },
@@ -443,9 +438,9 @@ return {
             j_umax_diamond = {
                 name = "Satono Diamond",
                 text = {
-                    "Modified Diamonds give {X:mult,C:white}X#1#{}",
-                    "Ending round on a multiple",
-                    "of $10 spawns Star or Magician",
+                    "Scoring Diamonds {C:chips}+25{}/{C:mult}+4{} (modified: {X:mult,C:white}X#1#{})",
+                    "{X:mult,C:white}+X0.1{} per $10 held (cap X1.8)",
+                    "Ending round at $10+ spawns Star/Magician",
                 },
             },
             j_umax_ardan = {
@@ -477,9 +472,8 @@ return {
             j_umax_tsuyoshi = {
                 name = "Tsurumaru Tsuyoshi",
                 text = {
-                    "{C:chips}+#1#{} Chips and {C:mult}+#2#{} Mult",
-                    "per Uma with historical",
-                    "top-3 rate under 60%",
+                    "{C:chips}+#1#{} Chips & {C:mult}+#2#{} Mult per Uma",
+                    "with {C:attention}<60%{} historical top-3 rate",
                     "{C:inactive}(Matching: {C:attention}#3#{C:inactive})",
                 },
             },
@@ -520,19 +514,18 @@ return {
             j_umax_kriss = {
                 name = "Symboli Kris S",
                 text = {
-                    "{X:mult,C:white}X#1#{} per Uma with 75%+ top-3",
-                    "Retriggers once if any",
-                    "teammate is debuffed",
-                    "{C:inactive}(Matching: {C:attention}#2#{C:inactive})",
+                    "{X:mult,C:white}X#1#{} Mult per Uma with {C:attention}75%+{} top-3",
+                    "Retriggers {C:attention}1x{} if any teammate",
+                    "is debuffed {C:inactive}(Matching: {C:attention}#2#{C:inactive})",
                 },
             },
             j_umax_duramente = {
                 name = "Duramente",
                 text = {
-                    "Left Uma wins x2 Mult ({C:mult}+#1#{})",
-                    "Right Uma races x5 Chips ({C:chips}+#2#{})",
-                    "Boss win: {X:mult,C:white}+X#3#{} (first #6#: +1 slot)",
-                    "{C:inactive}({X:mult,C:white}X#4#{C:inactive} Slots #5#/#6#)",
+                    "Leftmost Uma wins -> Mult (cap 12: {C:mult}+#1#{})",
+                    "Rightmost races x2 -> Chips (cap 40: {C:chips}+#2#{})",
+                    "Boss win: {X:mult,C:white}+X#3#{} (1st #6#: +1 slot)",
+                    "{C:inactive}({X:mult,C:white}X#4#{C:inactive} | Slots #5#/#6#)",
                 },
             },
             j_umax_windy = {
@@ -622,9 +615,8 @@ return {
             j_umax_calstone = {
                 name = "Calstone Light O",
                 text = {
-                    "3+ scoring cards with strictly",
-                    "ascending consecutive ranks",
-                    "give {C:chips}+#1#{} Chips & {C:mult}+#2#{} Mult",
+                    "3+ scoring cards with consecutive",
+                    "ranks give {C:chips}+#1#{} Chips & {C:mult}+#2#{} Mult",
                 },
             },
             j_umax_sounds = {
@@ -638,9 +630,9 @@ return {
             j_umax_durandal = {
                 name = "Durandal",
                 text = {
-                    "Ranks 6 or lower: {C:chips}+#1#{} Chips",
-                    "If hand has Ace & 2, all",
-                    "scoring cards give {C:mult}+#2#{} Mult",
+                    "Ranks 6 or lower: {C:chips}+#1#{} Chips & {C:mult}+4{} Mult",
+                    "If hand has Ace or 2: {C:mult}+#2#{} Mult",
+                    "Both Ace & 2 also give {X:mult,C:white}X1.25{}",
                 },
             },
             j_umax_gimlet = {
@@ -648,7 +640,7 @@ return {
                 text = {
                     "Straight or Full House: destroy",
                     "lowest scoring card and add",
-                    "2x its rank to permanent Mult",
+                    "its rank (cap 10) to permanent Mult",
                     "{C:inactive}(Currently {C:mult}+#1#{C:inactive} Mult)",
                 },
             },
@@ -687,7 +679,7 @@ return {
             j_umax_kraft = {
                 name = "Rhein Kraft",
                 text = {
-                    "{C:chips}+#1#{} & {C:mult}+#2#{} per held consumable",
+                    "Base {C:chips}+35{}/{C:mult}+6{} plus {C:chips}+#1#{}/{C:mult}+#2#{} per consumable",
                     "Full consumable slots at EOR",
                     "pay {C:money}$#3#{}",
                     "{C:inactive}(Held: {C:attention}#4#{C:inactive})",
@@ -751,7 +743,7 @@ return {
             j_umax_zephyr = {
                 name = "Yamanin Zephyr",
                 text = {
-                    "Active weather: {C:chips}+#1#{} Chips & {C:mult}+#2#{} Mult",
+                    "Active weather: {C:chips}+#1#{} & {C:mult}+#2#{} (else +35/+6)",
                     "Changing weather gives next hand {X:mult,C:white}X#3#{}",
                     "{C:inactive}(Weather: #5# | Tailwind: #4#)",
                 },
@@ -759,17 +751,16 @@ return {
             j_umax_chitose = {
                 name = "Sakura Chitose O",
                 text = {
-                    "Scoring {C:attention}Blossom{} cards give {C:chips}+#1#{} & {C:mult}+#2#{}",
-                    "If 2+ Blossoms score, turns 1 plain",
+                    "Scoring {C:attention}Blossom{} {C:chips}+#1#{}/{C:mult}+#2#{} ({C:attention}Turf{} {C:chips}+25{}/{C:mult}+5{})",
+                    "If 1+ Blossom scores, turns 1 plain",
                     "held card into {C:attention}Turf{}",
                 },
             },
             j_umax_blast = {
                 name = "Blast Onepiece",
                 text = {
-                    "Scoring {C:attention}Dirt/Mossy{} cards give {C:chips}+#1#{}",
-                    "Under Rain/Typhoon/Sunshower,",
-                    "scoring {C:attention}Mossy{} also gives {C:mult}+#2#{} Mult",
+                    "Base {C:chips}+35{}/{C:mult}+6{}; scoring {C:attention}Dirt/Mossy{} {C:chips}+#1#{}",
+                    "In Rain/Typhoon/Sunshower, {C:attention}Mossy{} also {C:mult}+#2#{}",
                 },
             },
             j_umax_believe = {
@@ -839,9 +830,9 @@ return {
             j_umax_sugarlights = {
                 name = "Sugar Lights",
                 text = {
-                    "1st Track/Training/Planet used each",
-                    "Blind gives {C:money}$#2#{} & activates",
-                    "{C:chips}+#1#{} Chips this Blind {C:inactive}(#3#)",
+                    "Base {C:chips}+45{}/{C:mult}+6{}; 1st Track/Training/Planet",
+                    "used each Blind pays {C:money}$#2#{} & upgrades",
+                    "to {C:chips}+90{}/{C:mult}+12{} this Blind {C:inactive}(#3#)",
                 },
             },
             j_umax_saintlite = {
@@ -903,9 +894,9 @@ return {
             j_umax_marche = {
                 name = "Marche Lorraine",
                 text = {
-                    "In Boss Blinds or on your final hand,",
-                    "each scoring {C:attention}Dirt{} card gives",
-                    "{X:mult,C:white}X#1#{} Mult and {C:money}$#2#{}",
+                    "Base {C:chips}+45{}/{C:mult}+8{}; scoring Dirt {C:chips}+25{}/{C:mult}+4{}",
+                    "In Boss Blinds or final hand, scoring",
+                    "{C:attention}Dirt{} also gives {X:mult,C:white}X#1#{} & {C:money}$#2#{}",
                 },
             },
             j_umax_logotype = {
@@ -935,16 +926,15 @@ return {
             j_umax_phala = {
                 name = "Phalaenopsis",
                 text = {
-                    "When any {C:attention}Blossom{} card scores,",
-                    "held Turf/Blossom cards give {X:mult,C:white}X#1#{}",
-                    "{C:inactive}(Up to first #2# held cards)",
+                    "Base {C:chips}+45{}/{C:mult}+8{} (seeds 1 Turf if none);",
+                    "Turf/Blossom scored -> held Turf/Blossom {X:mult,C:white}X#1#{} (max #2#)",
                 },
             },
             j_umax_marilyn = {
                 name = "Win Marilyn",
                 text = {
-                    "If a consumable was used this round,",
-                    "held Face cards give {X:mult,C:white}X#1#{} Mult",
+                    "Held Face cards give {C:chips}+20{} & {C:mult}+3{}",
+                    "If a consumable was used this round, also {X:mult,C:white}X#1#{}",
                     "{C:inactive}(Max #2# | #3#)",
                 },
             },
@@ -1015,7 +1005,7 @@ return {
             j_umax_titleholder = {
                 name = "Titleholder",
                 text = {
-                    "1st hand with 5 scoring cards: {X:mult,C:white}X#1#{}",
+                    "1st hand playing 5 cards: {X:mult,C:white}X#1#{} (else {X:mult,C:white}X1.4{})",
                     "Clear in 1 hand & 0 discards: {X:mult,C:white}+X#2#{}",
                     "{C:inactive}(Cap {X:mult,C:white}X#3#{C:inactive})",
                 },
@@ -1044,6 +1034,105 @@ return {
                     "{C:inactive}(#3# colors = {X:mult,C:white}X#4#{C:inactive})",
                 },
             },
+            -- ================================================================
+            -- Base-Mod Uma Jokers (Concise Synced Localization)
+            -- ================================================================
+            j_uma_orfevre = {
+                name = "Orfevre",
+                text = {
+                    "Per Uma by {C:attention}Top-3 rate{}:",
+                    "{C:chips}<#4#% +#1#C{} · {C:mult}50-99% +#2#M{}",
+                    "{X:mult,C:white}#5#% +X#3#{} {C:inactive}(cap X2.8)",
+                    "{C:inactive}(Now {C:chips}+#6# {C:mult}+#7# {X:mult,C:white}X#8#{C:inactive})",
+                },
+            },
+            j_uma_dober = {
+                name = "Mejiro Dober",
+                text = {
+                    "{X:mult,C:white}X2.0{} Mult if all Jokers",
+                    "are {C:uma_rainbow}Uma{} Jokers",
+                },
+            },
+            j_uma_bakushin = {
+                name = "Sakura Bakushin O",
+                text = {
+                    "{C:uma_col_bakushin}+#3# Speed{} at start, {C:uma_col_bakushin}-#4#{} / {C:attention}#6#{}s",
+                    "EOR adds Speed to Mult (cap +45)",
+                    "{C:inactive}(Mult {C:mult}+#1#{C:inactive} | Speed {C:uma_col_bakushin}#2#{C:inactive})",
+                },
+            },
+            j_uma_rudolf = {
+                name = "Symboli Rudolf",
+                text = {
+                    "{C:chips}+#1#{} Chips/round; Boss win {C:attention}X#2#{}",
+                    "{C:inactive}(Cap +450 | Now {C:chips}+#3#{C:inactive})",
+                },
+            },
+            j_uma_maruzensky = {
+                name = "Maruzensky",
+                text = {
+                    "Double hand size; max hands = {C:blue}#1#{}",
+                    "{C:chips}+90{} Chips, {C:mult}+16{} Mult, {X:mult,C:white}X3.0{} Mult",
+                },
+            },
+            j_uma_fuku = {
+                name = "Matikanefukukitaru",
+                text = {
+                    "{C:chips}+45{}/{C:mult}+8{} ({X:mult,C:white}X1.2{} w/ consumable)",
+                    "Score {C:attention}#1#x{} Blind -> Tarot+, else Tarot-",
+                },
+            },
+            j_uma_teio = {
+                name = "Tokai Teio",
+                text = {
+                    "{C:chips}+40{} Chips & {X:mult,C:white}X#5#{} Mult; {C:green}#1#/#2#{} self-debuff",
+                    "Restores in {C:attention}#3#{} Blind & multiplies {X:mult,C:white}X#6#{}",
+                    "{C:inactive}({C:attention}#4#{C:inactive} debuffs left)",
+                },
+            },
+            j_uma_rickey = {
+                name = "Copano Rickey",
+                text = {
+                    "{C:chips}+45{} Chips & {C:mult}+7{} Mult; retriggers",
+                    "non-edge {C:attention}Lucky{} & {C:attention}Gold{} cards",
+                },
+            },
+            j_uma_mini = {
+                name = "Mini the Lady",
+                text = {
+                    "{C:chips}+45{} Chips & {C:mult}+8{} Mult; final hand",
+                    "under {C:attention}#2#%{} cuts Blind by {C:attention}#1#%",
+                },
+            },
+            j_uma_feno = {
+                name = "Fenomeno",
+                text = {
+                    "{C:dark_edition}+1{} slot; {C:chips}+30{}/{C:mult}+5{} per Uma",
+                    "{C:green}1/6{} chance to {X:uma_feno,C:white}Intimidate{} Umas",
+                },
+            },
+            j_uma_agnes = {
+                name = "Agnes Digital",
+                text = {
+                    "Scoring {C:attention}K/J{} become {C:hearts}Heart Q{}",
+                    "Scoring Queens give {C:chips}+25{} & {C:mult}+4{}",
+                },
+            },
+            j_uma_vivlos = {
+                name = "Vivlos",
+                text = {
+                    "Scoring cards gain {C:uma_wealth}Wealth{}",
+                    "Wealth cards score {X:mult,C:white}X1.25{} Mult",
+                },
+            },
+            j_uma_opera = {
+                name = "T.M. Opera O",
+                text = {
+                    "All Blinds are {C:attention}Bosses{} ({C:red}2X{} / {C:money}$5{})",
+                    "Main scoring: {C:chips}+25{} Chips & {C:mult}+4{} Mult",
+                },
+            },
+
         },
 
         -- ====================================================================
@@ -1052,564 +1141,1508 @@ return {
         Other = {
             umax_awake_prog_teio = {
                 name = "Awakening (#1#/#2#)",
-                text = {
-                    "Survive and recover from",
-                    "hospital 2 times",
-                },
+                text = { "Survive & recover from debuff 2x" },
             },
             umax_awake_done_teio = {
                 name = "Signature: Unyielding Monarch",
                 text = {
-                    "Immune to hospital; absorbs",
-                    "ally/card debuffs for +X0.35",
+                    "Immune to breakLeg; absorbs team/card",
+                    "debuffs for permanent +X0.35 Mult",
                 },
             },
             umax_awake_prog_haru = {
                 name = "Awakening (#1#/#2#)",
                 text = {
-                    "Play 4 failed hands in",
-                    "blinds you ultimately win",
+                    "4 rounds: win a Blind after",
+                    "playing a non-clearing hand",
                 },
             },
             umax_awake_done_haru = {
                 name = "Signature: Never Give Up",
                 text = {
-                    "Guaranteed Dirt retrigger,",
-                    "+1 per failed hand this round",
+                    "Dirt always retriggers; +1 extra",
+                    "retrigger per failed hand this round",
                 },
             },
             umax_awake_prog_bakushin = {
                 name = "Awakening (#1#/#2#)",
-                text = {
-                    "Clear 3 consecutive Blinds",
-                    "on the 1st hand",
-                },
+                text = { "1-shot 4 Blinds in a row" },
             },
             umax_awake_done_bakushin = {
                 name = "Signature: Lightspeed Sprint",
                 text = {
-                    "No speed decay; leftover hands",
-                    "convert half 1st card chips to Mult",
+                    "No Speed decay; per hand left, 1/4 of",
+                    "1st card Chips -> perma Mult (cap +18)",
                 },
             },
             umax_awake_prog_tamamo = {
                 name = "Awakening (#1#/#2#)",
-                text = {
-                    "Detonate 3+ Bolts on last",
-                    "hand to defeat a Boss",
-                },
+                text = { "Beat a Boss detonating 3+ Bolts" },
             },
             umax_awake_done_tamamo = {
                 name = "Signature: White Lightning",
                 text = {
-                    "Keeps 1 Bolt across rounds;",
-                    "adds seals to edge cards",
+                    "Starts each Blind with 1 Bolt;",
+                    "detonation seals 1st & last card",
                 },
             },
             umax_awake_prog_suzuka = {
                 name = "Awakening (#1#/#2#)",
-                text = {
-                    "3 consecutive 0-discard",
-                    "1st-hand sweeps",
-                },
+                text = { "4 rounds: 1st-hand or 0-discard win" },
             },
             umax_awake_done_suzuka = {
                 name = "Signature: Otherworldly Escape",
                 text = {
                     "1st-hand retriggers rise to 2x;",
-                    "sweeps give +2 hand size next",
+                    "1-shot grants +2 hand size next round",
                 },
             },
             umax_awake_prog_spe = {
                 name = "Awakening (#1#/#2#)",
-                text = {
-                    "Complete 3 strictly-rising",
-                    "multi-hand victories",
-                },
+                text = { "3x: clear with 2+ strictly rising hands" },
             },
             umax_awake_done_spe = {
                 name = "Signature: Supreme Commander",
                 text = {
-                    "Levels primary hand +2;",
-                    "last hand gives X(1+lvl*0.1)",
+                    "Rising clears level up 2x;",
+                    "last hand main type X(1 + Lvl x 0.1)",
                 },
             },
             umax_awake_prog_falco = {
                 name = "Awakening (#1#/#2#)",
                 text = {
-                    "Play 5 Dirt cards while",
-                    "Dirt ramp reaches 25+",
+                    "4 rounds: play/hold Dirt or beat",
+                    "Ante 2+ Blind (max 1/round)",
                 },
             },
             umax_awake_done_falco = {
                 name = "Signature: Dirt Idol Star",
                 text = {
-                    "Scoring Dirt gives X1.2 and",
-                    "1/3 chance for Wealth sticker",
+                    "Scoring Dirt X1.2 & 1/3 chance",
+                    "to gain a Wealth sticker",
                 },
             },
             umax_awake_prog_amazon = {
                 name = "Awakening (#1#/#2#)",
                 text = {
-                    "Have 3 Mossy cards in deck",
-                    "with +100 perma Chips each",
+                    "Score 3 Mossy cards or have a",
+                    "Mossy card with +40 perma Chips",
                 },
             },
             umax_awake_done_amazon = {
                 name = "Signature: Ancient Mossy Queen",
                 text = {
-                    "EOR plain numbers 1/2 turn",
-                    "Mossy; +X0.25 per 100 Chips",
+                    "EOR plain number 1/2 -> Mossy;",
+                    "Mossy +X0.25 per 100 Chips",
                 },
             },
             umax_awake_prog_oguri = {
                 name = "Awakening (#1#/#2#)",
-                text = {
-                    "Eat 5 distinct ranks",
-                    "of held cards",
-                },
+                text = { "Consume 5 distinct ranks at EOR" },
             },
             umax_awake_done_oguri = {
                 name = "Signature: Ashen Beast",
                 text = {
-                    "Double growth; moves eaten",
-                    "mods to highest held card",
+                    "Gain rises to +25; transfers eaten",
+                    "card mods to highest held card",
                 },
             },
             umax_awake_prog_chiyono = {
                 name = "Awakening (#1#/#2#)",
                 text = {
-                    "Play 5 scoring Turf/Blossom",
-                    "cards in one hand",
+                    "4 rounds: score Turf/Blossom or",
+                    "hold 2+ Turf/Blossom in deck at EOR",
                 },
             },
             umax_awake_done_chiyono = {
                 name = "Signature: Full Sakura Bloom",
                 text = {
-                    "Uncapped bloom; X1.15 Chips",
-                    "per 4 Blossoms in deck",
+                    "Removes 1/hand Bloom cap;",
+                    "team X1.15 Chips per 4 Blossoms",
                 },
             },
             umax_awake_prog_vodka = {
                 name = "Awakening (#1#/#2#)",
                 text = {
-                    "Play 3+ scoring Queens with",
-                    "+30 perma Chips each",
+                    "4 rounds: score Q or a Q with",
+                    "+15 permanent Chips",
                 },
             },
             umax_awake_done_vodka = {
                 name = "Signature: Unrivaled Rebel",
                 text = {
-                    "Scoring Q upgrades held Qs,",
-                    "and held Qs give X1.2 Mult",
+                    "Scoring Qs also buff held Qs;",
+                    "held Qs give X1.2 Mult",
                 },
             },
             umax_awake_prog_bourbon = {
                 name = "Awakening (#1#/#2#)",
-                text = {
-                    "Reach a 4-round exact",
-                    "hand-count streak",
-                },
+                text = { "Reach a 4-streak of same-hand clears" },
             },
             umax_awake_done_bourbon = {
                 name = "Signature: Cyborg Precision",
                 text = {
-                    "Uncapped 2x payout; excess",
-                    "hands turn 1:1 into discards",
+                    "No 5x cap & 2x payout;",
+                    "extra hands convert 1:1 to discards",
                 },
             },
             umax_awake_prog_doto = {
                 name = "Awakening (#1#/#2#)",
-                text = {
-                    "Defeat 3 Boss Blinds",
-                    "while carrying Doto",
-                },
+                text = { "Beat 3 Boss Blinds while owned" },
             },
             umax_awake_done_doto = {
                 name = "Signature: Sovereign Doto",
                 text = {
-                    "Boss wins x1.5 stored stats;",
-                    "retriggers self on Boss",
+                    "Boss win adds +5 Chips/+2 Mult;",
+                    "retriggers once on Boss Blinds",
                 },
             },
             umax_awake_prog_goldship = {
                 name = "Awakening (#1#/#2#)",
                 text = {
-                    "Win 3 Blinds in a row with",
-                    "distinct hands under curse",
+                    "Win 4 Blinds with debuff using",
+                    "distinct final poker hands",
                 },
             },
             umax_awake_done_goldship = {
                 name = "Signature: Unsinkable Trickster",
                 text = {
-                    "All mimicked Boss curses",
-                    "invert into strong buffs",
+                    "Inverts all mimicked Boss debuffs",
+                    "into strong positive bonuses",
                 },
             },
             umax_awake_prog_seek = {
                 name = "Awakening (#1#/#2#)",
-                text = {
-                    "Forge at least 1 Negative",
-                    "Golden Pearl",
-                },
+                text = { "Hold 3 Pearls or forge Golden Pearl" },
             },
             umax_awake_done_seek = {
                 name = "Signature: World Pearl",
                 text = {
-                    "Forges at 6 Pearls; Golden",
-                    "boosts Pearls to +10 & $2",
+                    "Forge req drops to 4; with Golden",
+                    "Pearl, Pearls +10 Mult & EOR +$2",
                 },
             },
             umax_awake_prog_grass = {
                 name = "Awakening (#1#/#2#)",
                 text = {
-                    "Consume 10+ Slipstream",
-                    "stacks in one hand",
+                    "4 rounds: discard & win, or",
+                    "spend Slipstream stacks",
                 },
             },
             umax_awake_done_grass = {
                 name = "Signature: Yamato Nadeshiko",
                 text = {
-                    "Keeps half Slipstream; every",
-                    "5 stacks gives left +15 Chips",
+                    "Keeps half of spent Slipstream;",
+                    "per 5 spent, leftmost gains +15 Chips",
                 },
             },
             umax_awake_prog_mcqueen = {
                 name = "Awakening (#1#/#2#)",
                 text = {
-                    "Win on mid-hand holding",
-                    "4+ dominant-suit cards",
+                    "4 rounds: play while holding 2+",
+                    "cards of the dominant suit",
                 },
             },
             umax_awake_done_mcqueen = {
                 name = "Signature: Mejiro Pinnacle",
                 text = {
-                    "Active on all hands; held",
-                    "cards trigger enhancements",
+                    "Active on all hands; held matching",
+                    "cards also trigger enhancements",
                 },
             },
             umax_awake_prog_taishin = {
                 name = "Awakening (#1#/#2#)",
-                text = {
-                    "Win 2 last-hand clutches",
-                    "starting under 50% of Blind",
-                },
+                text = { "Win 2 Blinds on last hand under redline" },
             },
             umax_awake_done_taishin = {
                 name = "Signature: Lone Shadow",
                 text = {
-                    "Threshold rises to 75%;",
-                    "retriggers left & right Umas",
+                    "Redline widens to 75%; retriggers",
+                    "both left & right adjacent Umas",
                 },
             },
             umax_awake_prog_acute = {
                 name = "Awakening (#1#/#2#)",
                 text = {
-                    "Win a Blind while holding",
-                    "4+ Dirt cards",
+                    "4 rounds: play/hold Dirt or win",
+                    "with Dirt in deck (Ante 2+ counts)",
                 },
             },
             umax_awake_done_acute = {
                 name = "Signature: Ageless Dirt Emperor",
                 text = {
-                    "Held Dirt advances Dirt ramp",
-                    "and grants X1.15 Mult",
+                    "Held Dirt also boosts global",
+                    "Dirt ramp & gives X1.15 Mult",
                 },
             },
             umax_awake_prog_condor = {
                 name = "Awakening (#1#/#2#)",
                 text = {
-                    "Win with equal Turf/Blossom",
-                    "& Dirt/Mossy counts (8+ each)",
+                    "3 rounds: deck has 1+ Turf/Blossom",
+                    "& 1+ Dirt/Mossy (or 3+ total)",
                 },
             },
             umax_awake_done_condor = {
                 name = "Signature: World Condor",
                 text = {
-                    "Any terrain mix triggers;",
-                    "auto-converts 1 plain card",
+                    "Any mix triggers; auto-converts",
+                    "plain cards to smaller terrain",
                 },
             },
             umax_awake_prog_kawakami = {
                 name = "Awakening (#1#/#2#)",
                 text = {
-                    "Smash 3 number cards",
-                    "with Kawakami's punch",
+                    "4 rounds: smash a card or score",
+                    "2+ Face cards in one hand",
                 },
             },
             umax_awake_done_kawakami = {
                 name = "Signature: Iron-Fist Princess",
                 text = {
-                    "Targets rightmost plain number",
-                    "and absorbs rank as +Mult",
+                    "Smashes rightmost plain number",
+                    "& absorbs its rank as Mult",
                 },
             },
             umax_awake_prog_kinghalo = {
                 name = "Awakening (#1#/#2#)",
                 text = {
-                    "Trigger Score-K-Hold-Q on",
-                    "3 consecutive hands",
+                    "4 rounds: score K with Q in play,",
+                    "or score 2+ Face cards",
                 },
             },
             umax_awake_done_kinghalo = {
                 name = "Signature: First-Rate Crown",
                 text = {
-                    "Scoring K & held Q retrigger",
-                    "each other; 1st K adds Heart Q",
+                    "Scoring K & held Q retrigger each",
+                    "other; 1st K adds Heart Q to deck",
                 },
             },
             umax_awake_prog_machan = {
                 name = "Awakening (#1#/#2#)",
                 text = {
-                    "Destroy 2 distinct ranks",
-                    "across the run",
+                    "4 rounds: destroy a new rank or",
+                    "clear with <=3 scoring cards",
                 },
             },
             umax_awake_done_machan = {
                 name = "Signature: Eternal Memory",
                 text = {
-                    "Further destroys +X0.15;",
-                    "last copy of rank scores X2",
+                    "Destroys give +X0.15 Mult;",
+                    "last card of a rank gives X2",
                 },
             },
             umax_awake_prog_ines = {
                 name = "Awakening (#1#/#2#)",
                 text = {
-                    "Land 1st hand in 50%-99%",
-                    "of Blind 3 times",
+                    "4 rounds: 1st hand 50%-99%",
+                    "or 1st-hand Blind clear",
                 },
             },
             umax_awake_done_ines = {
                 name = "Signature: Gale Pacemaker",
                 text = {
-                    "+1 hand size; 1st hand 50-99%",
+                    "+1 hand size; 50%-99% 1st hand",
                     "gives 2nd hand X2.5 & +$6",
                 },
             },
             umax_awake_prog_ticket = {
                 name = "Awakening (#1#/#2#)",
                 text = {
-                    "Win 3 Blinds on a play",
-                    "with 0 discards remaining",
+                    "4 rounds: discard at least once",
+                    "or clear with 0 discards left",
                 },
             },
             umax_awake_done_ticket = {
                 name = "Signature: Derby Passion",
                 text = {
-                    "0 discards play gives X2.25;",
-                    "each discard adds +4 Chips",
-                    "{C:inactive}(Currently {C:chips}+#1#{C:inactive} Chips)",
+                    "0 discards left gives X2.25 Mult;",
+                    "each discard +4 perma Chips",
+                    "{C:inactive}(Perma {C:chips}+#1#{C:inactive} Chips)",
                 },
             },
             umax_awake_prog_rice = {
                 name = "Awakening (#1#/#2#)",
-                text = {
-                    "Clear 3 Blinds on Boss",
-                    "or last hand",
-                },
+                text = { "Win 3 Blinds on Boss or last hand" },
             },
             umax_awake_done_rice = {
                 name = "Signature: Black Assassin Hero",
                 text = {
-                    "No self-debuff; Boss cut 25%",
-                    "and scoring cards X1.3",
+                    "No self-debuff; Boss -25% Chips;",
+                    "scoring cards rise to X1.3 Mult",
                 },
             },
             umax_awake_prog_miracle = {
                 name = "Awakening (#1#/#2#)",
-                text = {
-                    "Miss Lucky triggers 3 times",
-                    "in one round",
-                },
+                text = { "4 rounds: prob miss or failed hand" },
             },
             umax_awake_done_miracle = {
                 name = "Signature: Miracle Reversal",
                 text = {
-                    "Each miss also stacks X1.25",
-                    "on later scoring cards",
+                    "Each miss also compounds X1.25",
+                    "on later scoring cards this round",
                 },
             },
             umax_awake_prog_verxina = {
                 name = "Awakening (#1#/#2#)",
-                text = {
-                    "Win 4 Blinds using your",
-                    "2nd most played hand",
-                },
+                text = { "Win 3 Blinds with 2nd most-played hand" },
             },
             umax_awake_done_verxina = {
                 name = "Signature: Queen's Coronation",
                 text = {
-                    "1st & 2nd hands get 1.5x bonus;",
-                    "tied counts grant X1.40 Mult",
+                    "1st & 2nd hands get 1.5x boost;",
+                    "tied play count gives X1.40 Mult",
                 },
             },
             umax_awake_prog_diamond = {
                 name = "Awakening (#1#/#2#)",
                 text = {
-                    "End 3 consecutive rounds",
-                    "with exact $10 multiples",
+                    "4 rounds: score 2+ Diamonds or",
+                    "end round at $12+ / $10 multiple",
                 },
             },
             umax_awake_done_diamond = {
                 name = "Signature: Shattered Jinx",
                 text = {
-                    "Modified Diamonds X1.45;",
-                    "spawns Negative Tarot at EOR",
+                    "Modified Diamonds rise to X1.55;",
+                    "EOR spawns 1 Negative Tarot",
                 },
             },
             umax_awake_prog_tsuyoshi = {
                 name = "Awakening (#1#/#2#)",
                 text = {
-                    "Beat a Boss with 3+ Umas",
-                    "under 60% top-3 rate",
+                    "Beat 2 Bosses with 2+ Umas under",
+                    "60% historical top-3 rate",
                 },
             },
             umax_awake_done_tsuyoshi = {
                 name = "Signature: Unbroken Spirit",
                 text = {
-                    "All <60% Umas count as 100%",
-                    "for Orfevre/Donna/Kris S",
+                    "<60% Umas count as 100% for",
+                    "Orfevre / Donna / Kris S / Triple Hall",
                 },
             },
             umax_awake_prog_staygold = {
                 name = "Awakening (#1#/#2#)",
-                text = {
-                    "Clear within 100%-120%",
-                    "of Blind 2 times",
-                },
+                text = { "Clear within 100%-120% 4 times" },
             },
             umax_awake_done_staygold = {
                 name = "Signature: Golden Journey",
                 text = {
-                    "Precise clear clones last",
-                    "scoring card as Gold in deck",
+                    "Exact clear copies last scoring",
+                    "card as Gold into deck",
                 },
             },
             umax_awake_prog_windy = {
                 name = "Awakening (#1#/#2#)",
-                text = {
-                    "Hit the Mult branch",
-                    "8 times across the run",
-                },
+                text = { "Hit the Mult branch in 4 rounds" },
             },
             umax_awake_done_windy = {
                 name = "Signature: Wild Wind Harvest",
                 text = {
-                    "Always +18 Mult AND $2,",
-                    "1/4 rightmost card Lucky",
+                    "Gives BOTH +18 Mult & $2;",
+                    "1/4 chance rightmost turns Lucky",
                 },
             },
             umax_awake_prog_flash = {
                 name = "Awakening (#1#/#2#)",
                 text = {
-                    "3 non-skipped Blinds in a",
-                    "row with 175%+ score",
+                    "4 straight unskipped Blinds",
+                    "scoring 150%+ each",
                 },
             },
             umax_awake_done_flash = {
                 name = "Signature: Precision Flash",
                 text = {
-                    "Overkill bounty cap -> 16 tiers;",
-                    "+X0.2 per +50% over (max +X1/rd)",
+                    "Overkill cap 16 tiers; +X0.2 per",
+                    "+50% over (cap +X1/Blind)",
                 },
             },
             umax_awake_prog_pocket = {
                 name = "Awakening (#1#/#2#)",
-                text = {
-                    "Defeat 3 Boss Blinds",
-                    "while carrying Pocket",
-                },
+                text = { "Beat 3 Boss Blinds while owned" },
             },
             umax_awake_done_pocket = {
                 name = "Signature: Jungle Ruler",
                 text = {
-                    "Non-Boss base Xmult doubled;",
-                    "Boss win makes next packs free",
+                    "Base XMult doubles on non-Boss;",
+                    "Boss clear makes next shop packs free",
                 },
             },
             umax_awake_prog_ntr = {
                 name = "Awakening (#1#/#2#)",
-                text = {
-                    "Play 2 Straights with",
-                    "distinct rank spans",
-                },
+                text = { "Play a Straight in 3 rounds" },
             },
             umax_awake_done_ntr = {
                 name = "Signature: Top Road Crown",
                 text = {
-                    "Straights count as Straight",
-                    "Flush; Straight cards X1.2",
+                    "All Straights count as Straight Flush;",
+                    "Straight cards give X1.2 Mult",
                 },
             },
             umax_awake_prog_robroy = {
                 name = "Awakening (#1#/#2#)",
-                text = {
-                    "Win 1 Blind all-odd and",
-                    "1 Blind all-even hand",
-                },
+                text = { "Play all-odd or all-even in 4 rounds" },
             },
             umax_awake_done_robroy = {
                 name = "Signature: Heroic Epic",
                 text = {
-                    "All-odd retriggers scoring;",
-                    "all-even gives X2.25 Mult",
+                    "All-odd retriggers scoring cards 1x;",
+                    "all-even grants X2.25 Mult",
                 },
             },
             umax_awake_prog_sounds = {
                 name = "Awakening (#1#/#2#)",
                 text = {
-                    "Play 2 hands w/ 5 ranks (3+ suits",
-                    "scoring or 4 suits played)",
+                    "4 rounds: 4+ ranks (3+ scoring",
+                    "suits or 4 played suits)",
                 },
             },
             umax_awake_done_sounds = {
                 name = "Signature: Symphony of Earth",
                 text = {
-                    "Grants X(1 + distinct suits",
-                    "* 0.35) Mult",
+                    "Grants X(1 + suits x 0.35) Mult",
+                    "based on distinct suits played",
                 },
             },
             umax_awake_prog_dantsu = {
                 name = "Awakening (#1#/#2#)",
-                text = {
-                    "Win a Blind while holding",
-                    "5+ enhanced cards",
-                },
+                text = { "3x: clear while holding 1+ enhanced" },
             },
             umax_awake_done_dantsu = {
                 name = "Signature: Blazing Legacy",
                 text = {
-                    "Held enhanced X1.15; EOR",
-                    "leftmost plain inherits mod",
+                    "Held enhanced give X1.15 Mult;",
+                    "EOR leftmost plain inherits mod",
                 },
             },
             umax_awake_prog_kraft = {
                 name = "Awakening (#1#/#2#)",
-                text = {
-                    "End 3 consecutive rounds",
-                    "with full consumable slots",
-                },
+                text = { "4 rounds: use consumable or full slots" },
             },
             umax_awake_done_kraft = {
                 name = "Signature: Golden Generation",
                 text = {
-                    "+1 consumable slot and",
-                    "X1.2 Mult per held consumable",
+                    "+1 consumable slot; each held",
+                    "consumable grants X1.2 Mult",
                 },
             },
             umax_awake_prog_buena = {
                 name = "Awakening (#1#/#2#)",
                 text = {
-                    "Trigger held Steel/Gold",
-                    "4+ times in one hand",
+                    "4 rounds: trigger held Steel/Gold",
+                    "or hold 1+ Steel/Gold in deck",
                 },
             },
             umax_awake_done_buena = {
                 name = "Signature: Grand Vista Queen",
                 text = {
-                    "1st-hand Steel is permanent;",
-                    "held Steel/Gold gives +20",
+                    "1st hand rightmost plain turns",
+                    "perma Steel; held Steel/Gold +20",
                 },
+            },
+
+            -- ================================================================
+            -- V5 Full-Roster 125 New Awakenings (165/165 Total)
+            -- ================================================================
+            umax_awake_prog_helios = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score Clubs/Diamonds in 4 rounds" },
+            },
+            umax_awake_done_helios = {
+                name = "Signature: Party Wave",
+                text = { "Scoring Clubs/Diamonds: +14 Chips & X1.07" },
+            },
+            umax_awake_prog_daiwa = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score Q in 4 rounds" },
+            },
+            umax_awake_done_daiwa = {
+                name = "Signature: Crimson No.1",
+                text = { "Scoring Q: +18 Chips & X1.12" },
+            },
+            umax_awake_prog_agnes = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score 2+ Face cards in 4 rounds" },
+            },
+            umax_awake_done_agnes = {
+                name = "Signature: All-Track Oshi",
+                text = { "Retrigger all scoring Q 1x" },
+            },
+            umax_awake_prog_turbo = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win 4 Blinds" },
+            },
+            umax_awake_done_turbo = {
+                name = "Signature: Full-Boost Turbo",
+                text = { "X1.18 Mult; +3 perma Mult/Blind (cap 120)" },
+            },
+            umax_awake_prog_mambo = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Use consumable or win 4x" },
+            },
+            umax_awake_done_mambo = {
+                name = "Signature: Mambo March",
+                text = { "Main: +20 Chips, +5 Mult, X1.23" },
+            },
+            umax_awake_prog_norn = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win 4 Blinds" },
+            },
+            umax_awake_done_norn = {
+                name = "Signature: Kasamatsu Ace",
+                text = { "X1.2 Mult; EOR +$1 per Uma" },
+            },
+            umax_awake_prog_obey = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score 4+ cards in 4 rounds" },
+            },
+            umax_awake_done_obey = {
+                name = "Signature: Unmasked Dawn",
+                text = { "Scoring cards +1 perma Mult & +10 Chips" },
+            },
+            umax_awake_prog_fuku = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win 4 Blinds" },
+            },
+            umax_awake_done_fuku = {
+                name = "Signature: Great Fortune",
+                text = { "X1.3 Mult; Boss win spawns 1 Tarot" },
+            },
+            umax_awake_prog_love = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score Hearts in 4 rounds" },
+            },
+            umax_awake_done_love = {
+                name = "Signature: Crimson Devotion",
+                text = { "Scoring Hearts: +11 Chips & X1.09" },
+            },
+            umax_awake_prog_lilac = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score Lucky or win 4x" },
+            },
+            umax_awake_done_lilac = {
+                name = "Signature: Lucky Bloom",
+                text = { "Lucky: +25C X1.14; Main X1.18" },
+            },
+            umax_awake_prog_neo = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Use consumable or win 4x" },
+            },
+            umax_awake_done_neo = {
+                name = "Signature: Cosmic Observer",
+                text = { "X(1.2 + hand lvl x 0.08) Mult (cap X1.7)" },
+            },
+            umax_awake_prog_mini = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Play last hand or win 4x" },
+            },
+            umax_awake_done_mini = {
+                name = "Signature: Comeback Lady",
+                text = { "X1.23 Mult (X1.66 on last hand)" },
+            },
+            umax_awake_prog_maruzensky = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win Blinds: 4 pts (Ante 2+ 1-shot=2)" },
+            },
+            umax_awake_done_maruzensky = {
+                name = "Signature: Red Supercar",
+                text = { "1st hand: X1.45 Mult & retrigger 1st card" },
+            },
+            umax_awake_prog_ebeyan = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score Ace or Dirt in 4 rounds" },
+            },
+            umax_awake_done_ebeyan = {
+                name = "Signature: Desert Sovereign",
+                text = { "Scoring Ace/Dirt: +15 Chips & X1.1" },
+            },
+            umax_awake_prog_vivlos = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win 4 Blinds" },
+            },
+            umax_awake_done_vivlos = {
+                name = "Signature: Dubai Heiress",
+                text = { "X1.25 (+X0.12 per $15, cap X1.6); EOR +$2" },
+            },
+            umax_awake_prog_tact = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score Turf/Blossom or win 4x" },
+            },
+            umax_awake_done_tact = {
+                name = "Signature: Undefeated Tiara",
+                text = { "Turf/Blossom: +15C X1.11; Main X1.2" },
+            },
+            umax_awake_prog_opera = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Beat 4 Boss Blinds" },
+            },
+            umax_awake_done_opera = {
+                name = "Signature: Overlord Opera",
+                text = { "X1.35 Mult (Boss X1.41); EOR +$3" },
+            },
+            umax_awake_prog_aruvu = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score Clubs in 4 rounds" },
+            },
+            umax_awake_done_aruvu = {
+                name = "Signature: Emerald Empress",
+                text = { "Scoring Clubs: +14 Chips & X1.07" },
+            },
+            umax_awake_prog_belno = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win 4 Blinds" },
+            },
+            umax_awake_done_belno = {
+                name = "Signature: Master Cobbler",
+                text = { "X1.15 (+X0.1/Uma, cap X1.6)" },
+            },
+            umax_awake_prog_tachyon = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win Blinds: 4 pts (Ante 2+ prob=2)" },
+            },
+            umax_awake_done_tachyon = {
+                name = "Signature: Tachyon Horizon",
+                text = { "Main: +20 Chips, +7 Mult, X1.23" },
+            },
+            umax_awake_prog_mayano = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Discard or win 4x" },
+            },
+            umax_awake_done_mayano = {
+                name = "Signature: Top Gun Ace",
+                text = { "Main: +20 Chips & X1.3 Mult" },
+            },
+            umax_awake_prog_festa = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Beat 2 Boss Blinds" },
+            },
+            umax_awake_done_festa = {
+                name = "Signature: All-In Gambler",
+                text = { "Main: +20 Chips, +5 Mult, X1.27" },
+            },
+            umax_awake_prog_dober = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win 4 Blinds" },
+            },
+            umax_awake_done_dober = {
+                name = "Signature: Mejiro Glory",
+                text = { "Main: +25 Chips, +7 Mult, X1.16" },
+            },
+            umax_awake_prog_orfevre = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win Blinds: 4 pts (Ante 2+ Boss=2)" },
+            },
+            umax_awake_done_orfevre = {
+                name = "Signature: Golden Tyrant",
+                text = { "Main: +20 Chips, +5 Mult, X1.16" },
+            },
+            umax_awake_prog_rudolf = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Beat 2 Boss Blinds" },
+            },
+            umax_awake_done_rudolf = {
+                name = "Signature: Seven-Crown Emperor",
+                text = { "X1.35 Mult (Boss X1.36); EOR +$2" },
+            },
+            umax_awake_prog_g_city = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win 4 Blinds" },
+            },
+            umax_awake_done_g_city = {
+                name = "Signature: Runway Star",
+                text = { "X1.25 (+X0.12 per $20, cap X1.5); EOR +$2" },
+            },
+            umax_awake_prog_nature = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win 4 Blinds" },
+            },
+            umax_awake_done_nature = {
+                name = "Signature: Bronze Comeback",
+                text = { "Main: +25 Chips, +6 Mult, X1.2" },
+            },
+            umax_awake_prog_air = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score enhanced or win 4x" },
+            },
+            umax_awake_done_air = {
+                name = "Signature: Empress Authority",
+                text = { "Scoring enhanced: +15C, +2M, X1.06" },
+            },
+            umax_awake_prog_feno = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win 4 Blinds" },
+            },
+            umax_awake_done_feno = {
+                name = "Signature: Iron Black Crown",
+                text = { "X1.15 (+X0.09/Uma, cap X1.55)" },
+            },
+            umax_awake_prog_almond = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score 5 cards in 4 rounds" },
+            },
+            umax_awake_done_almond = {
+                name = "Signature: Nine-Crown Myth",
+                text = { "Main: +25 Chips, +5 Mult, X1.29" },
+            },
+            umax_awake_prog_donna = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win 4 Blinds" },
+            },
+            umax_awake_done_donna = {
+                name = "Signature: Iron Lady",
+                text = { "Main: +20 Chips, +4 Mult, X1.23" },
+            },
+            umax_awake_prog_casino = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win 4 Blinds" },
+            },
+            umax_awake_done_casino = {
+                name = "Signature: Vegas High Roller",
+                text = { "Main: +20 Chips, +5 Mult, X1.25" },
+            },
+            umax_awake_prog_rickey = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score Lucky/Gold or win 4x" },
+            },
+            umax_awake_done_rickey = {
+                name = "Signature: Feng Shui Fortune",
+                text = { "Lucky/Gold: +20C X1.11; Main X1.2; EOR +$2" },
+            },
+            umax_awake_prog_desire = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win 4 Blinds" },
+            },
+            umax_awake_done_desire = {
+                name = "Signature: Scarlet Desire",
+                text = { "Main: +25 Chips, +6 Mult, X1.23" },
+            },
+            umax_awake_prog_creek = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win 4 Blinds" },
+            },
+            umax_awake_done_creek = {
+                name = "Signature: Gentle Radiance",
+                text = { "X1.25 (+X0.11/Common, cap X1.7)" },
+            },
+            umax_awake_prog_bouquetd = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score 2+ Face cards in 4 rounds" },
+            },
+            umax_awake_done_bouquetd = {
+                name = "Signature: Golden Bouquet",
+                text = { "Scoring Faces: +15C, +3M, X1.07" },
+            },
+            umax_awake_prog_transcend = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score 2+ Face cards in 4 rounds" },
+            },
+            umax_awake_done_transcend = {
+                name = "Signature: Overclock Break",
+                text = { "Glass: +20C X1.11; Main X1.23" },
+            },
+            umax_awake_prog_curren = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score 2+ Face cards in 4 rounds" },
+            },
+            umax_awake_done_curren = {
+                name = "Signature: Cute Supremacy",
+                text = { "Scoring Faces: +12C, +2M, X1.09" },
+            },
+            umax_awake_prog_nishino = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score Turf/Blossom or win 4x" },
+            },
+            umax_awake_done_nishino = {
+                name = "Signature: Spring Blossom",
+                text = { "Turf/Blossom: +15C X1.1; Main X1.23" },
+            },
+            umax_awake_prog_laurel = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score Blossom/Turf or win 4x" },
+            },
+            umax_awake_done_laurel = {
+                name = "Signature: Laurel Sakura",
+                text = { "Blossom/Turf: +20C X1.12; Main X1.25" },
+            },
+            umax_awake_prog_inari = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score Dirt/Mossy or win 4x" },
+            },
+            umax_awake_done_inari = {
+                name = "Signature: Edo Champion",
+                text = { "Dirt/Mossy: +20C X1.11; Main X1.23" },
+            },
+            umax_awake_prog_seiun = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win Blinds: 4 pts (Ante 2+ 1-shot=2)" },
+            },
+            umax_awake_done_seiun = {
+                name = "Signature: Trickster Breeze",
+                text = { "1st hand: X1.34 Mult & retrigger 1st card" },
+            },
+            umax_awake_prog_cafe = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Discard or win 4x" },
+            },
+            umax_awake_done_cafe = {
+                name = "Signature: Phantom Espresso",
+                text = { "Scoring Spades/Clubs: +11 Chips & X1.07" },
+            },
+            umax_awake_prog_cb = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Play last hand or win 4x" },
+            },
+            umax_awake_done_cb = {
+                name = "Signature: Free Triple Crown",
+                text = { "X1.23 Mult (X1.69 on last hand)" },
+            },
+            umax_awake_prog_fuji = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score Turf/Blossom or win 4x" },
+            },
+            umax_awake_done_fuji = {
+                name = "Signature: Miracle Stage",
+                text = { "1st hand: X1.29 Mult & retrigger 1st card" },
+            },
+            umax_awake_prog_bamboo = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score Dirt/Stone/Mossy or win 4x" },
+            },
+            umax_awake_done_bamboo = {
+                name = "Signature: Iron Discipline",
+                text = { "Dirt/Stone/Mossy: +20C X1.11; Main X1.2" },
+            },
+            umax_awake_prog_akebono = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score 5 cards in 4 rounds" },
+            },
+            umax_awake_done_akebono = {
+                name = "Signature: Yokozuna Feast",
+                text = { "Main: +35 Chips, +6 Mult, X1.23" },
+            },
+            umax_awake_prog_tarumae = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score Dirt or win 4x" },
+            },
+            umax_awake_done_tarumae = {
+                name = "Signature: Tomakomai Star",
+                text = { "Dirt: +15C X1.12; Main X1.23; EOR +$2" },
+            },
+            umax_awake_prog_taiki = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score enhanced or win 4x" },
+            },
+            umax_awake_done_taiki = {
+                name = "Signature: Mile Sovereign",
+                text = { "Scoring enhanced: +15C, +3M, X1.07" },
+            },
+            umax_awake_prog_biko = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score Turf/Blossom or win 4x" },
+            },
+            umax_awake_done_biko = {
+                name = "Signature: Carrot Ranger EX",
+                text = { "Scoring cards +7 perma Chips; X1.2 Mult" },
+            },
+            umax_awake_prog_biwa = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score a Face card in 4 rounds" },
+            },
+            umax_awake_done_biwa = {
+                name = "Signature: Precision Theory",
+                text = { "Main: +30 Chips, +6 Mult, X1.2" },
+            },
+            umax_awake_prog_sweep = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Use consumable or win 4x" },
+            },
+            umax_awake_done_sweep = {
+                name = "Signature: True Witchcraft",
+                text = { "X1.27 Mult; Boss win spawns 1 Tarot" },
+            },
+            umax_awake_prog_fine = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score Q/K in 4 rounds" },
+            },
+            umax_awake_done_fine = {
+                name = "Signature: Royal Grace",
+                text = { "Scoring Q/K: +15 Chips & X1.1; EOR +$2" },
+            },
+            umax_awake_prog_sirius = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score exact 3 or win 4x" },
+            },
+            umax_awake_done_sirius = {
+                name = "Signature: Sirius Blaze",
+                text = { "Main: +20 Chips, +5 Mult, X1.27" },
+            },
+            umax_awake_prog_ramonu = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score Q in 4 rounds" },
+            },
+            umax_awake_done_ramonu = {
+                name = "Signature: Immortal Tiara",
+                text = { "Retrigger scoring Q 1x; X1.5 Mult" },
+            },
+            umax_awake_prog_katsuragi = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win Blinds: 4 pts (Ante 2+ 1-shot=2)" },
+            },
+            umax_awake_done_katsuragi = {
+                name = "Signature: Japan Cup Ace",
+                text = { "1st hand: X1.31 Mult & retrigger 1st card" },
+            },
+            umax_awake_prog_ikuno = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win 4 Blinds" },
+            },
+            umax_awake_done_ikuno = {
+                name = "Signature: Iron Runner",
+                text = { "X1.23 Mult; +12 perma Chips/Blind (cap 400)" },
+            },
+            umax_awake_prog_ryan = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score 4+ cards in 4 rounds" },
+            },
+            umax_awake_done_ryan = {
+                name = "Signature: Iron Muscle",
+                text = { "X1.23 Mult; +3 perma Mult/Blind (cap 120)" },
+            },
+            umax_awake_prog_ayabe = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win 4 Blinds" },
+            },
+            umax_awake_done_ayabe = {
+                name = "Signature: Vega Starlight",
+                text = { "X1.25 Mult (X1.6 on last hand)" },
+            },
+            umax_awake_prog_kitasan = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win Blinds: 4 pts (Ante 2+ Boss=2)" },
+            },
+            umax_awake_done_kitasan = {
+                name = "Signature: Grand Festival",
+                text = { "Main: +25 Chips, +7 Mult, X1.23" },
+            },
+            umax_awake_prog_shakur = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score 3+ cards in 4 rounds" },
+            },
+            umax_awake_done_shakur = {
+                name = "Signature: Logic Singularity",
+                text = { "Main: +30 Chips, +5 Mult, X1.23" },
+            },
+            umax_awake_prog_palmer = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score Hearts/Diamonds in 4 rounds" },
+            },
+            umax_awake_done_palmer = {
+                name = "Signature: Frontline Gale",
+                text = { "Scoring Hearts/Diamonds: +12 Chips & X1.07" },
+            },
+            umax_awake_prog_cheval = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score Spades in 4 rounds" },
+            },
+            umax_awake_done_cheval = {
+                name = "Signature: Azure Grand Prix",
+                text = { "Scoring Spades: +14 Chips & X1.08" },
+            },
+            umax_awake_prog_bright = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score 1-2 cards or win 4x" },
+            },
+            umax_awake_done_bright = {
+                name = "Signature: Serene Brightness",
+                text = { "Held cards +10 Chips; Main X1.2" },
+            },
+            umax_awake_prog_ardan = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score Hearts in 4 rounds" },
+            },
+            umax_awake_done_ardan = {
+                name = "Signature: Crystal Heart",
+                text = { "Scoring Hearts: +13 Chips & X1.08" },
+            },
+            umax_awake_prog_dream = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win 4 Blinds" },
+            },
+            umax_awake_done_dream = {
+                name = "Signature: Dream Odyssey",
+                text = { "Retrigger 1st 2 cards 1x; X1.18 Mult" },
+            },
+            umax_awake_prog_jordan = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Reroll shop or win 4x" },
+            },
+            umax_awake_done_jordan = {
+                name = "Signature: Trendsetter Dash",
+                text = { "X1.23 Mult; +12 perma Chips/Blind (cap 400)" },
+            },
+            umax_awake_prog_yukino = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win 4 Blinds" },
+            },
+            umax_awake_done_yukino = {
+                name = "Signature: Morioka Snow",
+                text = { "X1.25 (+X0.12/Common, cap X1.65)" },
+            },
+            umax_awake_prog_yaeno = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win 4 Blinds" },
+            },
+            umax_awake_done_yaeno = {
+                name = "Signature: Invincible Stance",
+                text = { "Main: +30 Chips, +6 Mult, X1.2" },
+            },
+            umax_awake_prog_crown = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win 4 Blinds" },
+            },
+            umax_awake_done_crown = {
+                name = "Signature: Crown Majesty",
+                text = { "X1.25 (+X0.11 per $15, cap X1.6); EOR +$2" },
+            },
+            umax_awake_prog_kriss = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win Blinds: 4 pts (Ante 2+ Boss=2)" },
+            },
+            umax_awake_done_kriss = {
+                name = "Signature: Obsidian Lance",
+                text = { "Main: +20 Chips, +4 Mult, X1.16" },
+            },
+            umax_awake_prog_duramente = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win Blinds: 4 pts (Ante 2+ Boss=2)" },
+            },
+            umax_awake_done_duramente = {
+                name = "Signature: Sovereign Duet",
+                text = { "Main: +25 Chips, +6 Mult, X1.18" },
+            },
+            umax_awake_prog_marvelous = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win Blinds: 4 pts (Ante 2+ prob=2)" },
+            },
+            umax_awake_done_marvelous = {
+                name = "Signature: Marvelous World",
+                text = { "Main: +25 Chips, +6 Mult, X1.23" },
+            },
+            umax_awake_prog_messiah = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Beat 2 Boss Blinds" },
+            },
+            umax_awake_done_messiah = {
+                name = "Signature: Dawn Messiah",
+                text = { "X1.35 Mult (Boss X1.39); EOR +$2" },
+            },
+            umax_awake_prog_ksmiracle = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win 4 Blinds" },
+            },
+            umax_awake_done_ksmiracle = {
+                name = "Signature: Wings of Miracle",
+                text = { "Main: +25 Chips, +5 Mult, X1.27" },
+            },
+            umax_awake_prog_chrono = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win Blinds: 4 pts (Ante 2+ prob=2)" },
+            },
+            umax_awake_done_chrono = {
+                name = "Signature: Genesis Chronicle",
+                text = { "Main: +20 Chips, +6 Mult, X1.25" },
+            },
+            umax_awake_prog_brian = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win Blinds: 4 pts (Ante 2+ Boss=2)" },
+            },
+            umax_awake_done_brian = {
+                name = "Signature: Shadow Triple Crown",
+                text = { "Main: +30 Chips, +7 Mult, X1.2" },
+            },
+            umax_awake_prog_calstone = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score 3+ cards in 4 rounds" },
+            },
+            umax_awake_done_calstone = {
+                name = "Signature: Light-Speed Straight",
+                text = { "Main: +30 Chips, +6 Mult, X1.23" },
+            },
+            umax_awake_prog_durandal = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score rank <=6 in 4 rounds" },
+            },
+            umax_awake_done_durandal = {
+                name = "Signature: Sacred Blade",
+                text = { "Scoring <=6: +15 Chips & X1.08" },
+            },
+            umax_awake_prog_gimlet = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score 4+ cards in 4 rounds" },
+            },
+            umax_awake_done_gimlet = {
+                name = "Signature: Breaker Hammer",
+                text = { "X1.27 Mult; +4 perma Mult/Blind (cap 120)" },
+            },
+            umax_awake_prog_tapdance = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score 4+ cards in 4 rounds" },
+            },
+            umax_awake_done_tapdance = {
+                name = "Signature: Jazz Frontrunner",
+                text = { "Main: +25 Chips, +5 Mult, X1.27" },
+            },
+            umax_awake_prog_noreason = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score 3+ cards in 4 rounds" },
+            },
+            umax_awake_done_noreason = {
+                name = "Signature: Satsuki Storm",
+                text = { "Scoring cards +8 perma Chips; X1.23 Mult" },
+            },
+            umax_awake_prog_lovesonly = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score 5 cards in 4 rounds" },
+            },
+            umax_awake_done_lovesonly = {
+                name = "Signature: World's Beloved",
+                text = { "Main: +30 Chips, +6 Mult, X1.27" },
+            },
+            umax_awake_prog_cesario = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Use consumable or win 4x" },
+            },
+            umax_awake_done_cesario = {
+                name = "Signature: Dual Oaks Queen",
+                text = { "X1.18 Mult; +10 perma Chips/Blind (cap 400)" },
+            },
+            umax_awake_prog_pandora = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Use consumable or win 4x" },
+            },
+            umax_awake_done_pandora = {
+                name = "Signature: Box of Hope",
+                text = { "Scoring cards +7 perma Chips; X1.2 Mult" },
+            },
+            umax_awake_prog_espoir = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Use consumable or win 4x" },
+            },
+            umax_awake_done_espoir = {
+                name = "Signature: Sandstorm Hope",
+                text = { "X1.3 Mult; Boss win spawns 1 Track" },
+            },
+            umax_awake_prog_furioso = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win 4 Blinds" },
+            },
+            umax_awake_done_furioso = {
+                name = "Signature: NAR Sovereign",
+                text = { "Held cards +12 Chips; Main X1.25" },
+            },
+            umax_awake_prog_winvar = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Use consumable or win 4x" },
+            },
+            umax_awake_done_winvar = {
+                name = "Signature: Relentless Silver",
+                text = { "X1.32 Mult; Boss win spawns 1 Tarot" },
+            },
+            umax_awake_prog_zephyr = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win Blinds: 4 pts (Ante 2+ weather=2)" },
+            },
+            umax_awake_done_zephyr = {
+                name = "Signature: Zephyr Gale",
+                text = { "Main: +30 Chips, +6 Mult, X1.25" },
+            },
+            umax_awake_prog_chitose = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score Blossom/Turf or win 4x" },
+            },
+            umax_awake_done_chitose = {
+                name = "Signature: Chitose Sakura",
+                text = { "Blossom/Turf: +20C X1.11; Main X1.25" },
+            },
+            umax_awake_prog_blast = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score Dirt/Mossy or win 4x" },
+            },
+            umax_awake_done_blast = {
+                name = "Signature: Heavy Cannon",
+                text = { "Dirt/Mossy: +20C X1.11; Main X1.25" },
+            },
+            umax_awake_prog_believe = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score 4+ cards in 4 rounds" },
+            },
+            umax_awake_done_believe = {
+                name = "Signature: Sprint Belief",
+                text = { "Main: +35 Chips, +7 Mult, X1.27" },
+            },
+            umax_awake_prog_genuine = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score Hearts in 4 rounds" },
+            },
+            umax_awake_done_genuine = {
+                name = "Signature: Pure Crimson",
+                text = { "Scoring Hearts: +15 Chips & X1.09" },
+            },
+            umax_awake_prog_daringheart = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score 4+ cards in 4 rounds" },
+            },
+            umax_awake_done_daringheart = {
+                name = "Signature: Crimson-Noir Heart",
+                text = { "Main: +35 Chips, +7 Mult, X1.25" },
+            },
+            umax_awake_prog_meek = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score sealed or win 4x" },
+            },
+            umax_awake_done_meek = {
+                name = "Signature: Happy Full-Throttle",
+                text = { "Sealed: +20C X1.1; Main X1.23" },
+            },
+            umax_awake_prog_glasse = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win 4 Blinds" },
+            },
+            umax_awake_done_glasse = {
+                name = "Signature: Bittersweet Bloom",
+                text = { "X1.25 Mult; +18 perma Chips/Blind (cap 400)" },
+            },
+            umax_awake_prog_cocon = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score sealed or win 4x" },
+            },
+            umax_awake_done_cocon = {
+                name = "Signature: Starlight Cocon",
+                text = { "Sealed: +20C X1.11; Main X1.23" },
+            },
+            umax_awake_prog_rigantona = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score 1-2 cards or win 4x" },
+            },
+            umax_awake_done_rigantona = {
+                name = "Signature: Still Readiness",
+                text = { "Held cards +11 Chips; Main X1.25" },
+            },
+            umax_awake_prog_sonon = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Discard or win 4x" },
+            },
+            umax_awake_done_sonon = {
+                name = "Signature: Elfie Surge",
+                text = { "1st hand: X1.29 Mult & retrigger 1st card" },
+            },
+            umax_awake_prog_sugarlights = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Use consumable or win 4x" },
+            },
+            umax_awake_done_sugarlights = {
+                name = "Signature: Optical Lab",
+                text = { "X1.27 Mult; Boss win spawns 1 Training" },
+            },
+            umax_awake_prog_saintlite = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Use consumable or win 4x" },
+            },
+            umax_awake_done_saintlite = {
+                name = "Signature: First Triple Crown",
+                text = { "X1.18 Mult; +10 perma Chips/Blind (cap 400)" },
+            },
+            umax_awake_prog_speedsymboli = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win Blinds: 4 pts (Ante 2+ 1-shot=2)" },
+            },
+            umax_awake_done_speedsymboli = {
+                name = "Signature: Symboli Gale",
+                text = { "1st hand: X1.31 Mult & retrigger 1st card" },
+            },
+            umax_awake_prog_northflight = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win Blinds: 4 pts (Ante 2+ weather=2)" },
+            },
+            umax_awake_done_northflight = {
+                name = "Signature: Northern Flight",
+                text = { "Turf/Blossom: +20C X1.12; Main X1.27" },
+            },
+            umax_awake_prog_ruby = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score Hearts/Diamonds in 4 rounds" },
+            },
+            umax_awake_done_ruby = {
+                name = "Signature: Splendid Ruby",
+                text = { "Scoring Hearts/Diamonds: +14 Chips & X1.09" },
+            },
+            umax_awake_prog_royce = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score 3+ cards in 4 rounds" },
+            },
+            umax_awake_done_royce = {
+                name = "Signature: Ultimate Aesthetics",
+                text = { "Main: +30 Chips, +6 Mult, X1.27" },
+            },
+            umax_awake_prog_bubblegum = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score sealed or win 4x" },
+            },
+            umax_awake_done_bubblegum = {
+                name = "Signature: Bubblegum Miracle",
+                text = { "Sealed: +25C X1.11; Main X1.25" },
+            },
+            umax_awake_prog_kiseki = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win Blinds: 4 pts (Ante 2+ weather=2)" },
+            },
+            umax_awake_done_kiseki = {
+                name = "Signature: Miracle Downpour",
+                text = { "Dirt/Mossy: +20C X1.12; Main X1.27" },
+            },
+            umax_awake_prog_marche = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score Dirt or win 4x" },
+            },
+            umax_awake_done_marche = {
+                name = "Signature: Lorraine Miracle",
+                text = { "Dirt: +20C X1.14; Main X1.27" },
+            },
+            umax_awake_prog_logotype = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score 5 cards in 4 rounds" },
+            },
+            umax_awake_done_logotype = {
+                name = "Signature: Straight Emblem",
+                text = { "Main: +35 Chips, +7 Mult, X1.29" },
+            },
+            umax_awake_prog_rosekingdom = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score Hearts in 4 rounds" },
+            },
+            umax_awake_done_rosekingdom = {
+                name = "Signature: Rose Empire",
+                text = { "Scoring Hearts: +16 Chips & X1.09" },
+            },
+            umax_awake_prog_rulership = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score sealed or win 4x" },
+            },
+            umax_awake_done_rulership = {
+                name = "Signature: Sovereign Rule",
+                text = { "Sealed: +20C X1.12; Main X1.25" },
+            },
+            umax_awake_prog_phala = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score Blossom/Turf or win 4x" },
+            },
+            umax_awake_done_phala = {
+                name = "Signature: Orchid Radiance",
+                text = { "Held cards +12 Chips; Main X1.25" },
+            },
+            umax_awake_prog_marilyn = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Use consumable or win 4x" },
+            },
+            umax_awake_done_marilyn = {
+                name = "Signature: Vase Triumph",
+                text = { "Scoring Faces: +15C, +3M, X1.09" },
+            },
+            umax_awake_prog_venus = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Beat 2 Boss Blinds" },
+            },
+            umax_awake_done_venus = {
+                name = "Signature: L'Arc Starlight",
+                text = { "X1.35 Mult (Boss X1.44); EOR +$3" },
+            },
+            umax_awake_prog_godolphin = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win 4 Blinds" },
+            },
+            umax_awake_done_godolphin = {
+                name = "Signature: Goddess of Wisdom",
+                text = { "Held cards +15 Chips; Main X1.27" },
+            },
+            umax_awake_prog_byerley = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win 4 Blinds" },
+            },
+            umax_awake_done_byerley = {
+                name = "Signature: Goddess of Valor",
+                text = { "X1.15 (+X0.11/Uma, cap X1.7)" },
+            },
+            umax_awake_prog_samson = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score Mossy/Stone or win 4x" },
+            },
+            umax_awake_done_samson = {
+                name = "Signature: Monolith King",
+                text = { "Mossy/Stone: +25C X1.14; Main X1.3" },
+            },
+            umax_awake_prog_gran = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win Blinds: 4 pts (Ante 2+ weather=2)" },
+            },
+            umax_awake_done_gran = {
+                name = "Signature: Grand Encore",
+                text = { "Retrigger 1st 2 cards 1x; X1.24 Mult" },
+            },
+            umax_awake_prog_epiphaneia = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score sealed or win 4x" },
+            },
+            umax_awake_done_epiphaneia = {
+                name = "Signature: Divine Revelation",
+                text = { "Sealed: +25C X1.12; Main X1.29" },
+            },
+            umax_awake_prog_victoire = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score 4+ cards in 4 rounds" },
+            },
+            umax_awake_done_victoire = {
+                name = "Signature: Dubai World Cup",
+                text = { "Scoring cards +10 perma Chips; X1.29 Mult" },
+            },
+            umax_awake_prog_efforia = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win 4 Blinds" },
+            },
+            umax_awake_done_efforia = {
+                name = "Signature: Rising Crown",
+                text = { "Main: +30 Chips, +7 Mult, X1.29" },
+            },
+            umax_awake_prog_titleholder = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Win Blinds: 4 pts (Ante 2+ 1-shot=2)" },
+            },
+            umax_awake_done_titleholder = {
+                name = "Signature: Spring Shield",
+                text = { "1st hand: X1.38 Mult & retrigger 1st card" },
+            },
+            umax_awake_prog_haiseiko = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Use consumable or win 4x" },
+            },
+            umax_awake_done_haiseiko = {
+                name = "Signature: People's Idol",
+                text = { "X1.35 Mult (Boss X1.41); EOR +$4" },
+            },
+            umax_awake_prog_maurice = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score 5 cards in 4 rounds" },
+            },
+            umax_awake_done_maurice = {
+                name = "Signature: Asian Mile King",
+                text = { "Retrigger 1st 2 cards 1x; X1.3 Mult" },
+            },
+            umax_awake_prog_darley = {
+                name = "Awakening (#1#/#2#)",
+                text = { "Score sealed or win 4x" },
+            },
+            umax_awake_done_darley = {
+                name = "Signature: Ancestral Goddess",
+                text = { "Sealed: +25C X1.12; Main X1.34" },
             },
 
             -- V3 Spark Seals (1* / 2* / 3*) & Training Packs
@@ -1709,45 +2742,102 @@ return {
                     "{C:inactive}(Grows w/ Training; Wit cap X2.5)",
                 },
             },
+
+            -- Top-3 Rate Live Hints, Roster Tooltips & Keyword Explanations
+            umax_top3_info = {
+                name = "Race Record · Top-3 #1#",
+                text = {
+                    "1st:{C:attention}#2#{} 2nd:{C:attention}#3#{} 3rd:{C:attention}#4#{} ({C:attention}#5#{} races)",
+                    "{C:inactive}#6#{}",
+                },
+            },
+            umax_top3_info_renamed = {
+                name = "Race Record · Top-3 #1#",
+                text = {
+                    "(#6#) {C:attention}#2#-#3#-#4#{} / {C:attention}#5#{} races",
+                    "{C:inactive}#7#{}",
+                },
+            },
+            umax_top3_info_none = {
+                name = "Race Record · None",
+                text = {
+                    "No historical race record",
+                    "{C:inactive}#1#{}",
+                },
+            },
+            umax_top3_roster_empty = {
+                name = "#1#",
+                text = { "{C:inactive}No Uma Jokers on board{}" },
+            },
+            umax_top3_roster_1 = {
+                name = "#1#",
+                text = {
+                    "{C:green}#2#(#3#){}: #4#",
+                    "{C:inactive}#5#(#6#): #7#{}",
+                },
+            },
+            umax_top3_roster_2 = {
+                name = "#1#",
+                text = {
+                    "{C:green}#2#(#3#){}: #4#",
+                    "  #5#",
+                    "{C:inactive}#6#(#7#): #8#{}",
+                },
+            },
+            umax_top3_orfevre = {
+                name = "Board Top-3 Tiers",
+                text = {
+                    "{X:mult,C:white}100%{} (+X1.3): #2# {C:inactive}(#1#){}",
+                    "{C:mult}50-99%{} (+6M): #4# {C:inactive}(#3#){}",
+                    "{C:chips}<50%{} (+25C): #6# {C:inactive}(#5#){}",
+                },
+            },
+            umax_top3_duramente = {
+                name = "Active Targets",
+                text = {
+                    "Left: #1# ({C:attention}#2#{}W -> {C:mult}+#3#{}M)",
+                    "Right: #4# ({C:attention}#5#{}R -> {C:chips}+#6#{}C)",
+                },
+            },
         },
 
         Back = {
             b_umax_tracen_season = {
                 name = "Tracen Raising Deck",
                 text = {
-                    "Start {C:money}+$7{}, {C:umax_awake}Draft{} & {C:umax_train}Speed{}",
-                    "Awakening {C:attention}halved{}; shop {C:attention}2X{}",
-                    "Training grows {C:umax_train}Uma stats{}",
-                    "and Awakening progress",
-                    "1/2/3 Awake: {C:attention}+1C/+1J/X1.25{}",
+                    "{C:red}-1{} Joker slot; {C:umax_awake}Draft{} & {C:umax_train}Speed{}",
+                    "Training grows {C:umax_train}Uma stats{} & Awakening",
+                    "(Ante 2+); high req (5+) {C:attention}-1{}",
+                    "1/2 Awake: {C:attention}+1C / +1J{} (reclaim 5th)",
+                    "3+ Awake: {X:mult,C:white}X1.10{} each (max 3)",
                 },
             },
             b_umax_dual_track = {
                 name = "Dual Track Weather Deck",
                 text = {
-                    "Start w/ {C:umax_track}2 Turf/2 Dirt/1 Moss{}",
-                    "{C:umax_track}Monitor{}, {C:umax_sun}Sunny{}, & {C:umax_rain}Rain{}",
+                    "Start w/ {C:umax_track}2 Turf/2 Dirt{},",
+                    "{C:umax_track}Monitor{} & 1 random {C:umax_sun}Sunny{}/{C:umax_rain}Rain{}",
                     "Each Ante rolls Sun or Rain",
-                    "Opposed terrain loses 10 Chips",
+                    "Opposed terrain only {C:red}-5{} Chips",
                     "{C:umax_gold}Sunshower{} clears debuff & {X:mult,C:white}X1.5{}",
                 },
             },
             b_umax_four_styles = {
                 name = "Tactical Bounty Deck",
                 text = {
-                    "Interest cap {C:red}$2{}; pick 1 of 4",
+                    "{C:red}No interest{}; pick 1 of 4",
                     "styles as a {C:attention}persistent Emblem{}",
-                    "Grants 1 {C:umax_awake}matching Awakenable{}",
-                    "Uma & {C:attention}2X{} shop rate; Bounties",
-                    "scale {C:money}Emblem{} & Awakening",
+                    "Matching-style Umas appear {C:attention}2X{}",
+                    "in shop; Bounties scale {C:money}Emblem{}",
+                    "and advance Awakening",
                 },
             },
             b_umax_spark_bloodline = {
                 name = "Bloodline Spark Deck",
                 text = {
-                    "{C:red}-1{} hand, {C:money}+$6{}; 4x 1* ({C:chips}+40{})",
-                    "Start with {C:attention}Posterity & Pedigree{}",
-                    "Unlocks & doubles their rate",
+                    "Start {C:money}+$5{}; 4x {C:attention}1*{} Sparks ({C:chips}+45{})",
+                    "Start with {C:attention}Posterity & Pedigree{} (2X)",
+                    "Scoring Sparks grant {C:chips}+10*{} Chips",
                     "Destroyed/bred pass {C:chips}Chips{}",
                     "and upgrade Sparks {C:attention}1*->3*{}",
                 },
@@ -1853,8 +2943,8 @@ return {
                 text = {
                     "Copy {C:attention}#1#{} card's mod, edition,",
                     "and Spark (keeps star) to",
-                    "1 plain held card; advance",
-                    "leftmost Awakening {C:attention}+1{}",
+                    "1 plain held card; Ante 2+ advance",
+                    "Awakening {C:attention}+1{} (Ante 1: {C:money}+$4{})",
                 },
             },
         },
@@ -1863,8 +2953,8 @@ return {
             c_umax_tactic_front = {
                 name = "Front Emblem",
                 text = {
-                    "{C:attention}Keep & get 1 Front Uma{}: 1st hand",
-                    "0 discards retrig {C:attention}#1#{} & {X:mult,C:white}X#2#{}",
+                    "{C:attention}Keep & boost Front Umas{}: 1st hand",
+                    "0 disc retrig {C:attention}#1#{} & {X:mult,C:white}X#2#{}; later {C:chips}+25{}/{C:mult}+3{}",
                     "Bounty: 1-shot/0-disc {C:money}$#3#{} (B {C:money}$#4#{})",
                     "{C:inactive}(Won #5#; every 2: Awake +1)",
                 },
@@ -1881,17 +2971,17 @@ return {
             c_umax_tactic_late = {
                 name = "Late Emblem",
                 text = {
-                    "{C:attention}Keep & get 1 Late Uma{}: {C:red}+1{} disc",
-                    "Each disc: {C:chips}+#1#{} & {X:mult,C:white}+X#2#{} next",
-                    "Bounty: disc 5+ {C:money}$#3#{} (B {C:money}$#4#{})",
+                    "{C:attention}Keep & boost Late Umas{}: each disc",
+                    "grants {C:chips}+#1#{} & {X:mult,C:white}+X#2#{} next (max 4)",
+                    "Bounty: disc 4+ {C:money}$#3#{} (B {C:money}$#4#{})",
                     "{C:inactive}(Won #5#; every 2: Awake +1)",
                 },
             },
             c_umax_tactic_end = {
                 name = "End-Closer Emblem",
                 text = {
-                    "{C:attention}Keep & get 1 End Uma{}: H-1 {X:mult,C:white}X#1#{}",
-                    "Last {X:mult,C:white}X#2#{}; miss gives left +15",
+                    "{C:attention}Keep & boost End Umas{}: H-1 {X:mult,C:white}X#1#{}",
+                    "Last {X:mult,C:white}X#2#{}; miss gives left +20",
                     "Bounty: last hand {C:money}$#3#{} (B {C:money}$#4#{})",
                     "{C:inactive}(Won #5#; <60% bonus, /2 Aw+1)",
                 },
@@ -1959,9 +3049,9 @@ return {
             v_umax_triple_hall = {
                 name = "Triple Crown Hall",
                 text = {
-                    "Awakened Umas or Umas with",
-                    "{C:attention}#1#%+{} top-3 rate each grant",
-                    "{X:mult,C:white}X#2#{} Mult during scoring",
+                    "{C:umax_awake}Awakened{} or {C:attention}#1#%+{} top-3 Umas",
+                    "each give {X:mult,C:white}X#2#{} Mult on scoring",
+                    "{C:inactive}(Active: {C:attention}#3#{C:inactive})",
                 },
             },
         },
@@ -2026,8 +3116,8 @@ return {
             umax_weather_name_sunshower = "Sunshower - Dual Miracle",
             umax_weather_name_none = "Clear",
             umax_weather_eff_sunny = "Turf+15 & +1 spread",
-            umax_weather_eff_heatwave = "Turf+30 X1.2; H3 -1 hand",
-            umax_weather_eff_rain = "Dirt+4 no debuff; Moss+25",
+            umax_weather_eff_heatwave = "Turf+28 X1.2; H3 -1 hand",
+            umax_weather_eff_rain = "Dirt+4 no debuff; Moss+28",
             umax_weather_eff_typhoon = "Dirt+8 2x ramp; Moss+50",
             umax_weather_eff_sunshower = "No debuff! Turf+Dirt X1.5",
             umax_weather_eff_none = "Use Sunny or Rain",
@@ -2044,6 +3134,8 @@ return {
             umax_badge_tactic_active = "Active",
             umax_badge_trainee_draft = "Draft",
             umax_badge_weather_monitor = "Weather",
+            umax_badge_top3_prefix = "Top-3",
+            umax_badge_top3_none = "No Record",
             umax_badge_awakenable = "Awakenable",
             umax_badge_awake_prog = "Awake",
             umax_tactic_locked_front = "Front Emblem Locked!",
@@ -2071,8 +3163,8 @@ return {
             umax_awakened_banner = "Awakened! Signature Form!",
             umax_badge_awakened = "Signature*",
             umax_goldship_invert = "Inverted!",
-            umax_cfg_pure_pool = "Pure Uma Joker Pool (128 Umas Only)",
-            umax_cfg_awake_voice = "Official CV Awakening Voices (40 Umas)",
+            umax_cfg_pure_pool = "Pure Uma Joker Pool (165 Umas Only)",
+            umax_cfg_awake_voice = "Official CV Awakening Voices (161 Umas)",
             umax_cfg_anim_ssr = "Awakened SSR: ON=HD Shiny Anim / OFF=Pixel Static",
         },
     },

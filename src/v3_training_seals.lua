@@ -544,33 +544,33 @@ function UmaX.apply_tracen_uma_growth(uma_card, train_kind, mult_factor)
     local col = G.C.UMAX.TRAIN
 
     if kind == "speed" then
-        local add_c = 20 * f
+        local add_c = 6 * f
         ex.umax_train_chips = (tonumber(ex.umax_train_chips) or 0) + add_c
         msg = UmaX.loc_text("育成 +" .. tostring(add_c) .. "筹！", "Train +" .. tostring(add_c) .. " Chips!")
         col = G.C.CHIPS or G.C.UMAX.BLUE_SPARK
     elseif kind == "stamina" then
-        local add_m = 5 * f
+        local add_m = 1 * f
         ex.umax_train_mult = (tonumber(ex.umax_train_mult) or 0) + add_m
         msg = UmaX.loc_text("育成 +" .. tostring(add_m) .. "倍！", "Train +" .. tostring(add_m) .. " Mult!")
         col = G.C.MULT or G.C.UMAX.RED_SPARK
     elseif kind == "power" then
-        local add_c = 13 * f
-        local add_m = 3 * f
+        local add_c = 4 * f
+        local add_m = 1 * f
         ex.umax_train_chips = (tonumber(ex.umax_train_chips) or 0) + add_c
         ex.umax_train_mult = (tonumber(ex.umax_train_mult) or 0) + add_m
         msg = UmaX.loc_text("育成 +" .. tostring(add_c) .. "筹+" .. tostring(add_m) .. "倍！", "Train +" .. tostring(add_c) .. "/+" .. tostring(add_m) .. "!")
         col = G.C.UMAX.GOLD_PEARL
     elseif kind == "wit" then
-        local max_tx = 1.5
+        local max_tx = 0.5
         local cur_tx = tonumber(ex.umax_train_xmult) or 0
-        local add_x = 0.1 * f
+        local add_x = 0.04 * f
         local next_tx = math.min(max_tx, math.floor((cur_tx + add_x) * 100 + 0.5) / 100)
         local gained_x = math.floor((next_tx - cur_tx) * 100 + 0.5) / 100
         ex.umax_train_xmult = next_tx
         if gained_x > 0 then
-            msg = UmaX.loc_text(string.format("育成 +X%.1f！", gained_x), string.format("Train +X%.1f!", gained_x))
+            msg = UmaX.loc_text(string.format("育成 +X%.2f！", gained_x), string.format("Train +X%.2f!", gained_x))
         else
-            msg = UmaX.loc_text("智训已达上限(X2.5)", "Wit Cap (X2.5)")
+            msg = UmaX.loc_text("智训已达上限(X1.5)", "Wit Cap (X1.5)")
         end
         col = G.C.UMAX.GREEN_SPARK
     end
@@ -587,11 +587,27 @@ function UmaX.trigger_tracen_training(source_card, train_kind)
     local st = UmaX.ensure_state()
     if not st then return "inactive" end
 
-    local function apply_success(prog_gain, stat_mult, bonus_dollars)
+    local function apply_success(prog_gain, stat_mult, bonus_dollars, is_rainbow)
         local target_awake = UmaX.find_leftmost_unawakened_uma and UmaX.find_leftmost_unawakened_uma() or nil
         local target_stat = target_awake or UmaX.find_training_target_uma()
-        if target_awake then
-            UmaX.advance_awakening(target_awake, prog_gain)
+        -- Pace awakening acceleration: Ante 1 trains stats only; Ante 2+ allows max +1 Fresh and +1 Rainbow awakening boost per Ante!
+        local cur_ante = (G and G.GAME and G.GAME.round_resets and tonumber(G.GAME.round_resets.ante)) or 1
+        local eff_prog = 0
+        if prog_gain > 0 and cur_ante >= 2 then
+            if is_rainbow then
+                if st.ante_tracen_rainbow_awake ~= cur_ante then
+                    st.ante_tracen_rainbow_awake = cur_ante
+                    eff_prog = 1
+                end
+            else
+                if st.ante_tracen_fresh_awake ~= cur_ante then
+                    st.ante_tracen_fresh_awake = cur_ante
+                    eff_prog = 1
+                end
+            end
+        end
+        if target_awake and eff_prog > 0 then
+            UmaX.advance_awakening(target_awake, eff_prog)
         end
         if target_stat then
             UmaX.apply_tracen_uma_growth(target_stat, train_kind, stat_mult)
@@ -607,14 +623,14 @@ function UmaX.trigger_tracen_training(source_card, train_kind)
     if st.next_train_guaranteed_rainbow then
         st.next_train_guaranteed_rainbow = false
         st.round_rainbow_crits = (tonumber(st.round_rainbow_crits) or 0) + 1
-        apply_success(2, 2, 2)
+        apply_success(1, 2, 2, true)
         st.stamina_state = "tired"
         return "rainbow_guaranteed"
     end
 
     if st.stamina_state ~= "tired" then
-        -- Fresh: 100% steady +1 awakening progress + 1x raising stat growth + $1, becomes Tired
-        apply_success(1, 1, 1)
+        -- Fresh: 100% steady +1 awakening progress (Ante 2+, 1/ante) + 1x raising stat growth, becomes Tired
+        apply_success(1, 1, 0, false)
         st.stamina_state = "tired"
         return "fresh_success"
     end
@@ -631,10 +647,10 @@ function UmaX.trigger_tracen_training(source_card, train_kind)
         local crits = tonumber(st.round_rainbow_crits) or 0
         if crits < 2 then
             st.round_rainbow_crits = crits + 1
-            apply_success(2, 2, 2)
+            apply_success(1, 2, 2, true)
             return "rainbow_success"
         else
-            apply_success(1, 1, 0)
+            apply_success(0, 1, 0, false)
             return "rainbow_capped"
         end
     else
@@ -751,7 +767,11 @@ UmaX.register_global_calculator("v3_training_engine", function(context)
         clear_weak_table(green_spark_retriggers)
         clear_weak_table(green_spark_consumed)
         local st_r = UmaX.ensure_state()
-        if st_r then st_r.round_rainbow_crits = 0 end
+        if st_r then
+            st_r.round_rainbow_crits = 0
+            st_r.round_tracen_fresh_awake = false
+            st_r.round_tracen_rainbow_awake = false
+        end
     end
 
     if context.before then
@@ -836,7 +856,7 @@ UmaX.register_global_calculator("v3_training_engine", function(context)
             end
         end
 
-        -- 2. Tracen Deck Milestone 3: Ace Aura (each awakened Uma grants X1.25)
+        -- 2. Tracen Deck Milestone 3: Ace Aura (each awakened Uma grants X1.10, capped at 3 Umas)
         if UmaX.is_tracen_deck() then
             local st = UmaX.ensure_state()
             if st and ((st.awakened_count or 0) >= 3 or (st.training_milestones_claimed and st.training_milestones_claimed.m3)) then
@@ -850,7 +870,7 @@ UmaX.register_global_calculator("v3_training_engine", function(context)
                 end
                 if awake_on_board > 0 then
                     append_node({
-                        xmult = 1.25 ^ awake_on_board,
+                        xmult = 1.10 ^ math.min(3, awake_on_board),
                         message = UmaX.safe_localize("umax_tracen_ace_aura", "特雷森王牌光环！", "Tracen Ace Aura!"),
                         colour = G.C.UMAX.AWAKE,
                     })
@@ -1169,10 +1189,13 @@ SMODS.Consumable({
             end
         end
 
-        -- Advance leftmost unawakened Uma +1 progress without inducing fatigue
+        -- Advance leftmost unawakened Uma +1 progress on Ante 2+ (Ante 1 gives +$4 blessing instead to prevent Ante-1 snowball!)
+        local cur_ante = (G and G.GAME and G.GAME.round_resets and tonumber(G.GAME.round_resets.ante)) or 1
         local target_uma = UmaX.find_leftmost_unawakened_uma()
-        if target_uma then
+        if target_uma and cur_ante >= 2 then
             UmaX.advance_awakening(target_uma, 1)
+        elseif cur_ante < 2 then
+            UmaX.give_dollars(4)
         end
         finish_train_hand()
     end,

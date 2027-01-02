@@ -51,13 +51,16 @@ reg_v2_joker({
         if not (card and card.ability and card.ability.extra and context) then return end
         local extra = card.ability.extra
 
-        if context.joker_main and UmaX.is_first_hand() and context.scoring_hand then
-            for _, v in ipairs(context.scoring_hand) do
-                if UmaX.is_turf_or_blossom(v) then
-                    return { chips = extra.chips or 65, colour = G.C.UMAX.TRACK }
+        if context.joker_main and context.scoring_hand then
+            if UmaX.is_first_hand() then
+                for _, v in ipairs(context.scoring_hand) do
+                    if UmaX.is_turf_or_blossom(v) then
+                        return { chips = extra.chips or 65, mult = 6, colour = G.C.UMAX.TRACK }
+                    end
                 end
+                return { chips = 50, mult = 5, colour = G.C.UMAX.TRACK }
             end
-            return { chips = extra.fallback_chips or 30, colour = G.C.UMAX.TRACK }
+            return { chips = 30, mult = 4, colour = G.C.UMAX.TRACK }
         end
 
         if context.after and context.scoring_hand and #context.scoring_hand > 0 and not context.blueprint and not context.retrigger_joker then
@@ -117,24 +120,24 @@ reg_v2_joker({
     cost = 5,
     pos = p_pos(2),
     blueprint_compat = true,
-    config = { extra = { chips = 0, chips_gain = 10, race = { r1 = 6, r2 = 4, r3 = 3, rt = 30 } } },
+    config = { extra = { chips = 0, chips_gain = 18, race = { r1 = 6, r2 = 4, r3 = 3, rt = 30 } } },
     loc_vars = function(self, info_queue, card)
         local extra = (card and card.ability and card.ability.extra) or self.config.extra
         UmaX.add_race_stats_tooltip(info_queue, card, self.config.extra.race)
-        return { vars = { extra.chips_gain or 10, extra.chips or 0 } }
+        return { vars = { extra.chips_gain or 18, extra.chips or 0 } }
     end,
     calculate = function(self, card, context)
         if not (card and card.ability and card.ability.extra and context) then return end
         local extra = card.ability.extra
 
-        if context.before and context.scoring_hand and #context.scoring_hand >= 5 and not context.blueprint and not context.retrigger_joker then
+        if context.before and context.scoring_hand and #context.scoring_hand >= 3 and not context.blueprint and not context.retrigger_joker then
             local has_terrain = false
             for _, v in ipairs(context.scoring_hand) do
                 if UmaX.is_terrain_enhanced(v) then has_terrain = true; break end
             end
             if has_terrain then
-                extra.chips = (extra.chips or 0) + (extra.chips_gain or 10)
-                return { message = localize({ type = "variable", key = "a_chips", vars = { extra.chips_gain or 10 } }), colour = G.C.CHIPS }
+                extra.chips = (extra.chips or 0) + (extra.chips_gain or 18)
+                return { message = localize({ type = "variable", key = "a_chips", vars = { extra.chips_gain or 18 } }), colour = G.C.CHIPS }
             end
         end
 
@@ -231,6 +234,11 @@ reg_v2_joker({
     calculate = function(self, card, context)
         if not (card and card.ability and card.ability.extra and context) then return end
         local extra = card.ability.extra
+
+        if context.joker_main then
+            local dirt_n = UmaX.count_deck_enhancement("m_uma_dirt")
+            return { chips = 40 + dirt_n * 10, mult = 6, colour = (G.C.UMA and G.C.UMA.DIRT) or G.C.MONEY }
+        end
 
         if context.individual and context.cardarea == G.play and context.other_card and not context.blueprint and not context.retrigger_joker then
             if not context.other_card.debuff and UmaX.has_enhancement(context.other_card, "m_uma_dirt") then
@@ -497,11 +505,11 @@ reg_v2_joker({
     cost = 5,
     pos = p_pos(9),
     blueprint_compat = true,
-    config = { extra = { k_chips = 35, face_mult = 6, race = { r1 = 6, r2 = 4, r3 = 3, rt = 27 } } },
+    config = { extra = { k_chips = 45, face_mult = 8, race = { r1 = 6, r2 = 4, r3 = 3, rt = 27 } } },
     loc_vars = function(self, info_queue, card)
         local extra = (card and card.ability and card.ability.extra) or self.config.extra
         UmaX.add_race_stats_tooltip(info_queue, card, self.config.extra.race)
-        return { vars = { extra.k_chips or 35, extra.face_mult or 6 } }
+        return { vars = { extra.k_chips or 45, extra.face_mult or 8 } }
     end,
     calculate = function(self, card, context)
         if not (card and card.ability and card.ability.extra and context) then return end
@@ -532,14 +540,18 @@ reg_v2_joker({
             local has_q = hand_has_queen()
             local res = {}
             if id == 13 then
-                res.chips = extra.k_chips or 35
+                res.chips = (extra.k_chips or 45) + 10
+                res.mult = 6
                 if extra.umax_awakened and not extra._round_first_k_spawned and not context.blueprint and not context.retrigger_joker then
                     extra._round_first_k_spawned = true
                     UmaX.create_playing_card_in_deck("H", "Q", "c_base", G and G.deck)
                 end
+            elseif is_face then
+                res.chips = 25
+                res.mult = 4
             end
             if is_face and has_q then
-                res.mult = extra.face_mult or 6
+                res.mult = (res.mult or 0) + (extra.face_mult or 8)
             end
             if next(res) then return res end
         end
@@ -649,11 +661,11 @@ reg_v2_joker({
     cost = 5,
     pos = p_pos(11),
     blueprint_compat = true,
-    config = { extra = { chips = 40, mult = 8, race = { r1 = 10, r2 = 5, r3 = 0, rt = 16 } } },
+    config = { extra = { chips = 25, mult = 5, race = { r1 = 10, r2 = 5, r3 = 0, rt = 16 } } },
     loc_vars = function(self, info_queue, card)
         local extra = (card and card.ability and card.ability.extra) or self.config.extra
         UmaX.add_race_stats_tooltip(info_queue, card, self.config.extra.race)
-        return { vars = { extra.chips or 40, extra.mult or 8 } }
+        return { vars = { extra.chips or 25, extra.mult or 5 } }
     end,
     calculate = function(self, card, context)
         if not (card and card.ability and card.ability.extra and context) then return end
@@ -686,8 +698,8 @@ reg_v2_joker({
         if context.joker_main then
             local mult_factor = (extra._balanced or is_balanced_hand()) and 2 or 1
             return {
-                chips = (extra.chips or 40) * mult_factor,
-                mult = (extra.mult or 8) * mult_factor,
+                chips = (extra.chips or 25) * mult_factor,
+                mult = (extra.mult or 5) * mult_factor,
             }
         end
     end,
@@ -752,14 +764,14 @@ reg_v2_joker({
     cost = 7,
     pos = p_pos(13),
     blueprint_compat = true,
-    config = { extra = { dollars_per = 2, xmult = 1.35, race = { r1 = 8, r2 = 2, r3 = 0, rt = 15 } } },
+    config = { extra = { dollars_per = 3, xmult = 1.45, race = { r1 = 8, r2 = 2, r3 = 0, rt = 15 } } },
     loc_vars = function(self, info_queue, card)
         local extra = (card and card.ability and card.ability.extra) or self.config.extra
         local st = UmaX.ensure_state()
         local armed = st and st.fine_low_cash_armed
         local state_txt = armed and UmaX.loc_text("已激活", "Active") or UmaX.loc_text("未激活", "Inactive")
         UmaX.add_race_stats_tooltip(info_queue, card, self.config.extra.race)
-        return { vars = { extra.dollars_per or 2, extra.xmult or 1.35, state_txt } }
+        return { vars = { extra.dollars_per or 3, extra.xmult or 1.45, state_txt } }
     end,
     calculate = function(self, card, context)
         if not (card and card.ability and card.ability.extra and context) then return end
@@ -768,8 +780,11 @@ reg_v2_joker({
         if context.individual and context.cardarea == G.play and context.other_card and not context.other_card.debuff then
             local st = UmaX.ensure_state()
             local id = UmaX.get_card_rank_id(context.other_card)
-            if st and st.fine_low_cash_armed and (id == 12 or id == 13) then
-                return { xmult = extra.xmult or 1.35, colour = G.C.UMAX.GOLD_PEARL }
+            if id == 12 or id == 13 then
+                if st and st.fine_low_cash_armed then
+                    return { chips = 20, mult = 3, xmult = extra.xmult or 1.45, colour = G.C.UMAX.GOLD_PEARL }
+                end
+                return { chips = 20, mult = 3, colour = G.C.UMAX.GOLD_PEARL }
             end
         end
 
@@ -784,7 +799,7 @@ reg_v2_joker({
             local st = UmaX.ensure_state()
             if st then st.fine_low_cash_armed = false end
             if qk > 0 then
-                local pay = qk * (extra.dollars_per or 2)
+                local pay = qk * (extra.dollars_per or 3)
                 UmaX.give_dollars(pay)
                 return { message = "$" .. tostring(pay), colour = G.C.MONEY }
             end
@@ -956,14 +971,14 @@ reg_v2_joker({
     cost = 20,
     pos = p_pos(15),
     blueprint_compat = true,
-    config = { extra = { xmult = 1.5, race = { r1 = 9, r2 = 0, r3 = 0, rt = 12 } } },
+    config = { extra = { xmult = 1.75, race = { r1 = 9, r2 = 0, r3 = 0, rt = 12 } } },
     loc_vars = function(self, info_queue, card)
         local extra = (card and card.ability and card.ability.extra) or self.config.extra
         if info_queue and G and G.P_CENTERS and G.P_CENTERS.m_glass then
             info_queue[#info_queue + 1] = G.P_CENTERS.m_glass
         end
         UmaX.add_race_stats_tooltip(info_queue, card, self.config.extra.race)
-        return { vars = { extra.xmult or 1.5 } }
+        return { vars = { extra.xmult or 1.75 } }
     end,
     calculate = function(self, card, context)
         if not (card and card.ability and card.ability.extra and context) then return end
@@ -971,7 +986,9 @@ reg_v2_joker({
 
         if context.individual and context.cardarea == G.play and context.other_card and not context.other_card.debuff then
             if UmaX.get_card_rank_id(context.other_card) == 12 then
-                return { xmult = extra.xmult or 1.5, colour = G.C.UMAX.PINK }
+                return { chips = 30, xmult = extra.xmult or 1.75, colour = G.C.UMAX.PINK }
+            elseif UmaX.card_matches_suit(context.other_card, "Hearts") then
+                return { chips = 30, colour = G.C.UMAX.PINK }
             end
         end
 
@@ -1084,11 +1101,11 @@ reg_v2_joker({
     cost = 4,
     pos = p_pos(18),
     blueprint_compat = true,
-    config = { extra = { round_mult = 0, mult_per = 6, zero_chips = 60, perma_chips = 0, race = { r1 = 6, r2 = 3, r3 = 3, rt = 14 } } },
+    config = { extra = { round_mult = 0, mult_per = 3, zero_chips = 40, perma_chips = 0, race = { r1 = 6, r2 = 3, r3 = 3, rt = 14 } } },
     loc_vars = function(self, info_queue, card)
         local extra = (card and card.ability and card.ability.extra) or self.config.extra
         UmaX.add_race_stats_tooltip(info_queue, card, self.config.extra.race)
-        return { vars = { extra.mult_per or 6, extra.zero_chips or 60, extra.round_mult or 0 } }
+        return { vars = { extra.mult_per or 3, extra.zero_chips or 40, extra.round_mult or 0 } }
     end,
     calculate = function(self, card, context)
         if not (card and card.ability and card.ability.extra and context) then return end
@@ -1099,20 +1116,20 @@ reg_v2_joker({
         end
 
         if context.pre_discard and not context.blueprint and not context.retrigger_joker then
-            extra.round_mult = (extra.round_mult or 0) + (extra.mult_per or 6)
+            extra.round_mult = (extra.round_mult or 0) + (extra.mult_per or 3)
             if extra.umax_awakened then
                 extra.perma_chips = (extra.perma_chips or 0) + 4
             end
-            return { message = localize({ type = "variable", key = "a_mult", vars = { extra.mult_per or 6 } }), colour = G.C.MULT }
+            return { message = localize({ type = "variable", key = "a_mult", vars = { extra.mult_per or 3 } }), colour = G.C.MULT }
         end
 
         if context.joker_main then
             local res = {}
             local d_left = (G and G.GAME and G.GAME.current_round and G.GAME.current_round.discards_left) or 0
-            local c = (extra.perma_chips or 0) + (d_left == 0 and (extra.zero_chips or 60) or 0)
+            local c = (extra.perma_chips or 0) + (d_left == 0 and (extra.zero_chips or 40) or 0)
             if c > 0 then res.chips = c end
             if (extra.round_mult or 0) > 0 then res.mult = extra.round_mult end
-            if extra.umax_awakened and d_left == 0 then res.xmult = 2.25 end
+            if extra.umax_awakened and d_left == 0 then res.xmult = 1.5 end
             if next(res) then return res end
         end
     end,
@@ -1158,11 +1175,11 @@ reg_v2_joker({
     cost = 5,
     pos = p_pos(20),
     blueprint_compat = true,
-    config = { extra = { mult = 0, mult_gain = 2, boost_pct = 25, race = { r1 = 7, r2 = 3, r3 = 4, rt = 19 } } },
+    config = { extra = { mult = 0, mult_gain = 1, boost_pct = 15, race = { r1 = 7, r2 = 3, r3 = 4, rt = 19 } } },
     loc_vars = function(self, info_queue, card)
         local extra = (card and card.ability and card.ability.extra) or self.config.extra
         UmaX.add_race_stats_tooltip(info_queue, card, self.config.extra.race)
-        return { vars = { extra.mult_gain or 2, extra.boost_pct or 25, extra.mult or 0 } }
+        return { vars = { extra.mult_gain or 1, extra.boost_pct or 15, extra.mult or 0 } }
     end,
     calculate = function(self, card, context)
         if not (card and card.ability and card.ability.extra and context) then return end
@@ -1170,14 +1187,14 @@ reg_v2_joker({
 
         if context.joker_main and (extra.mult or 0) > 0 then
             local played = (G and G.GAME and G.GAME.current_round and G.GAME.current_round.hands_played) or 0
-            local eff_mult = math.floor((extra.mult or 0) * (1 + 0.25 * played) + 0.5)
+            local eff_mult = math.floor((extra.mult or 0) * (1 + 0.15 * played) + 0.5)
             return { mult = eff_mult }
         end
 
         if context.after and context.scoring_hand and #context.scoring_hand >= 4 and not context.blueprint and not context.retrigger_joker then
             if UmaX.did_hand_fail_blind(context) then
-                extra.mult = (extra.mult or 0) + (extra.mult_gain or 2)
-                return { message = localize({ type = "variable", key = "a_mult", vars = { extra.mult_gain or 2 } }), colour = G.C.MULT }
+                extra.mult = (extra.mult or 0) + (extra.mult_gain or 1)
+                return { message = localize({ type = "variable", key = "a_mult", vars = { extra.mult_gain or 1 } }), colour = G.C.MULT }
             end
         end
     end,
@@ -1417,25 +1434,22 @@ reg_v2_joker({
     cost = 4,
     pos = p_pos(25),
     blueprint_compat = true,
-    config = { extra = { mult = 12, miss_dollars = 3, race = { r1 = 6, r2 = 3, r3 = 3, rt = 16 } } },
+    config = { extra = { mult = 15, miss_dollars = 3, race = { r1 = 6, r2 = 3, r3 = 3, rt = 16 } } },
     loc_vars = function(self, info_queue, card)
         local extra = (card and card.ability and card.ability.extra) or self.config.extra
         UmaX.add_race_stats_tooltip(info_queue, card, self.config.extra.race)
-        return { vars = { extra.mult or 12, extra.miss_dollars or 3 } }
+        return { vars = { extra.mult or 15, extra.miss_dollars or 3 } }
     end,
     calculate = function(self, card, context)
         if not (card and card.ability and card.ability.extra and context) then return end
         local extra = card.ability.extra
         local st = UmaX.ensure_state()
 
-        if context.joker_main and context.scoring_hand and st and not st.round_miracle_first_used then
+        if context.joker_main and context.scoring_hand then
             local has_lucky = UmaX.count_enhancement_in_list(context.scoring_hand, "m_lucky", true) > 0
             local is_two_pair = context.scoring_name == "Two Pair" or context.scoring_name == "uma_perfect_pair"
             if has_lucky or is_two_pair then
-                if not context.blueprint and not context.retrigger_joker then
-                    extra._miracle_used_this_hand = true
-                end
-                return { mult = extra.mult or 12 }
+                return { mult = extra.mult or 15, xmult = 1.25 }
             end
         end
 
@@ -1475,7 +1489,12 @@ reg_v2_joker({
 
         if context.individual and context.cardarea == G.play and context.other_card and not context.other_card.debuff then
             if UmaX.card_matches_suit(context.other_card, "Hearts") or UmaX.card_matches_suit(context.other_card, "Diamonds") then
-                return { chips = extra.chips or 18 }
+                return { chips = 25, mult = 4 }
+            end
+        end
+        if context.joker_main and context.scoring_name == "Flush" and context.scoring_hand and #context.scoring_hand >= 4 then
+            if UmaX.card_matches_suit(context.scoring_hand[1], "Hearts") or UmaX.card_matches_suit(context.scoring_hand[1], "Diamonds") then
+                return { xmult = 1.6, colour = G.C.UMAX.PINK }
             end
         end
 
@@ -1583,11 +1602,11 @@ reg_v2_joker({
     cost = 6,
     pos = p_pos(29),
     blueprint_compat = true,
-    config = { extra = { chips = 0, chips_gain = 6, race = { r1 = 8, r2 = 5, r3 = 2, rt = 25 } } },
+    config = { extra = { chips = 40, chips_gain = 10, race = { r1 = 8, r2 = 5, r3 = 2, rt = 25 } } },
     loc_vars = function(self, info_queue, card)
         local extra = (card and card.ability and card.ability.extra) or self.config.extra
         UmaX.add_race_stats_tooltip(info_queue, card, self.config.extra.race)
-        return { vars = { extra.chips_gain or 6, extra.chips or 0 } }
+        return { vars = { extra.chips_gain or 10, extra.chips or 40 } }
     end,
     calculate = function(self, card, context)
         if not (card and card.ability and card.ability.extra and context) then return end
@@ -1600,8 +1619,8 @@ reg_v2_joker({
         if context.before and not context.blueprint and not context.retrigger_joker then
             local played = (context.full_hand and #context.full_hand) or (context.scoring_hand and #context.scoring_hand) or 0
             if played >= 1 and played <= 2 then
-                local gain = extra.chips_gain or 6
-                extra.chips = (extra.chips or 0) + gain
+                local gain = extra.chips_gain or 10
+                extra.chips = (extra.chips or 40) + gain
                 extra._grew_this_hand = true
                 return { message = localize({ type = "variable", key = "a_chips", vars = { gain } }), colour = G.C.CHIPS }
             else
@@ -1611,10 +1630,10 @@ reg_v2_joker({
 
         if context.joker_main then
             local played = (context.full_hand and #context.full_hand) or (context.scoring_hand and #context.scoring_hand) or 0
-            local bonus = extra.chips or 0
+            local bonus = extra.chips or 40
             if played >= 1 and played <= 2 then
                 if not extra._grew_this_hand and not context.blueprint and not context.retrigger_joker then
-                    extra.chips = (extra.chips or 0) + (extra.chips_gain or 6)
+                    extra.chips = (extra.chips or 40) + (extra.chips_gain or 10)
                     extra._grew_this_hand = true
                     bonus = extra.chips
                 end
@@ -1642,10 +1661,10 @@ reg_v2_joker({
     cost = 7,
     pos = p_pos(30),
     blueprint_compat = true,
-    config = { extra = { xmult = 1.3, race = { r1 = 8, r2 = 1, r3 = 4, rt = 18 } } },
+    config = { extra = { xmult = 1.4, race = { r1 = 8, r2 = 1, r3 = 4, rt = 18 } } },
     loc_vars = function(self, info_queue, card)
         local extra = (card and card.ability and card.ability.extra) or self.config.extra
-        local xm = extra.umax_awakened and 1.45 or (extra.xmult or 1.3)
+        local xm = extra.umax_awakened and 1.55 or (extra.xmult or 1.4)
         UmaX.add_race_stats_tooltip(info_queue, card, self.config.extra.race)
         return { vars = { xm } }
     end,
@@ -1656,14 +1675,25 @@ reg_v2_joker({
         if context.individual and context.cardarea == G.play and context.other_card and not context.other_card.debuff then
             local oc = context.other_card
             local has_mod = UmaX.is_enhanced(oc) or oc.edition ~= nil or oc.seal ~= nil or (oc.ability and oc.ability.uma_wealth ~= nil)
-            if UmaX.card_matches_suit(oc, "Diamonds") and has_mod then
-                return { xmult = extra.umax_awakened and 1.45 or (extra.xmult or 1.3), colour = G.C.UMAX.GOLD_PEARL }
+            if UmaX.card_matches_suit(oc, "Diamonds") then
+                if has_mod then
+                    return { chips = 25, mult = 4, xmult = extra.umax_awakened and 1.65 or 1.5, colour = G.C.UMAX.GOLD_PEARL }
+                end
+                return { chips = 25, mult = 4, colour = G.C.UMAX.GOLD_PEARL }
+            end
+        end
+
+        if context.joker_main then
+            local d = math.max(0, (G and G.GAME and tonumber(G.GAME.dollars)) or 0)
+            local steps = math.floor(d / 10)
+            if steps > 0 then
+                return { xmult = math.min(1.8, 1 + steps * 0.1), colour = G.C.UMAX.GOLD_PEARL }
             end
         end
 
         if UmaX.is_end_of_round_main(context) and not context.blueprint and not context.retrigger_joker then
             local dollars = (G and G.GAME and G.GAME.dollars) or 0
-            if dollars > 0 and dollars % 10 == 0 then
+            if dollars >= 10 or (dollars > 0 and dollars % 10 == 0) then
                 local pick = (pseudorandom and pseudorandom("umax_diamond_t", 1, 2) == 1) and "c_star" or "c_magician"
                 UmaX.spawn_consumable("Tarot", pick, nil, "umax_diamond")
                 if extra.umax_awakened then
@@ -1682,7 +1712,7 @@ reg_v2_joker({
     cost = 7,
     pos = p_pos(31),
     blueprint_compat = true,
-    config = { extra = { xmult = 1.25, chips = 15, odds = 8, race = { r1 = 4, r2 = 3, r3 = 2, rt = 14 } } },
+    config = { extra = { xmult = 1.35, chips = 25, odds = 8, race = { r1 = 4, r2 = 3, r3 = 2, rt = 14 } } },
     loc_vars = function(self, info_queue, card)
         local extra = (card and card.ability and card.ability.extra) or self.config.extra
         local num, den = UmaX.safe_prob_vars(card, 1, extra.odds or 8, "umax_ardan")
@@ -1690,7 +1720,7 @@ reg_v2_joker({
             info_queue[#info_queue + 1] = G.P_CENTERS.m_glass
         end
         UmaX.add_race_stats_tooltip(info_queue, card, self.config.extra.race)
-        return { vars = { extra.xmult or 1.25, num, den, extra.chips or 15 } }
+        return { vars = { extra.xmult or 1.35, num, den, extra.chips or 25 } }
     end,
     calculate = function(self, card, context)
         if not (card and card.ability and card.ability.extra and context) then return end
@@ -1698,9 +1728,9 @@ reg_v2_joker({
 
         if context.individual and context.cardarea == G.play and context.other_card and not context.other_card.debuff then
             if UmaX.card_matches_suit(context.other_card, "Hearts") then
-                return { chips = extra.chips or 15, xmult = extra.xmult or 1.25, colour = G.C.UMAX.PINK }
+                return { chips = extra.chips or 25, xmult = extra.xmult or 1.35, colour = G.C.UMAX.PINK }
             elseif UmaX.has_enhancement(context.other_card, "m_glass") then
-                return { chips = extra.chips or 15, colour = G.C.CHIPS }
+                return { chips = extra.chips or 25, colour = G.C.CHIPS }
             end
         end
 

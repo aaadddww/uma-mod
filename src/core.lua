@@ -488,23 +488,42 @@ function UmaX.safe_prob_vars(card, base_num, base_den, identifier)
     return base_num, base_den
 end
 
-function UmaX.add_race_stats_tooltip(info_queue, card, fallback_race)
-    if not info_queue then return end
-    if not (G and G.GAME and G.GAME.show_placings) then return end
-    local extra = card and card.ability and type(card.ability.extra) == "table" and card.ability.extra or nil
-    local race = (extra and extra.race) or fallback_race
-    if type(race) == "table" and (race.rt or 0) > 0 then
-        info_queue[#info_queue + 1] = {
-            set = "Other",
-            key = "uma_race_stats",
-            vars = {
-                race.r1 or 0,
-                race.r2 or 0,
-                race.r3 or 0,
-                race.rt or 0,
-            },
-        }
+function UmaX.format_top3_pct(ratio)
+    if type(ratio) ~= "number" then return "-" end
+    local pct = ratio * 100
+    if ratio >= 1.0 - 1e-9 then return "100%" end
+    if pct >= 99.95 then return "99.9%" end
+    if ratio < 0.75 - 1e-9 and pct >= 74.95 then return "74.9%" end
+    if ratio < 0.60 - 1e-9 and pct >= 59.95 then return "59.9%" end
+    if ratio < 0.50 - 1e-9 and pct >= 49.95 then return "49.9%" end
+    local rounded = math.floor(pct * 10 + 0.5) / 10
+    if math.abs(rounded - math.floor(rounded + 0.5)) < 1e-6 then
+        return string.format("%d%%", math.floor(rounded + 0.5))
     end
+    return string.format("%.1f%%", rounded)
+end
+
+function UmaX.get_uma_display_name(card_or_key)
+    local key = UmaX.get_card_key(card_or_key)
+    if not key then return "?" end
+    local name = nil
+    if type(localize) == "function" then
+        local ok, res = pcall(localize, { type = "name_text", set = "Joker", key = key })
+        if ok and type(res) == "string" and res ~= "" and res ~= "ERROR" then
+            name = res
+        end
+    end
+    if not name and G and G.localization and G.localization.descriptions
+        and G.localization.descriptions.Joker and G.localization.descriptions.Joker[key]
+    then
+        name = G.localization.descriptions.Joker[key].name
+    end
+    if not name then
+        local center = UmaX.get_center and UmaX.get_center(key) or (G and G.P_CENTERS and G.P_CENTERS[key])
+        name = (center and center.name) or key
+    end
+    name = tostring(name):gsub("%b{}", ""):gsub("^%s+", ""):gsub("%s+$", "")
+    return name
 end
 
 function UmaX.get_top3_ratio(race)
@@ -515,14 +534,17 @@ function UmaX.get_top3_ratio(race)
     return top3 / rt
 end
 
-function UmaX.get_card_race(card)
-    if not card then return nil end
-    if card.ability and type(card.ability.extra) == "table" and type(card.ability.extra.race) == "table" then
-        return card.ability.extra.race
+function UmaX.get_card_race(card_or_key, key_override)
+    if type(card_or_key) == "table" and card_or_key.ability and type(card_or_key.ability.extra) == "table"
+        and type(card_or_key.ability.extra.race) == "table"
+    then
+        return card_or_key.ability.extra.race
     end
-    local key = UmaX.get_card_key(card)
-    local proto = key and G and G.P_CENTERS and G.P_CENTERS[key] or nil
-    if proto and type(proto.config) == "table" and type(proto.config.extra) == "table" then
+    local key = UmaX.get_card_key(card_or_key) or key_override
+    local proto = key and ((UmaX.get_center and UmaX.get_center(key)) or (G and G.P_CENTERS and G.P_CENTERS[key])) or nil
+    if proto and type(proto.config) == "table" and type(proto.config.extra) == "table"
+        and type(proto.config.extra.race) == "table"
+    then
         return proto.config.extra.race
     end
     return nil
@@ -540,14 +562,506 @@ function UmaX.has_awakened_tsuyoshi()
     return false
 end
 
--- Effective top-3 ratio: Awakened Tsurumaru Tsuyoshi elevates all <60% Umas to 100% for Orfevre/Donna/Kris S!
-function UmaX.get_effective_top3_ratio(card)
-    local raw = UmaX.get_top3_ratio(UmaX.get_card_race(card))
+-- Effective top-3 ratio: Awakened Tsurumaru Tsuyoshi elevates all <60% Umas to 100% for Orfevre/Donna/Kris S/Triple Crown Hall!
+function UmaX.get_effective_top3_ratio(card_or_key, key_override)
+    local raw = UmaX.get_top3_ratio(UmaX.get_card_race(card_or_key, key_override))
     if raw == nil then return nil end
     if raw < 0.6 and UmaX.has_awakened_tsuyoshi() then
         return 1.0
     end
     return raw
+end
+
+function UmaX.get_active_top3_sources()
+    local active = {
+        donna = false,
+        orfevre = false,
+        tsuyoshi = false,
+        kriss = false,
+        duramente = false,
+        triple_hall = false,
+        any = false,
+        donna_card = nil,
+    }
+    if UmaX.has_voucher and UmaX.has_voucher("v_umax_triple_hall") then
+        active.triple_hall = true
+        active.any = true
+    end
+    local function scan_area(area)
+        if not (area and type(area.cards) == "table") then return end
+        for _, c in ipairs(area.cards) do
+            if c and not c.getting_sliced then
+                local k = UmaX.get_card_key(c)
+                if k == "j_uma_donna" then
+                    active.donna = true; active.any = true
+                    if not active.donna_card then active.donna_card = c end
+                elseif k == "j_uma_orfevre" then
+                    active.orfevre = true; active.any = true
+                elseif k == "j_umax_tsuyoshi" then
+                    active.tsuyoshi = true; active.any = true
+                elseif k == "j_umax_kriss" then
+                    active.kriss = true; active.any = true
+                elseif k == "j_umax_duramente" then
+                    active.duramente = true; active.any = true
+                elseif k == "v_umax_triple_hall" then
+                    active.triple_hall = true; active.any = true
+                end
+            end
+        end
+    end
+    if G then
+        scan_area(G.jokers)
+        scan_area(G.shop_jokers)
+        scan_area(G.shop_vouchers)
+        scan_area(G.pack_cards)
+    end
+    return active
+end
+
+function UmaX.get_top3_badge_info(card, key_override)
+    local race = UmaX.get_card_race(card, key_override)
+    local raw = UmaX.get_top3_ratio(race)
+    if raw == nil then
+        local lbl = UmaX.safe_localize("umax_badge_top3_none", "无战绩", "No Record")
+        return lbl, (G and G.C and G.C.UMAX and G.C.UMAX.WHITE_SPARK) or HEX("64748B")
+    end
+    local eff = UmaX.get_effective_top3_ratio(card, key_override) or raw
+    local boosted = (eff > raw + 1e-9)
+    local prefix = UmaX.safe_localize("umax_badge_top3_prefix", "前三率", "Top3")
+    local label
+    if boosted then
+        label = prefix .. " " .. UmaX.format_top3_pct(raw) .. "->" .. UmaX.format_top3_pct(eff)
+    else
+        label = prefix .. " " .. UmaX.format_top3_pct(eff)
+    end
+    local col
+    if eff >= 1.0 - 1e-9 then
+        col = G.C.UMAX.GOLD_PEARL
+    elseif eff >= 0.75 - 1e-9 then
+        col = G.C.UMAX.TRACK
+    elseif eff >= 0.60 - 1e-9 then
+        col = G.C.UMAX.PACE
+    elseif eff >= 0.50 - 1e-9 then
+        col = G.C.UMAX.END
+    else
+        col = G.C.UMAX.CRIMSON
+    end
+    return label, col
+end
+
+local function build_top3_match_summary(card, key, race, raw, eff)
+    local active = UmaX.get_active_top3_sources()
+    local zh = UmaX.is_zh()
+    local donna_ratio = (active.donna_card and UmaX.get_effective_top3_ratio(active.donna_card)) or (15 / 19)
+    local is_awake = card and UmaX.is_awakened and UmaX.is_awakened(card)
+
+    if raw == nil then
+        if active.triple_hall then
+            if is_awake then
+                return zh and "已觉醒：触发三冠殿堂(X1.2)" or "Awakened: triggers Triple Hall"
+            end
+            return zh and "无战绩：觉醒后可触发三冠殿堂" or "No record: awaken for Triple Hall"
+        end
+        return zh and "不计入前三率 · 免疫贵妇人" or "Excluded from Top-3 · Donna-safe"
+    end
+
+    if active.any then
+        local tags = {}
+        if active.kriss then
+            if eff >= 0.75 - 1e-9 then
+                tags[#tags + 1] = zh and "✓吉兆" or "+Kris S"
+            else
+                tags[#tags + 1] = zh and "✗吉兆" or "-Kris S"
+            end
+        end
+        if active.triple_hall then
+            if is_awake or eff >= 0.75 - 1e-9 then
+                tags[#tags + 1] = zh and "✓三冠" or "+Hall"
+            else
+                tags[#tags + 1] = zh and "✗三冠" or "-Hall"
+            end
+        end
+        if active.tsuyoshi then
+            if raw < 0.60 - 1e-9 then
+                tags[#tags + 1] = zh and "✓刚志" or "+Tsuyoshi"
+            else
+                tags[#tags + 1] = zh and "✗刚志" or "-Tsuyoshi"
+            end
+        end
+        if active.donna then
+            local is_eternal = card and ((card.ability and card.ability.eternal)
+                or (SMODS and type(SMODS.is_eternal) == "function" and SMODS.is_eternal(card, active.donna_card)))
+            if key == "j_uma_donna" or is_eternal or eff >= donna_ratio then
+                tags[#tags + 1] = zh and "✓免贵妇人" or "Safe:Donna"
+            else
+                tags[#tags + 1] = zh and "⚠贵妇人可吃" or "!Donna Eat"
+            end
+        end
+        if active.orfevre then
+            if eff >= 1.0 - 1e-9 then
+                tags[#tags + 1] = zh and "巨匠X1.3" or "Orf:X1.3"
+            elseif eff >= 0.50 - 1e-9 then
+                tags[#tags + 1] = zh and "巨匠+6倍" or "Orf:+6M"
+            else
+                tags[#tags + 1] = zh and "巨匠+25筹" or "Orf:+25C"
+            end
+        end
+        if active.duramente and type(race) == "table" then
+            local dm = math.min(12, race.r1 or 0)
+            local dc = math.min(40, (race.rt or 0) * 2)
+            tags[#tags + 1] = zh and ("大鸣左+" .. dm .. "倍/右+" .. dc .. "筹") or ("Dura L+" .. dm .. "M/R+" .. dc .. "C")
+        end
+        if #tags > 0 then
+            local sep = zh and " · " or " | "
+            return table.concat(tags, sep)
+        end
+    end
+
+    if eff >= 1.0 - 1e-9 then
+        return zh and "满分(100%)：满触发巨匠/吉兆/三冠" or "100%: Max Orfevre / Kris S / Hall"
+    elseif eff >= (15 / 19) - 1e-9 then
+        return zh and "高档(≥75%)：满足吉兆/三冠 · 免疫贵妇人" or "High(75%+): Kris S / Hall · Safe vs Donna"
+    elseif eff >= 0.75 - 1e-9 then
+        return zh and "高档(≥75%)：满足吉兆/三冠 · 低于贵妇人" or "High(75%+): Kris S / Hall · Below Donna"
+    elseif eff >= 0.60 - 1e-9 then
+        return zh and "中档(60~74%)：巨匠+6倍 · 低于贵妇人" or "Mid(60-74%): Orfevre +6M · Below Donna"
+    elseif eff >= 0.50 - 1e-9 then
+        return zh and "低档(<60%)：满足鹤丸刚志 · 巨匠+6倍" or "Low(<60%): Tsuyoshi · Orfevre +6M"
+    else
+        return zh and "极低(<50%)：满足鹤丸刚志 · 巨匠+25筹" or "Under 50%: Tsuyoshi · Orfevre +25C"
+    end
+end
+
+local function strip_raw_race_tooltips(info_queue)
+    if type(info_queue) ~= "table" then return end
+    for i = #info_queue, 1, -1 do
+        local entry = info_queue[i]
+        if type(entry) == "table" and entry.set == "Other" and type(entry.key) == "string" then
+            local ek = entry.key
+            if ek == "uma_race_stats" or ek == "uma_race_stats_renamed" or ek == "uma_race_stats_no_record"
+                or ek == "umax_top3_info" or ek == "umax_top3_info_renamed" or ek == "umax_top3_info_none"
+            then
+                table.remove(info_queue, i)
+            end
+        end
+    end
+end
+
+function UmaX.append_top3_tooltip(info_queue, card, key_override, fallback_race)
+    if type(info_queue) ~= "table" then return end
+    strip_raw_race_tooltips(info_queue)
+
+    local key = UmaX.get_card_key(card) or key_override
+    local race = UmaX.get_card_race(card, key) or fallback_race
+    local raw = UmaX.get_top3_ratio(race)
+
+    if raw == nil then
+        local hint = build_top3_match_summary(card, key, nil, nil, nil)
+        info_queue[#info_queue + 1] = {
+            set = "Other",
+            key = "umax_top3_info_none",
+            vars = { hint },
+        }
+        return
+    end
+
+    local eff = UmaX.get_effective_top3_ratio(card, key) or raw
+    local boosted = (eff > raw + 1e-9)
+    local pct_str
+    if boosted then
+        pct_str = UmaX.format_top3_pct(raw) .. "->" .. UmaX.format_top3_pct(eff)
+    else
+        pct_str = UmaX.format_top3_pct(eff)
+    end
+    local hint = build_top3_match_summary(card, key, race, raw, eff)
+
+    if type(race) == "table" and type(race.name) == "string" and race.name ~= "" then
+        info_queue[#info_queue + 1] = {
+            set = "Other",
+            key = "umax_top3_info_renamed",
+            vars = {
+                pct_str,
+                race.r1 or 0,
+                race.r2 or 0,
+                race.r3 or 0,
+                race.rt or 0,
+                race.name,
+                hint,
+            },
+        }
+    else
+        info_queue[#info_queue + 1] = {
+            set = "Other",
+            key = "umax_top3_info",
+            vars = {
+                pct_str,
+                race.r1 or 0,
+                race.r2 or 0,
+                race.r3 or 0,
+                race.rt or 0,
+                hint,
+            },
+        }
+    end
+end
+
+local function pack_roster_lines(items, max_per_line, max_lines)
+    local zh = UmaX.is_zh()
+    if type(items) ~= "table" or #items == 0 then
+        return {}
+    end
+    local sep = zh and "、" or ", "
+    local per = max_per_line or 2
+    local mlines = max_lines or 2
+    local lines = {}
+    local idx = 1
+    for l = 1, mlines do
+        if idx > #items then break end
+        local chunk = {}
+        local is_last = (l == mlines)
+        local cap = per
+        if is_last and (#items - idx + 1) > cap then
+            local show_n = math.max(1, cap - 1)
+            for k = 1, show_n do
+                chunk[#chunk + 1] = items[idx]
+                idx = idx + 1
+            end
+            local rem = #items - idx + 1
+            local more = zh and ("等+" .. tostring(rem) .. "张") or ("+" .. tostring(rem) .. " more")
+            lines[#lines + 1] = table.concat(chunk, sep) .. " " .. more
+            break
+        else
+            for k = 1, cap do
+                if idx > #items then break end
+                chunk[#chunk + 1] = items[idx]
+                idx = idx + 1
+            end
+            lines[#lines + 1] = table.concat(chunk, sep)
+        end
+    end
+    return lines
+end
+
+local function strip_roster_tooltips(info_queue)
+    if type(info_queue) ~= "table" then return end
+    for i = #info_queue, 1, -1 do
+        local entry = info_queue[i]
+        if type(entry) == "table" and entry.set == "Other" and type(entry.key) == "string" then
+            local ek = entry.key
+            if string.sub(ek, 1, 17) == "umax_top3_roster_"
+                or ek == "umax_top3_orfevre" or ek == "umax_top3_duramente"
+            then
+                table.remove(info_queue, i)
+            end
+        end
+    end
+end
+
+function UmaX.append_top3_roster_tooltip(info_queue, card, key_override)
+    if type(info_queue) ~= "table" then return end
+    local key = UmaX.get_card_key(card) or key_override
+    if key ~= "j_umax_kriss" and key ~= "j_umax_tsuyoshi" and key ~= "j_uma_donna"
+        and key ~= "j_uma_orfevre" and key ~= "j_umax_duramente" and key ~= "v_umax_triple_hall"
+    then
+        return
+    end
+
+    strip_roster_tooltips(info_queue)
+    local zh = UmaX.is_zh()
+    local jokers = (G and G.jokers and type(G.jokers.cards) == "table") and G.jokers.cards or {}
+
+    -- Duramente: leftmost 1st wins & rightmost total races
+    if key == "j_umax_duramente" then
+        local left_u, right_u = nil, nil
+        for _, j in ipairs(jokers) do
+            if j and not j.getting_sliced and UmaX.is_uma_joker(j) then
+                if not left_u then left_u = j end
+                right_u = j
+            end
+        end
+        if not left_u then
+            info_queue[#info_queue + 1] = {
+                set = "Other",
+                key = "umax_top3_roster_empty",
+                vars = { zh and "大鸣大放读取目标" or "Duramente Targets" },
+            }
+            return
+        end
+        local lr = UmaX.get_card_race(left_u)
+        local rr = UmaX.get_card_race(right_u)
+        local l_wins = (lr and lr.r1) or 0
+        local r_total = (rr and rr.rt) or 0
+        info_queue[#info_queue + 1] = {
+            set = "Other",
+            key = "umax_top3_duramente",
+            vars = {
+                UmaX.get_uma_display_name(left_u),
+                l_wins,
+                math.min(12, l_wins),
+                UmaX.get_uma_display_name(right_u),
+                r_total,
+                math.min(40, r_total * 2),
+            },
+        }
+        return
+    end
+
+    -- Orfevre: 3-tier breakdown
+    if key == "j_uma_orfevre" then
+        if #jokers == 0 then
+            info_queue[#info_queue + 1] = {
+                set = "Other",
+                key = "umax_top3_roster_empty",
+                vars = { zh and "黄金巨匠场上分档" or "Orfevre Tier Roster" },
+            }
+            return
+        end
+        local t100, t50, tlow = {}, {}, {}
+        for _, j in ipairs(jokers) do
+            if j and not j.getting_sliced then
+                local ratio = UmaX.get_effective_top3_ratio(j)
+                if ratio ~= nil then
+                    local tag = UmaX.get_uma_display_name(j) .. "(" .. UmaX.format_top3_pct(ratio) .. ")"
+                    if ratio >= 1.0 - 1e-9 then
+                        t100[#t100 + 1] = tag
+                    elseif ratio >= 0.50 - 1e-9 then
+                        t50[#t50 + 1] = tag
+                    else
+                        tlow[#tlow + 1] = tag
+                    end
+                end
+            end
+        end
+        local none_txt = zh and "无" or "None"
+        local l100 = pack_roster_lines(t100, 2, 1)[1] or none_txt
+        local l50 = pack_roster_lines(t50, 2, 1)[1] or none_txt
+        local llow = pack_roster_lines(tlow, 2, 1)[1] or none_txt
+        info_queue[#info_queue + 1] = {
+            set = "Other",
+            key = "umax_top3_orfevre",
+            vars = { #t100, l100, #t50, l50, #tlow, llow },
+        }
+        return
+    end
+
+    -- Match / Unmatch list builders for Kris S, Tsuyoshi, Gentildonna, Triple Crown Hall
+    local title, ok_lbl, no_lbl
+    local matched, unmatched = {}, {}
+
+    if key == "j_umax_kriss" then
+        title = zh and "符合名单 · 吉兆 (≥75%)" or "Matches · Kris S (75%+)"
+        ok_lbl = zh and "✓满足" or "+Match"
+        no_lbl = zh and "✗未满" or "-Miss"
+        for _, j in ipairs(jokers) do
+            if j and not j.getting_sliced and UmaX.is_uma_joker(j) then
+                local ratio = UmaX.get_effective_top3_ratio(j)
+                local nm = UmaX.get_uma_display_name(j)
+                if ratio ~= nil and ratio >= 0.75 - 1e-9 then
+                    matched[#matched + 1] = nm .. "(" .. UmaX.format_top3_pct(ratio) .. ")"
+                else
+                    local p = ratio ~= nil and UmaX.format_top3_pct(ratio) or (zh and "无" or "-")
+                    unmatched[#unmatched + 1] = nm .. "(" .. p .. ")"
+                end
+            end
+        end
+    elseif key == "j_umax_tsuyoshi" then
+        local aw = UmaX.has_awakened_tsuyoshi() or (card and UmaX.is_awakened and UmaX.is_awakened(card))
+        if aw then
+            title = zh and "刚志魂生效 · <60%均视作100%" or "Unbroken Spirit · <60% -> 100%"
+        else
+            title = zh and "符合名单 · 鹤丸刚志 (<60%)" or "Matches · Tsuyoshi (<60%)"
+        end
+        ok_lbl = zh and "✓满足" or "+Match"
+        no_lbl = zh and "✗未满" or "-Miss"
+        for _, j in ipairs(jokers) do
+            if j and not j.getting_sliced and UmaX.is_uma_joker(j) then
+                local raw = UmaX.get_top3_ratio(UmaX.get_card_race(j))
+                local nm = UmaX.get_uma_display_name(j)
+                if raw ~= nil and raw < 0.60 - 1e-9 then
+                    matched[#matched + 1] = nm .. "(" .. UmaX.format_top3_pct(raw) .. ")"
+                else
+                    local p = raw ~= nil and UmaX.format_top3_pct(raw) or (zh and "无" or "-")
+                    unmatched[#unmatched + 1] = nm .. "(" .. p .. ")"
+                end
+            end
+        end
+    elseif key == "j_uma_donna" then
+        local donna_ratio = UmaX.get_effective_top3_ratio(card, "j_uma_donna") or (15 / 19)
+        local d_pct = UmaX.format_top3_pct(donna_ratio)
+        title = zh and ("摧毁判定 · 贵妇人 (<" .. d_pct .. ")") or ("Targets · Donna (<" .. d_pct .. ")")
+        ok_lbl = zh and "⚠可吃" or "!Eat"
+        no_lbl = zh and "✓安全" or "Safe"
+        local vuln_set = {}
+        local elig = UmaX.donna_eligible_targets and UmaX.donna_eligible_targets(card) or {}
+        for _, v in ipairs(elig) do
+            vuln_set[v] = true
+        end
+        for _, j in ipairs(jokers) do
+            if j and j ~= card and not j.getting_sliced and UmaX.is_uma_joker(j) then
+                local ratio = UmaX.get_effective_top3_ratio(j)
+                local nm = UmaX.get_uma_display_name(j)
+                local p = ratio ~= nil and UmaX.format_top3_pct(ratio) or (zh and "无" or "-")
+                if vuln_set[j] then
+                    matched[#matched + 1] = nm .. "(" .. p .. ")"
+                else
+                    unmatched[#unmatched + 1] = nm .. "(" .. p .. ")"
+                end
+            end
+        end
+    elseif key == "v_umax_triple_hall" then
+        title = zh and "生效名单 · 三冠殿堂 (觉醒/≥75%)" or "Active · Triple Hall (Awake/75%+)"
+        ok_lbl = zh and "✓生效" or "+Active"
+        no_lbl = zh and "✗未生效" or "-Idle"
+        for _, j in ipairs(jokers) do
+            if j and not j.getting_sliced and UmaX.is_uma_joker(j) then
+                local nm = UmaX.get_uma_display_name(j)
+                local ratio = UmaX.get_effective_top3_ratio(j)
+                local is_aw = UmaX.is_awakened and UmaX.is_awakened(j)
+                local ok_th = UmaX.is_triple_hall_eligible and UmaX.is_triple_hall_eligible(j)
+                if ok_th then
+                    if is_aw then
+                        matched[#matched + 1] = nm .. "★"
+                    else
+                        matched[#matched + 1] = nm .. "(" .. UmaX.format_top3_pct(ratio) .. ")"
+                    end
+                else
+                    local p = ratio ~= nil and UmaX.format_top3_pct(ratio) or (zh and "无" or "-")
+                    unmatched[#unmatched + 1] = nm .. "(" .. p .. ")"
+                end
+            end
+        end
+    end
+
+    if #matched == 0 and #unmatched == 0 then
+        info_queue[#info_queue + 1] = {
+            set = "Other",
+            key = "umax_top3_roster_empty",
+            vars = { title },
+        }
+        return
+    end
+
+    local none_txt = zh and "无" or "None"
+    local m_lines = pack_roster_lines(matched, 2, 2)
+    local u_line = pack_roster_lines(unmatched, 2, 1)[1] or none_txt
+
+    if #m_lines <= 1 then
+        info_queue[#info_queue + 1] = {
+            set = "Other",
+            key = "umax_top3_roster_1",
+            vars = { title, ok_lbl, #matched, m_lines[1] or none_txt, no_lbl, #unmatched, u_line },
+        }
+    else
+        info_queue[#info_queue + 1] = {
+            set = "Other",
+            key = "umax_top3_roster_2",
+            vars = { title, ok_lbl, #matched, m_lines[1], m_lines[2], no_lbl, #unmatched, u_line },
+        }
+    end
+end
+
+function UmaX.add_race_stats_tooltip(info_queue, card, fallback_race)
+    UmaX.append_top3_tooltip(info_queue, card, nil, fallback_race)
 end
 
 function UmaX.has_enhancement(card, key)

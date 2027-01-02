@@ -1,6 +1,6 @@
--- UmaSeasonExpanded V3.2: Awakened SSR Media Module
--- 1. 40 Character-Tailored Japanese Awakening Voices (+ universal sparkle chime fallback) via SMODS.Sound
--- 2. 40 Animated Awakened SSR Cards (4 strip atlases x 10 cards x 16 frames @ 10 FPS) via O(1) Sprite viewport animation
+-- UmaSeasonExpanded V5: 165/165 Full-Roster Awakened SSR Media Module
+-- 1. 161 Character-Tailored Official Cygames CV Awakening Voices (+ universal sparkle chime fallback) via SMODS.Sound
+-- 2. 165 Animated Awakened SSR Cards (17 strip atlases x 10 cards x 16 frames @ 10 FPS) via O(1) Sprite viewport animation
 -- 3. In-game SMODS config tab toggles (Pure Uma Pool / Awakening Voices / Animated SSR)
 -- Strictly non-destructive, zero GC frame updates, zero G.GAME serialization pollution, headless-test safe.
 
@@ -12,12 +12,12 @@ UmaX.ANIM_SSR_FPS = 10
 local anim_runtime_cache = setmetatable({}, { __mode = "k" })
 
 -- ============================================================================
--- 1. Animated SSR Atlases (4 atlases: umax_awakened_anim_0..3, each 16x10 tiles)
---    Mapping: def.awake_pos = { x = 0..9, y = 0..3 }
+-- 1. Animated SSR Atlases (17 atlases: umax_awakened_anim_0..16, each 16x10 tiles)
+--    Mapping: def.awake_pos = { x = 0..9, y = 0..16 }
 --             -> atlas = "umax_awakened_anim_" .. y, row = x, col = frame (0..15)
 -- ============================================================================
 if SMODS and SMODS.Atlas then
-    for grp = 0, 3 do
+    for grp = 0, 16 do
         SMODS.Atlas({
             key = "umax_awakened_anim_" .. tostring(grp),
             prefix_config = { key = false },
@@ -48,9 +48,16 @@ function UmaX.is_awakened_anim_atlas_obj(atlas_obj, def)
 end
 
 -- ============================================================================
--- 2. 40 Character-Tailored Japanese Awakening Voices (assets/sounds/awake_*.ogg)
+-- 2. 161 Official Cygames CV Awakening Voices (assets/sounds/awake_*.ogg)
+--    4 Cinderella Gray manga-only characters cleanly fall back to awake_chime.ogg
 -- ============================================================================
 UmaX.AWAKENING_VOICE_KEYS = {}
+UmaX.AWAKENING_CHIME_ONLY_IDS = {
+    norn = true,
+    obey = true,
+    mini = true,
+    belno = true,
+}
 
 if SMODS and SMODS.Sound then
     SMODS.Sound({
@@ -63,15 +70,19 @@ if SMODS and SMODS.Sound then
 
     for jkey, def in pairs(UmaX.AWAKENING_DEFS or {}) do
         if def and type(def.id) == "string" and def.id ~= "" then
-            local skey = "umax_awake_" .. def.id
-            UmaX.AWAKENING_VOICE_KEYS[jkey] = skey
-            SMODS.Sound({
-                key = skey,
-                prefix_config = { key = false },
-                path = "awake_" .. def.id .. ".ogg",
-                volume = 0.90,
-                pitch = 1.0,
-            })
+            if UmaX.AWAKENING_CHIME_ONLY_IDS[def.id] then
+                UmaX.AWAKENING_VOICE_KEYS[jkey] = "umax_awake_chime"
+            else
+                local skey = "umax_awake_" .. def.id
+                UmaX.AWAKENING_VOICE_KEYS[jkey] = skey
+                SMODS.Sound({
+                    key = skey,
+                    prefix_config = { key = false },
+                    path = "awake_" .. def.id .. ".ogg",
+                    volume = 0.90,
+                    pitch = 1.0,
+                })
+            end
         end
     end
 end
@@ -84,7 +95,10 @@ function UmaX.play_awakening_voice(card_or_key)
         return false
     end
     local def = UmaX.get_awakening_def and UmaX.get_awakening_def(card_or_key) or nil
-    local sound_code = (def and def.id and ("umax_awake_" .. def.id)) or "umax_awake_chime"
+    local sound_code = "umax_awake_chime"
+    if def and def.id and not UmaX.AWAKENING_CHIME_ONLY_IDS[def.id] then
+        sound_code = "umax_awake_" .. def.id
+    end
     if SMODS and SMODS.Sounds and not SMODS.Sounds[sound_code] then
         if SMODS.Sounds["umax_awake_chime"] then
             sound_code = "umax_awake_chime"
@@ -104,6 +118,10 @@ function UmaX.step_awakened_card_animation(card, dt)
     if not (card and UmaX.is_awakened and UmaX.is_awakened(card)) then return false end
     local sp = card.children and card.children.center
     if not sp then return false end
+    local fs = card.children and card.children.floating_sprite
+    if fs and type(fs.states) == "table" then
+        fs.states.visible = false
+    end
 
     local spec = UmaX.get_awakened_anim_spec(card)
     if not spec then return false end
@@ -211,7 +229,7 @@ end
 
 UmaX.install_awakened_anim_wrappers()
 if UmaX.register_post_inject then
-    UmaX.register_post_inject("awakened_anim_ssr_40", UmaX.install_awakened_anim_wrappers)
+    UmaX.register_post_inject("awakened_anim_ssr_165", UmaX.install_awakened_anim_wrappers)
 end
 
 -- Refresh all currently owned awakened jokers immediately when toggling style in-game
@@ -244,12 +262,12 @@ if SMODS and SMODS.current_mod and not SMODS.current_mod.config_tab then
             config = { align = "cm", padding = 0.14, colour = G.C.BLACK, r = 0.1, minw = 7.5 },
             nodes = {
                 create_toggle({
-                    label = UmaX.safe_localize("umax_cfg_pure_pool", "纯净马娘小丑池（仅刷新128位赛马娘）", "Pure Uma Joker Pool (128 Umas Only)"),
+                    label = UmaX.safe_localize("umax_cfg_pure_pool", "纯净马娘小丑池（仅刷新165位赛马娘）", "Pure Uma Joker Pool (165 Umas Only)"),
                     ref_table = cfg,
                     ref_value = "pure_uma_pool",
                 }),
                 create_toggle({
-                    label = UmaX.safe_localize("umax_cfg_awake_voice", "觉醒官网原版CV语音（40位马娘）", "Official CV Awakening Voices (40 Umas)"),
+                    label = UmaX.safe_localize("umax_cfg_awake_voice", "觉醒官网原版CV语音（161位全员配音）", "Official CV Awakening Voices (161 Umas)"),
                     ref_table = cfg,
                     ref_value = "awakening_voice",
                 }),

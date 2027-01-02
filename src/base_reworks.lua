@@ -39,11 +39,11 @@ function UmaX.get_pearl_condense_req()
             if j and not j.debuff and UmaX.get_card_key(j) == "j_uma_seek"
                 and j.ability and type(j.ability.extra) == "table" and j.ability.extra.umax_awakened
             then
-                return 6
+                return 4
             end
         end
     end
-    return 10
+    return 6
 end
 
 function UmaX.ensure_pearl_negative(card)
@@ -285,7 +285,7 @@ SMODS.Joker:take_ownership("j_uma_transcend", {
             card.ability.extra.total_face = total_face
         end
         local deck = (extra and extra.deck) or 52
-        local numerator, denominator = UmaX.safe_prob_vars(card, total_face, deck, "transcend")
+        local numerator, denominator = UmaX.safe_prob_vars(card, math.min(deck, total_face * 2), deck, "transcend")
         if info_queue then
             info_queue[#info_queue + 1] = { set = "Other", key = "uma_X_in_52", vars = { numerator, denominator } }
             if G and G.P_CENTERS and G.P_CENTERS.m_glass then info_queue[#info_queue + 1] = G.P_CENTERS.m_glass end
@@ -295,13 +295,30 @@ SMODS.Joker:take_ownership("j_uma_transcend", {
     end,
     calculate = function(self, card, context)
         if not (card and card.ability and card.ability.extra and context) then return end
+        if context.individual and context.cardarea == G.play and context.other_card and not context.other_card.debuff then
+            if context.other_card.is_face and context.other_card:is_face() then
+                return { chips = 35, mult = 6 }
+            end
+        end
+        if context.remove_playing_cards and context.removed and not context.blueprint and not context.retrigger_joker then
+            local replaced = 0
+            for _, rc in ipairs(context.removed) do
+                if rc and (rc.glass_trigger or rc.shattered) and rc.is_face and rc:is_face() then
+                    UmaX.create_playing_card_in_deck("H", "K", "c_base", G and G.deck)
+                    replaced = replaced + 1
+                end
+            end
+            if replaced > 0 then
+                return { message = UmaX.loc_text("人头补给！", "+Face!"), colour = G.C.UMAX.PINK }
+            end
+        end
         if context.before and context.scoring_hand and not context.blueprint and not context.retrigger_joker then
             local extra = card.ability.extra
             extra.total_face = UmaX.count_deck_face_cards()
             local deck = extra.deck or 52
             for _, v in ipairs(context.scoring_hand) do
                 if v and v.is_face and v:is_face() and UmaX.is_unenhanced(v) then
-                    if SMODS.pseudorandom_probability(card, "transcend", extra.total_face, deck) then
+                    if SMODS.pseudorandom_probability(card, "transcend", math.min(deck, extra.total_face * 2), deck) then
                         v:set_ability("m_glass", nil, true)
                         if type(v.juice_up) == "function" then pcall(v.juice_up, v, 0.3, 0.3) end
                     end
@@ -331,7 +348,26 @@ SMODS.Joker:take_ownership("j_uma_bouquetd", {
         return { vars = {} }
     end,
     calculate = function(self, card, context)
-        if not (context and context.modify_scoring_hand and context.other_card) then return end
+        if not context then return end
+        if context.individual and context.cardarea == G.play and context.other_card and not context.other_card.debuff then
+            if context.other_card.is_face and context.other_card:is_face() then
+                return { chips = 45, mult = 9 }
+            end
+        end
+        if context.joker_main and type(context.scoring_hand) == "table" then
+            local fcnt = 0
+            for _, c in ipairs(context.scoring_hand) do
+                if c and not c.debuff and c.is_face and c:is_face() then fcnt = fcnt + 1 end
+            end
+            if fcnt >= 3 then
+                return { xmult = 2.0, colour = G.C.UMAX.PINK }
+            elseif fcnt >= 2 then
+                return { xmult = 1.5, colour = G.C.UMAX.PINK }
+            elseif fcnt >= 1 then
+                return { chips = 40, mult = 8, colour = G.C.UMAX.PINK }
+            end
+        end
+        if not (context.modify_scoring_hand and context.other_card) then return end
         if context.blueprint then return end
         if context.other_card.is_face and context.other_card:is_face(true) then
             return { add_to_hand = true }
@@ -451,14 +487,14 @@ SMODS.Joker:take_ownership("j_uma_seek", {
     eternal_compat = true,
     config = {
         extra = {
-            odds = 4,
-            condense_req = 10,
+            odds = 2,
+            condense_req = 6,
             race = { r1 = 8, r2 = 2, r3 = 3, rt = 19 },
         },
     },
     loc_vars = function(self, info_queue, card)
         local extra = (card and card.ability and card.ability.extra) or self.config.extra
-        local numerator, denominator = UmaX.safe_prob_vars(card, 1, extra.odds or 4, "seek")
+        local numerator, denominator = UmaX.safe_prob_vars(card, 1, extra.odds or 2, "seek")
         if info_queue and G and G.P_CENTERS then
             if G.P_CENTERS.c_uma_pearl then info_queue[#info_queue + 1] = G.P_CENTERS.c_uma_pearl end
             if G.P_CENTERS.c_uma_golden_pearl then info_queue[#info_queue + 1] = G.P_CENTERS.c_uma_golden_pearl end
@@ -468,7 +504,7 @@ SMODS.Joker:take_ownership("j_uma_seek", {
             vars = {
                 numerator,
                 denominator,
-                (extra.umax_awakened and 6) or extra.condense_req or 10,
+                (extra.umax_awakened and 4) or extra.condense_req or 6,
             },
         }
     end,
@@ -495,14 +531,14 @@ SMODS.Joker:take_ownership("j_uma_seek", {
     calculate = function(self, card, context)
         if not (card and card.ability and card.ability.extra and context) then return end
         local extra = card.ability.extra
-        local req = (extra.umax_awakened and 6) or extra.condense_req or 10
+        local req = (extra.umax_awakened and 4) or extra.condense_req or 6
 
         if G and G.consumeables and G.consumeables.cards and #G.consumeables.cards >= req then
             UmaX.try_condense_pearls(card)
         end
 
         if UmaX.is_end_of_round_main(context) then
-            if G and G.consumeables and SMODS.pseudorandom_probability(card, "seek", 1, extra.odds or 4) then
+            if G and G.consumeables and SMODS.pseudorandom_probability(card, "seek", 1, extra.odds or 2) then
                 local pearl = SMODS.add_card({
                     set = "uma_ccs",
                     key = "c_uma_pearl",
@@ -510,6 +546,7 @@ SMODS.Joker:take_ownership("j_uma_seek", {
                     edition = "e_negative",
                 })
                 UmaX.ensure_pearl_negative(pearl)
+                if UmaX.on_pearl_created then UmaX.on_pearl_created() end
                 UmaX.try_condense_pearls(card)
                 return {
                     message = UmaX.safe_localize("umax_plus_pearl", "+1 珍珠！", "+1 Pearl!"),
@@ -533,8 +570,8 @@ SMODS.Joker:take_ownership("j_uma_donna", {
     config = {
         extra = {
             odds = 4,
-            xmult = 1.5,
-            xmult_gain = 0.75,
+            xmult = 1.25,
+            xmult_gain = 0.4,
             sell_mult = 2,
             race = { r1 = 10, r2 = 4, r3 = 1, rt = 19 },
         },
@@ -542,14 +579,18 @@ SMODS.Joker:take_ownership("j_uma_donna", {
     loc_vars = function(self, info_queue, card)
         local extra = (card and card.ability and card.ability.extra) or self.config.extra
         local numerator, denominator = UmaX.safe_prob_vars(card, 1, extra.odds or 4, "donna")
+        local donna_ratio = UmaX.get_effective_top3_ratio(card, "j_uma_donna") or (15 / 19)
+        local target_cnt = #(UmaX.donna_eligible_targets(card))
         UmaX.add_race_stats_tooltip(info_queue, card, self.config.extra.race)
         return {
             vars = {
                 numerator,
                 denominator,
                 extra.sell_mult or 2,
-                extra.xmult_gain or 0.75,
-                extra.xmult or 1.5,
+                extra.xmult_gain or 0.4,
+                extra.xmult or 1.25,
+                UmaX.format_top3_pct(donna_ratio),
+                target_cnt,
             },
         }
     end,
@@ -582,7 +623,7 @@ SMODS.Joker:take_ownership("j_uma_donna", {
                     local sell_val = target.sell_cost or math.max(1, math.floor(base_cost / 2))
                     local dollars_gain = math.max(0, sell_val * (extra.sell_mult or 2))
 
-                    extra.xmult = (extra.xmult or 1.5) + (extra.xmult_gain or 0.75)
+                    extra.xmult = (extra.xmult or 1.25) + (extra.xmult_gain or 0.4)
 
                     local function destroy_target_now()
                         if not target or target.removed then return end
@@ -617,7 +658,7 @@ SMODS.Joker:take_ownership("j_uma_donna", {
         end
 
         if context.joker_main then
-            return { xmult = extra.xmult or 1.5 }
+            return { xmult = extra.xmult or 1.25 }
         end
     end,
     in_pool = function(self, args) return true end,
@@ -668,8 +709,8 @@ SMODS.Joker:take_ownership("j_uma_bourbon", {
     eternal_compat = true,
     config = {
         extra = {
-            chips = 0,
-            chips_gain = 15,
+            chips = 65,
+            chips_gain = 25,
             dollars_per_streak = 3,
             max_streak_mult = 5,
             race = { r1 = 7, r2 = 1, r3 = 0, rt = 8 },
@@ -685,8 +726,8 @@ SMODS.Joker:take_ownership("j_uma_bourbon", {
             vars = {
                 extra.dollars_per_streak or 3,
                 extra.max_streak_mult or 5,
-                extra.chips_gain or 15,
-                extra.chips or 0,
+                extra.chips_gain or 25,
+                extra.chips or 65,
                 streak,
                 last_h,
             },
@@ -696,8 +737,11 @@ SMODS.Joker:take_ownership("j_uma_bourbon", {
         if not (card and card.ability and card.ability.extra and context) then return end
         local extra = card.ability.extra
 
-        if context.joker_main and (extra.chips or 0) > 0 then
-            return { chips = extra.chips, colour = G.C.UMAX.PACE }
+        if context.joker_main then
+            local st = UmaX.ensure_state()
+            local streak = (st and st.bourbon_streak) or 0
+            local m = 10 + math.min(14, streak * 2)
+            return { chips = extra.chips or 65, mult = m, colour = G.C.UMAX.PACE }
         end
 
         if UmaX.is_end_of_round_main(context) and not context.blueprint and not context.retrigger_joker then
@@ -835,14 +879,22 @@ SMODS.Joker:take_ownership("j_uma_tamamo", {
 }, true)
 
 -- ============================================================================
--- Non-destructive Orfevre Top-3 Ratio Fix & Awakened Tsuyoshi Synergy Hook
--- (Also fixes base mod's uma_ratio 0..100 vs ratio2=1 scale bug cleanly!)
--- Uses UmaX.get_center + post-inject registration so real Steamodded two-phase loading works 100%.
+-- Non-destructive Orfevre Top-3 Ratio Fix, Balance Tuning & Awakened Tsuyoshi Synergy
+-- (Also tunes Orfevre 100%-ratio Xmult 5 -> 2.0, Mult 20 -> 12, Chips 100 -> 60 for 165-Uma parity!)
 -- ============================================================================
 function UmaX.wrap_orfevre_tsuyoshi()
     local orf = (UmaX.get_center and UmaX.get_center("j_uma_orfevre")) or (G and G.P_CENTERS and G.P_CENTERS.j_uma_orfevre)
     if not orf or orf._umax_tsuyoshi_wrapped then return false end
     orf._umax_tsuyoshi_wrapped = true
+    local eff_c = 25
+    local eff_m = 6
+    local eff_x = 1.3
+    local max_x = 2.8
+    if orf.config and orf.config.extra then
+        orf.config.extra.chips = eff_c
+        orf.config.extra.mult = eff_m
+        orf.config.extra.xmult = eff_x
+    end
     local prev_loc_vars = orf.loc_vars
     orf.loc_vars = function(self, info_queue, card)
         local extra = (card and card.ability and card.ability.extra) or (self.config and self.config.extra) or {}
@@ -853,9 +905,9 @@ function UmaX.wrap_orfevre_tsuyoshi()
             UmaX.add_race_stats_tooltip(info_queue, card, extra.race)
             ret = {
                 vars = {
-                    extra.chips or 100,
-                    extra.mult or 20,
-                    extra.xmult or 5,
+                    eff_c,
+                    eff_m,
+                    eff_x,
                     (extra.ratio1 or 0.5) * 100,
                     (extra.ratio2 or 1) * 100,
                     0,
@@ -864,6 +916,11 @@ function UmaX.wrap_orfevre_tsuyoshi()
                 },
             }
         end
+        if type(ret) == "table" and type(ret.vars) == "table" then
+            ret.vars[1] = eff_c
+            ret.vars[2] = eff_m
+            ret.vars[3] = eff_x
+        end
         if G and G.jokers and G.jokers.cards and type(ret) == "table" and type(ret.vars) == "table" then
             local chips, mult, xmult = 0, 0, 0
             local r1 = (extra.ratio1 or 0.5) - 1e-9
@@ -871,14 +928,14 @@ function UmaX.wrap_orfevre_tsuyoshi()
             for _, v in ipairs(G.jokers.cards) do
                 local ratio = UmaX.get_effective_top3_ratio(v)
                 if ratio ~= nil then
-                    if ratio >= r2 then xmult = xmult + (extra.xmult or 5)
-                    elseif ratio >= r1 then mult = mult + (extra.mult or 20)
-                    else chips = chips + (extra.chips or 100) end
+                    if ratio >= r2 then xmult = xmult + eff_x
+                    elseif ratio >= r1 then mult = mult + eff_m
+                    else chips = chips + eff_c end
                 end
             end
             ret.vars[6] = chips
             ret.vars[7] = mult
-            ret.vars[8] = (xmult > 1) and xmult or 1
+            ret.vars[8] = (xmult > 1) and math.min(max_x, xmult) or 1
         end
         return ret
     end
@@ -894,18 +951,18 @@ function UmaX.wrap_orfevre_tsuyoshi()
                     local ratio = UmaX.get_effective_top3_ratio(v)
                     if ratio ~= nil then
                         if ratio >= r2 then
-                            xmult = xmult + (extra.xmult or 5)
+                            xmult = xmult + eff_x
                         elseif ratio >= r1 then
-                            mult = mult + (extra.mult or 20)
+                            mult = mult + eff_m
                         else
-                            chips = chips + (extra.chips or 100)
+                            chips = chips + eff_c
                         end
                     end
                 end
                 local res = {}
                 if chips > 0 then res.chips = chips end
                 if mult > 0 then res.mult = mult end
-                if xmult > 1 then res.xmult = xmult end
+                if xmult > 1 then res.xmult = math.min(max_x, xmult) end
                 return res
             end
         end
@@ -916,6 +973,247 @@ end
 UmaX.wrap_orfevre_tsuyoshi()
 if UmaX.register_post_inject then
     UmaX.register_post_inject("orfevre_tsuyoshi", UmaX.wrap_orfevre_tsuyoshi)
+end
+
+-- ============================================================================
+-- Non-destructive V5 Balance Wrappers for Base-Mod Pure-Pool Outliers
+-- 1) j_uma_bakushin: cap mult_add (10 -> 5) & mult_pot (<= 60) so fast/headless play stays fair
+-- 2) j_uma_dober: X6 -> X3.0 in Pure Uma Pool (unconditional X6 on Uncommon $6 broke parity)
+-- ============================================================================
+function UmaX.wrap_base_outlier_balance()
+    local bk = (UmaX.get_center and UmaX.get_center("j_uma_bakushin")) or (G and G.P_CENTERS and G.P_CENTERS.j_uma_bakushin)
+    if bk and not bk._umax_v5_bal_wrapped then
+        bk._umax_v5_bal_wrapped = true
+        if bk.config and bk.config.extra then
+            bk.config.extra.mult_add = 3
+        end
+        local prev_calc = bk.calculate
+        bk.calculate = function(self, card, context)
+            if card and card.ability and type(card.ability.extra) == "table" then
+                if (tonumber(card.ability.extra.mult_add) or 10) > 3 then
+                    card.ability.extra.mult_add = 3
+                end
+            end
+            local res = prev_calc and prev_calc(self, card, context) or nil
+            if card and card.ability and type(card.ability.extra) == "table" then
+                if (tonumber(card.ability.extra.mult) or 0) > 45 then
+                    card.ability.extra.mult = 45
+                end
+            end
+            return res
+        end
+    end
+
+    local dob = (UmaX.get_center and UmaX.get_center("j_uma_dober")) or (G and G.P_CENTERS and G.P_CENTERS.j_uma_dober)
+    if dob and not dob._umax_v5_bal_wrapped then
+        dob._umax_v5_bal_wrapped = true
+        if dob.config and dob.config.extra then
+            dob.config.extra.Xmult = 2.0
+        end
+        local prev_calc = dob.calculate
+        dob.calculate = function(self, card, context)
+            if card and card.ability and type(card.ability.extra) == "table" and (tonumber(card.ability.extra.Xmult) or 6) > 2.0 then
+                card.ability.extra.Xmult = 2.0
+            end
+            return prev_calc and prev_calc(self, card, context) or nil
+        end
+    end
+
+    local op = (UmaX.get_center and UmaX.get_center("j_uma_opera")) or (G and G.P_CENTERS and G.P_CENTERS.j_uma_opera)
+    if op and not op._umax_v5_bal_wrapped then
+        op._umax_v5_bal_wrapped = true
+        local prev_calc = op.calculate
+        op.calculate = function(self, card, context)
+            local res = prev_calc and prev_calc(self, card, context) or nil
+            if context and context.joker_main then
+                return { chips = 25, mult = 4, colour = G.C.UMAX.GOLD_PEARL }
+            end
+            return res
+        end
+    end
+
+    local dt = (UmaX.get_center and UmaX.get_center("j_uma_doto")) or (G and G.P_CENTERS and G.P_CENTERS.j_uma_doto)
+    if dt and not dt._umax_v5_bal_wrapped then
+        dt._umax_v5_bal_wrapped = true
+        if dt.config and dt.config.extra then
+            dt.config.extra.chips = 4
+            dt.config.extra.mult = 1
+        end
+    end
+
+    local og = (UmaX.get_center and UmaX.get_center("j_uma_oguri")) or (G and G.P_CENTERS and G.P_CENTERS.j_uma_oguri)
+    if og and not og._umax_v5_bal_wrapped then
+        og._umax_v5_bal_wrapped = true
+        if og.config and og.config.extra then
+            og.config.extra.chip_mod = 15
+        end
+    end
+
+    local rud = (UmaX.get_center and UmaX.get_center("j_uma_rudolf")) or (G and G.P_CENTERS and G.P_CENTERS.j_uma_rudolf)
+    if rud and not rud._umax_v5_bal_wrapped then
+        rud._umax_v5_bal_wrapped = true
+        if rud.config and rud.config.extra then
+            rud.config.extra.chips_mult = 1.5
+        end
+        local prev_calc = rud.calculate
+        rud.calculate = function(self, card, context)
+            if card and card.ability and type(card.ability.extra) == "table" and (tonumber(card.ability.extra.chips_mult) or 2) > 1.5 then
+                card.ability.extra.chips_mult = 1.5
+            end
+            local res = prev_calc and prev_calc(self, card, context) or nil
+            if card and card.ability and type(card.ability.extra) == "table" and (tonumber(card.ability.extra.chips) or 0) > 450 then
+                card.ability.extra.chips = 450
+            end
+            return res
+        end
+    end
+
+    -- Maruzensky: 1-hand all-in supercar burst (+90 Chips, +16 Mult, X3.0 Mult) so 1-hand cap is genuinely viable
+    local mz = (UmaX.get_center and UmaX.get_center("j_uma_maruzensky")) or (G and G.P_CENTERS and G.P_CENTERS.j_uma_maruzensky)
+    if mz and not mz._umax_v5_bal_wrapped then
+        mz._umax_v5_bal_wrapped = true
+        local prev_calc = mz.calculate
+        mz.calculate = function(self, card, context)
+            local res = prev_calc and prev_calc(self, card, context) or nil
+            if context and context.joker_main then
+                return { chips = 90, mult = 16, xmult = 3.0, colour = G.C.UMAX.CRIMSON }
+            end
+            return res
+        end
+    end
+
+    -- Matikanefukukitaru: Fortune aura (+45 Chips, +8 Mult; X1.2 if holding any consumable) alongside Tarot+ overkill
+    local fk = (UmaX.get_center and UmaX.get_center("j_uma_fuku")) or (G and G.P_CENTERS and G.P_CENTERS.j_uma_fuku)
+    if fk and not fk._umax_v5_bal_wrapped then
+        fk._umax_v5_bal_wrapped = true
+        local prev_calc = fk.calculate
+        fk.calculate = function(self, card, context)
+            local res = prev_calc and prev_calc(self, card, context) or nil
+            if context and context.joker_main then
+                local out = { chips = 45, mult = 8, colour = G.C.UMAX.GOLD_PEARL }
+                if UmaX.count_real_consumables and UmaX.count_real_consumables() > 0 then
+                    out.xmult = 1.2
+                end
+                return out
+            end
+            return res
+        end
+    end
+
+    -- Tokai Teio: gentler injury risk (1/12, 1 round recovery) & stronger healthy baseline (+40 Chips, X1.5 Mult)
+    local te = (UmaX.get_center and UmaX.get_center("j_uma_teio")) or (G and G.P_CENTERS and G.P_CENTERS.j_uma_teio)
+    if te and not te._umax_v5_bal_wrapped then
+        te._umax_v5_bal_wrapped = true
+        if te.config and te.config.extra then
+            te.config.extra.odds = 12
+            te.config.extra.recovery = 1
+            te.config.extra.Xmult = 1.5
+        end
+        local prev_calc = te.calculate
+        te.calculate = function(self, card, context)
+            if card and card.ability and type(card.ability.extra) == "table" then
+                if (tonumber(card.ability.extra.odds) or 8) < 12 then card.ability.extra.odds = 12 end
+                if (tonumber(card.ability.extra.recovery) or 2) > 1 then card.ability.extra.recovery = 1 end
+                if (tonumber(card.ability.extra.Xmult) or 1.25) < 1.5 then card.ability.extra.Xmult = 1.5 end
+            end
+            local res = prev_calc and prev_calc(self, card, context) or nil
+            if context and context.joker_main and not card.debuff then
+                return UmaX.merge_calc_res(res, { chips = 40, colour = G.C.UMAX.PACE })
+            end
+            return res
+        end
+    end
+
+    -- Copano Rickey: Feng Shui fortune floor (+45 Chips & +7 Mult) alongside Lucky/Gold retriggers
+    local rk = (UmaX.get_center and UmaX.get_center("j_uma_rickey")) or (G and G.P_CENTERS and G.P_CENTERS.j_uma_rickey)
+    if rk and not rk._umax_v5_bal_wrapped then
+        rk._umax_v5_bal_wrapped = true
+        local prev_calc = rk.calculate
+        rk.calculate = function(self, card, context)
+            local res = prev_calc and prev_calc(self, card, context) or nil
+            if context and context.joker_main then
+                return { chips = 45, mult = 7, colour = G.C.UMAX.GOLD_PEARL }
+            end
+            return res
+        end
+    end
+
+    -- Mini the Lady: crisp baseline (+45 Chips & +8 Mult) alongside her clutch Blind reduction
+    local mn = (UmaX.get_center and UmaX.get_center("j_uma_mini")) or (G and G.P_CENTERS and G.P_CENTERS.j_uma_mini)
+    if mn and not mn._umax_v5_bal_wrapped then
+        mn._umax_v5_bal_wrapped = true
+        local prev_calc = mn.calculate
+        mn.calculate = function(self, card, context)
+            local res = prev_calc and prev_calc(self, card, context) or nil
+            if context and context.joker_main then
+                return { chips = 45, mult = 8, colour = G.C.UMAX.END }
+            end
+            return res
+        end
+    end
+
+    -- Fenomeno: gentler intimidation (1/6) + squad aura (+30 Chips & +5 Mult per Uma Joker)
+    local fn = (UmaX.get_center and UmaX.get_center("j_uma_feno")) or (G and G.P_CENTERS and G.P_CENTERS.j_uma_feno)
+    if fn and not fn._umax_v5_bal_wrapped then
+        fn._umax_v5_bal_wrapped = true
+        if fn.config and fn.config.extra then
+            fn.config.extra.odds = 6
+        end
+        local prev_calc = fn.calculate
+        fn.calculate = function(self, card, context)
+            if card and card.ability and type(card.ability.extra) == "table" and (tonumber(card.ability.extra.odds) or 4) < 6 then
+                card.ability.extra.odds = 6
+            end
+            local res = prev_calc and prev_calc(self, card, context) or nil
+            if context and context.joker_main and G and G.jokers and G.jokers.cards then
+                local cnt = 0
+                for _, j in ipairs(G.jokers.cards) do
+                    if j and not j.debuff and UmaX.is_uma_joker(j) then cnt = cnt + 1 end
+                end
+                if cnt > 0 then
+                    return { chips = cnt * 30, mult = cnt * 5, colour = G.C.UMAX.END }
+                end
+            end
+            return res
+        end
+    end
+
+    -- Agnes Digital: scoring Queens (including freshly converted J/K) give +25 Chips & +4 Mult
+    local ag = (UmaX.get_center and UmaX.get_center("j_uma_agnes")) or (G and G.P_CENTERS and G.P_CENTERS.j_uma_agnes)
+    if ag and not ag._umax_v5_bal_wrapped then
+        ag._umax_v5_bal_wrapped = true
+        local prev_calc = ag.calculate
+        ag.calculate = function(self, card, context)
+            local res = prev_calc and prev_calc(self, card, context) or nil
+            if context and context.individual and context.cardarea == G.play and context.other_card and not context.other_card.debuff then
+                if UmaX.get_card_rank_id(context.other_card) == 12 then
+                    return { chips = 25, mult = 4, colour = G.C.UMAX.PINK }
+                end
+            end
+            return res
+        end
+    end
+
+    -- Vivlos: scoring Wealth-stickered cards also grant X1.25 Mult
+    local vv = (UmaX.get_center and UmaX.get_center("j_uma_vivlos")) or (G and G.P_CENTERS and G.P_CENTERS.j_uma_vivlos)
+    if vv and not vv._umax_v5_bal_wrapped then
+        vv._umax_v5_bal_wrapped = true
+        local prev_calc = vv.calculate
+        vv.calculate = function(self, card, context)
+            local res = prev_calc and prev_calc(self, card, context) or nil
+            if context and context.individual and context.cardarea == G.play and context.other_card and not context.other_card.debuff then
+                if context.other_card.ability and context.other_card.ability.uma_wealth then
+                    return { xmult = 1.25, colour = G.C.UMAX.GOLD_PEARL }
+                end
+            end
+            return res
+        end
+    end
+    return true
+end
+UmaX.wrap_base_outlier_balance()
+if UmaX.register_post_inject then
+    UmaX.register_post_inject("base_outlier_balance", UmaX.wrap_base_outlier_balance)
 end
 
 -- ============================================================================

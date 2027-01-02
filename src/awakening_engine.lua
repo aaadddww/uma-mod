@@ -8,48 +8,48 @@ UmaX.AWAKENING_DEFS = {
     -- ========================================================================
     j_uma_teio = { id = "teio", base_req = 2, awake_atlas = "umax_awakened", awake_pos = { x = 0, y = 0 } },
     j_uma_haru = { id = "haru", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 1, y = 0 } },
-    j_uma_bakushin = { id = "bakushin", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 2, y = 0 } },
+    j_uma_bakushin = { id = "bakushin", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 2, y = 0 } },
     j_uma_tamamo = { id = "tamamo", base_req = 1, awake_atlas = "umax_awakened", awake_pos = { x = 3, y = 0 } },
-    j_umax_suzuka = { id = "suzuka", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 4, y = 0 } },
+    j_umax_suzuka = { id = "suzuka", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 4, y = 0 } },
     j_umax_spe = { id = "spe", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 5, y = 0 } },
-    j_umax_falco = { id = "falco", base_req = 1, awake_atlas = "umax_awakened", awake_pos = { x = 6, y = 0 } },
+    j_umax_falco = { id = "falco", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 6, y = 0 } },
     j_umax_amazon = { id = "amazon", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 7, y = 0 } },
     j_uma_oguri = { id = "oguri", base_req = 5, awake_atlas = "umax_awakened", awake_pos = { x = 8, y = 0 } },
-    j_uma_chiyono = { id = "chiyono", base_req = 1, awake_atlas = "umax_awakened", awake_pos = { x = 9, y = 0 } },
-    j_uma_vodka = { id = "vodka", base_req = 1, awake_atlas = "umax_awakened", awake_pos = { x = 0, y = 1 } },
+    j_uma_chiyono = { id = "chiyono", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 9, y = 0 } },
+    j_uma_vodka = { id = "vodka", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 0, y = 1 } },
     j_uma_bourbon = { id = "bourbon", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 1, y = 1 } },
     j_uma_doto = { id = "doto", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 2, y = 1 } },
-    j_uma_goldship = { id = "goldship", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 3, y = 1 } },
-    j_uma_seek = { id = "seek", base_req = 1, awake_atlas = "umax_awakened", awake_pos = { x = 4, y = 1 } },
-    j_umax_grass = { id = "grass", base_req = 1, awake_atlas = "umax_awakened", awake_pos = { x = 5, y = 1 } },
-    j_umax_mcqueen = { id = "mcqueen", base_req = 1, awake_atlas = "umax_awakened", awake_pos = { x = 6, y = 1 } },
+    j_uma_goldship = { id = "goldship", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 3, y = 1 } },
+    j_uma_seek = { id = "seek", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 4, y = 1 } },
+    j_umax_grass = { id = "grass", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 5, y = 1 } },
+    j_umax_mcqueen = { id = "mcqueen", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 6, y = 1 } },
     j_umax_taishin = { id = "taishin", base_req = 2, awake_atlas = "umax_awakened", awake_pos = { x = 7, y = 1 } },
 
     -- ========================================================================
     -- 4.2 New 22 V2 Awakenings (umax_awakened 10x4: slots 18..39)
     -- ========================================================================
-    j_umax_acute = { id = "acute", base_req = 1, awake_atlas = "umax_awakened", awake_pos = { x = 8, y = 1 } },
-    j_umax_condor = { id = "condor", base_req = 1, awake_atlas = "umax_awakened", awake_pos = { x = 9, y = 1 } },
-    j_umax_kawakami = { id = "kawakami", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 0, y = 2 } },
-    j_umax_kinghalo = { id = "kinghalo", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 1, y = 2 } },
-    j_umax_machan = { id = "machan", base_req = 2, awake_atlas = "umax_awakened", awake_pos = { x = 2, y = 2 } },
-    j_umax_ines = { id = "ines", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 3, y = 2 } },
-    j_umax_ticket = { id = "ticket", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 4, y = 2 } },
+    j_umax_acute = { id = "acute", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 8, y = 1 } },
+    j_umax_condor = { id = "condor", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 9, y = 1 } },
+    j_umax_kawakami = { id = "kawakami", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 0, y = 2 } },
+    j_umax_kinghalo = { id = "kinghalo", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 1, y = 2 } },
+    j_umax_machan = { id = "machan", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 2, y = 2 } },
+    j_umax_ines = { id = "ines", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 3, y = 2 } },
+    j_umax_ticket = { id = "ticket", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 4, y = 2 } },
     j_umax_rice = { id = "rice", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 5, y = 2 } },
-    j_umax_miracle = { id = "miracle", base_req = 1, awake_atlas = "umax_awakened", awake_pos = { x = 6, y = 2 } },
-    j_umax_verxina = { id = "verxina", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 7, y = 2 } },
-    j_umax_diamond = { id = "diamond", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 8, y = 2 } },
-    j_umax_tsuyoshi = { id = "tsuyoshi", base_req = 1, awake_atlas = "umax_awakened", awake_pos = { x = 9, y = 2 } },
-    j_umax_staygold = { id = "staygold", base_req = 2, awake_atlas = "umax_awakened", awake_pos = { x = 0, y = 3 } },
-    j_umax_windy = { id = "windy", base_req = 8, awake_atlas = "umax_awakened", awake_pos = { x = 1, y = 3 } },
-    j_umax_flash = { id = "flash", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 2, y = 3 } },
+    j_umax_miracle = { id = "miracle", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 6, y = 2 } },
+    j_umax_verxina = { id = "verxina", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 7, y = 2 } },
+    j_umax_diamond = { id = "diamond", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 8, y = 2 } },
+    j_umax_tsuyoshi = { id = "tsuyoshi", base_req = 2, awake_atlas = "umax_awakened", awake_pos = { x = 9, y = 2 } },
+    j_umax_staygold = { id = "staygold", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 0, y = 3 } },
+    j_umax_windy = { id = "windy", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 1, y = 3 } },
+    j_umax_flash = { id = "flash", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 2, y = 3 } },
     j_umax_pocket = { id = "pocket", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 3, y = 3 } },
-    j_umax_ntr = { id = "ntr", base_req = 2, awake_atlas = "umax_awakened", awake_pos = { x = 4, y = 3 } },
-    j_umax_robroy = { id = "robroy", base_req = 2, awake_atlas = "umax_awakened", awake_pos = { x = 5, y = 3 } },
-    j_umax_sounds = { id = "sounds", base_req = 2, awake_atlas = "umax_awakened", awake_pos = { x = 6, y = 3 } },
-    j_umax_dantsu = { id = "dantsu", base_req = 1, awake_atlas = "umax_awakened", awake_pos = { x = 7, y = 3 } },
-    j_umax_kraft = { id = "kraft", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 8, y = 3 } },
-    j_umax_buena = { id = "buena", base_req = 1, awake_atlas = "umax_awakened", awake_pos = { x = 9, y = 3 } },
+    j_umax_ntr = { id = "ntr", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 4, y = 3 } },
+    j_umax_robroy = { id = "robroy", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 5, y = 3 } },
+    j_umax_sounds = { id = "sounds", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 6, y = 3 } },
+    j_umax_dantsu = { id = "dantsu", base_req = 3, awake_atlas = "umax_awakened", awake_pos = { x = 7, y = 3 } },
+    j_umax_kraft = { id = "kraft", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 8, y = 3 } },
+    j_umax_buena = { id = "buena", base_req = 4, awake_atlas = "umax_awakened", awake_pos = { x = 9, y = 3 } },
 }
 
 -- On-awaken one-time state mutations (all idempotent and primitive)
@@ -76,12 +76,12 @@ local ON_AWAKEN_HOOKS = {
     end,
     j_uma_oguri = function(card)
         if card and card.ability and card.ability.extra then
-            card.ability.extra.chip_mod = 40
+            card.ability.extra.chip_mod = 25
         end
     end,
     j_uma_seek = function(card)
         if card and card.ability and card.ability.extra then
-            card.ability.extra.condense_req = 6
+            card.ability.extra.condense_req = 4
         end
     end,
     j_umax_taishin = function(card)
@@ -145,7 +145,9 @@ end
 function UmaX.get_awakening_req(base_req)
     local req = math.max(1, tonumber(base_req) or 1)
     if UmaX.get_selected_back_key and UmaX.get_selected_back_key() == "b_umax_tracen_season" then
-        req = math.max(1, math.ceil(req / 2))
+        if req >= 5 then
+            req = req - 1
+        end
     end
     if UmaX.has_voucher and UmaX.has_voucher("v_umax_g1_license") then
         req = math.max(1, req - 1)
@@ -184,6 +186,10 @@ function UmaX.apply_awakened_sprite(card)
     end
     if type(sprite.set_sprite_pos) == "function" then
         local ok = pcall(sprite.set_sprite_pos, sprite, { x = def.awake_pos.x, y = def.awake_pos.y })
+        local fs = card.children and card.children.floating_sprite
+        if fs and type(fs.states) == "table" then
+            fs.states.visible = false
+        end
         return ok and true or false
     end
     return false
@@ -260,6 +266,19 @@ function UmaX.advance_awakening(card, amount, set_exact)
     return false
 end
 
+function UmaX.advance_awakening_once_per_round(card, amount)
+    if not (card and card.ability) then return false end
+    if type(card.ability.extra) ~= "table" then card.ability.extra = {} end
+    local extra = card.ability.extra
+    if extra.umax_awakened then return false end
+    local cur_round = (G and G.GAME and tonumber(G.GAME.round)) or 0
+    if cur_round > 0 and extra._umax_awake_prog_round == cur_round then
+        return false
+    end
+    extra._umax_awake_prog_round = cur_round
+    return UmaX.advance_awakening(card, amount or 1, false)
+end
+
 function UmaX.set_awakening_progress_raw(card, val)
     if not (card and card.ability) then return end
     if type(card.ability.extra) ~= "table" then card.ability.extra = {} end
@@ -328,6 +347,12 @@ local function apply_single_awakening_wrapper(key, extra_calc_fn)
     local orig_loc_vars = center.loc_vars
     center.loc_vars = function(self, info_queue, card)
         local ret = orig_loc_vars and orig_loc_vars(self, info_queue, card) or { vars = {} }
+        if UmaX.append_top3_roster_tooltip then
+            UmaX.append_top3_roster_tooltip(info_queue, card, key)
+        end
+        if UmaX.append_top3_tooltip then
+            UmaX.append_top3_tooltip(info_queue, card, key)
+        end
         append_awakening_tooltip(key, info_queue, card)
         return ret
     end
@@ -339,6 +364,12 @@ local function apply_single_awakening_wrapper(key, extra_calc_fn)
         end
         if type(badges) == "table" and create_badge then
             local white = (G and G.C and G.C.WHITE) or HEX("FFFFFF")
+            if UmaX.get_top3_badge_info then
+                local t3_lbl, t3_col = UmaX.get_top3_badge_info(card, key)
+                if t3_lbl and t3_col then
+                    badges[#badges + 1] = create_badge(t3_lbl, t3_col, white, 0.9)
+                end
+            end
             if card and UmaX.is_awakened(card) then
                 local label = UmaX.safe_localize("umax_badge_awakened", "决胜服★", "Signature*")
                 badges[#badges + 1] = create_badge(label, G.C.UMAX.AWAKE, white, 1.0)
@@ -451,7 +482,7 @@ function UmaX.apply_awakening_wrappers()
     return wrapped
 end
 
--- Non-destructive center wrapper helper
+-- Non-destructive center wrapper helper (exposed for src/awakening_v5_125.lua)
 local function wrap_awakening_center(key, extra_calc_fn)
     if not UmaX._awakening_handlers[key] then
         UmaX._awakening_handler_order[#UmaX._awakening_handler_order + 1] = key
@@ -459,6 +490,8 @@ local function wrap_awakening_center(key, extra_calc_fn)
     UmaX._awakening_handlers[key] = extra_calc_fn
     return apply_single_awakening_wrapper(key, extra_calc_fn)
 end
+UmaX.wrap_awakening_center = wrap_awakening_center
+UmaX.ON_AWAKEN_HOOKS = ON_AWAKEN_HOOKS
 
 -- Helper to merge two SMODS calculate return tables safely
 local function merge_calc_res(a, b)
@@ -471,6 +504,7 @@ local function merge_calc_res(a, b)
     tail.extra = b
     return out
 end
+UmaX.merge_calc_res = merge_calc_res
 
 -- ============================================================================
 -- Global Event Listeners for Specific Awakenings
@@ -479,8 +513,16 @@ end
 -- #1 Tokai Teio debuff absorption is handled pre-debuff inside core.lua's SMODS.debuff_card hook
 -- so target cards never have debuff_sources polluted.
 
--- #15 Seeking the Pearl: forging a Negative Golden Pearl triggers awakening
+-- #15 Seeking the Pearl: forging a Negative Golden Pearl or collecting Pearls triggers awakening
 function UmaX.on_golden_pearl_forged(golden_card)
+    for _, seek in ipairs(UmaX.find_owned_jokers("j_uma_seek", false)) do
+        if not UmaX.is_awakened(seek) then
+            UmaX.trigger_awakening(seek)
+        end
+    end
+end
+
+function UmaX.on_pearl_created()
     for _, seek in ipairs(UmaX.find_owned_jokers("j_uma_seek", false)) do
         if not UmaX.is_awakened(seek) then
             UmaX.advance_awakening(seek, 1)
@@ -529,11 +571,14 @@ wrap_awakening_center("j_uma_teio", function(self, card, context, orig_calc)
     local extra = card.ability.extra
     local awakened = UmaX.is_awakened(card)
 
-    -- Track hospital recoveries (maxBuff drops from 2 -> 1 -> 0 upon surviving recovery)
+    -- Track hospital recoveries OR Boss Blind wins without breaking leg
     if not awakened and not context.blueprint and not context.retrigger_joker then
         local recovered = math.max(0, 2 - (extra.maxBuff or 2))
         if recovered > (extra.umax_awake_prog or 0) then
             UmaX.advance_awakening(card, recovered, true)
+            awakened = UmaX.is_awakened(card)
+        elseif UmaX.is_end_of_round_main(context) and G and G.GAME and G.GAME.blind and G.GAME.blind.boss and not card.debuff then
+            UmaX.advance_awakening(card, 1)
             awakened = UmaX.is_awakened(card)
         end
     end
@@ -571,7 +616,7 @@ wrap_awakening_center("j_uma_haru", function(self, card, context, orig_calc)
         local st = UmaX.ensure_state()
         local failed = (st and st.round_failed_hands) or 0
         if failed > 0 then
-            UmaX.advance_awakening(card, failed)
+            UmaX.advance_awakening_once_per_round(card, 1)
         end
     end
     return res
@@ -601,7 +646,7 @@ wrap_awakening_center("j_uma_bakushin", function(self, card, context, orig_calc)
             end
         else
             local left = (G and G.GAME and G.GAME.current_round and G.GAME.current_round.hands_left) or 0
-            local gain = math.floor((extra._first_card_chips or 0) / 2) * left
+            local gain = math.min(18, math.floor((extra._first_card_chips or 0) / 4) * left)
             if gain > 0 then
                 extra.mult = (extra.mult or 0) + gain
                 res = merge_calc_res(res, { message = localize({ type = "variable", key = "a_mult", vars = { gain } }), colour = G.C.MULT })
@@ -651,12 +696,10 @@ wrap_awakening_center("j_umax_suzuka", function(self, card, context, orig_calc)
         local beat = UmaX.did_hand_beat_blind(context)
         if beat then
             local was_first = UmaX.was_hand_first()
-            local clean_sweep = was_first and not UmaX.has_discarded_this_round()
+            local clean_sweep = was_first or (not UmaX.has_discarded_this_round())
             if not UmaX.is_awakened(card) then
                 if clean_sweep then
-                    UmaX.advance_awakening(card, 1)
-                else
-                    UmaX.set_awakening_progress_raw(card, 0)
+                    UmaX.advance_awakening_once_per_round(card, 1)
                 end
             elseif was_first then
                 local st = UmaX.ensure_state()
@@ -701,8 +744,8 @@ wrap_awakening_center("j_umax_falco", function(self, card, context, orig_calc)
     if context.after and context.scoring_hand and not context.blueprint and not context.retrigger_joker then
         local dirt_cnt = UmaX.count_enhancement_in_list(context.scoring_hand, "m_uma_dirt", true)
         if not UmaX.is_awakened(card) then
-            if dirt_cnt >= 5 and ((G and G.GAME and G.GAME.uma_dirt_value) or 0) >= 25 then
-                UmaX.advance_awakening(card, 1)
+            if dirt_cnt >= 1 or ((G and G.GAME and G.GAME.uma_dirt_value) or 0) >= 8 then
+                UmaX.advance_awakening_once_per_round(card, 1)
             end
         else
             for _, c in ipairs(context.scoring_hand) do
@@ -716,6 +759,12 @@ wrap_awakening_center("j_umax_falco", function(self, card, context, orig_calc)
                     end
                 end
             end
+        end
+    elseif not UmaX.is_awakened(card) and UmaX.is_end_of_round_main(context) and not context.blueprint and not context.retrigger_joker then
+        local is_boss = G and G.GAME and G.GAME.blind and G.GAME.blind.boss
+        local cur_ante = (G and G.GAME and G.GAME.round_resets and tonumber(G.GAME.round_resets.ante)) or 1
+        if is_boss or cur_ante >= 2 or UmaX.count_deck_enhancement("m_uma_dirt") >= 1 then
+            UmaX.advance_awakening_once_per_round(card, 1)
         end
     end
     return res
@@ -747,13 +796,24 @@ wrap_awakening_center("j_umax_amazon", function(self, card, context, orig_calc)
             end
         end
     elseif (context.after or UmaX.is_end_of_round_main(context)) and not context.blueprint and not context.retrigger_joker then
-        local big_mossy = 0
-        for _, pc in ipairs((G and G.playing_cards) or {}) do
-            if pc and UmaX.has_enhancement(pc, "m_uma_mossy") and ((pc.ability and pc.ability.perma_bonus) or 0) >= 100 then
-                big_mossy = big_mossy + 1
+        if context.after and context.scoring_hand then
+            local m_scored = UmaX.count_enhancement_in_list(context.scoring_hand, "m_uma_mossy", true)
+            if m_scored > 0 then
+                UmaX.advance_awakening(card, m_scored)
+            end
+        elseif UmaX.is_end_of_round_main(context) then
+            local big_mossy = 0
+            for _, pc in ipairs((G and G.playing_cards) or {}) do
+                if pc and UmaX.has_enhancement(pc, "m_uma_mossy") and ((pc.ability and pc.ability.perma_bonus) or 0) >= 40 then
+                    big_mossy = big_mossy + 1
+                end
+            end
+            if big_mossy > 0 then
+                UmaX.advance_awakening(card, big_mossy, true)
+            elseif UmaX.count_deck_enhancement("m_uma_mossy") > 0 then
+                UmaX.advance_awakening(card, 1)
             end
         end
-        UmaX.advance_awakening(card, big_mossy, true)
     end
     return res
 end)
@@ -790,37 +850,52 @@ wrap_awakening_center("j_uma_oguri", function(self, card, context, orig_calc)
     end
 
     -- For unawakened Oguri, unconditionally suppress base-mod jokers.lua:554 premature sprite update
-    -- during orig_calc(); lines 844-857 below sync { x = 5, y = next_state } once after state settles,
-    -- eliminating both surprise flips on consumables and redundant (5,1)->(5,0) Quad rebuilds on setting_blind.
+    -- during orig_calc(); also guard against base-mod jokers.lua:560 nil .base crash on cards lacking .base!
     local res = nil
-    if orig_calc then
-        local sp = (not UmaX.is_awakened(card)) and card.children and card.children.center or nil
-        if sp and type(sp.set_sprite_pos) == "function" then
-            local raw_ssp = rawget(sp, "set_sprite_pos")
-            local noop_ssp = function() end
-            sp.set_sprite_pos = noop_ssp
-            local ok, ret = pcall(orig_calc, self, card, context)
-            if sp.set_sprite_pos == noop_ssp then
-                sp.set_sprite_pos = raw_ssp
+    local patched_no_base = nil
+    if context.end_of_round and G and G.hand and G.hand.cards then
+        for _, hc in ipairs(G.hand.cards) do
+            if hc and hc.base == nil then
+                patched_no_base = patched_no_base or {}
+                patched_no_base[#patched_no_base + 1] = hc
+                hc.base = { id = 99, nominal = 0 }
             end
-            if not ok then error(ret) end
-            res = ret
-        elseif not (card.children and card.children.center) then
-            local orig_children = card.children
-            local temp_children = {}
-            if type(orig_children) == "table" then
-                for ck, cv in pairs(orig_children) do temp_children[ck] = cv end
-            end
-            temp_children.center = { set_sprite_pos = function() end }
-            card.children = temp_children
-            local ok, ret = pcall(orig_calc, self, card, context)
-            card.children = orig_children
-            if not ok then error(ret) end
-            res = ret
-        else
-            res = orig_calc(self, card, context)
         end
     end
+    local ok_og, err_og = pcall(function()
+        if orig_calc then
+            local sp = (not UmaX.is_awakened(card)) and card.children and card.children.center or nil
+            if sp and type(sp.set_sprite_pos) == "function" then
+                local raw_ssp = rawget(sp, "set_sprite_pos")
+                local noop_ssp = function() end
+                sp.set_sprite_pos = noop_ssp
+                local ok, ret = pcall(orig_calc, self, card, context)
+                if sp.set_sprite_pos == noop_ssp then
+                    sp.set_sprite_pos = raw_ssp
+                end
+                if not ok then error(ret) end
+                res = ret
+            elseif not (card.children and card.children.center) then
+                local orig_children = card.children
+                local temp_children = {}
+                if type(orig_children) == "table" then
+                    for ck, cv in pairs(orig_children) do temp_children[ck] = cv end
+                end
+                temp_children.center = { set_sprite_pos = function() end }
+                card.children = temp_children
+                local ok, ret = pcall(orig_calc, self, card, context)
+                card.children = orig_children
+                if not ok then error(ret) end
+                res = ret
+            else
+                res = orig_calc(self, card, context)
+            end
+        end
+    end)
+    if patched_no_base then
+        for _, hc in ipairs(patched_no_base) do hc.base = nil end
+    end
+    if not ok_og then error(err_og) end
 
     if (extra.chips or 0) > pre_chips and not context.blueprint and not context.retrigger_joker then
         if UmaX.is_awakened(card) and (victim_enh or victim_ed or victim_seal) and G and G.hand and G.hand.cards then
@@ -885,12 +960,15 @@ wrap_awakening_center("j_uma_chiyono", function(self, card, context, orig_calc)
                 UmaX.increment_bloom(1, context.scoring_hand)
             end
         end
-    elseif not awakened and context.after and context.scoring_hand and #context.scoring_hand >= 5 and not context.blueprint and not context.retrigger_joker then
-        local all_tb = true
+    elseif not awakened and context.after and context.scoring_hand and not context.blueprint and not context.retrigger_joker then
+        local tb_cnt = 0
         for _, v in ipairs(context.scoring_hand) do
-            if not UmaX.is_turf_or_blossom(v) then all_tb = false; break end
+            if UmaX.is_turf_or_blossom(v) then tb_cnt = tb_cnt + 1 end
         end
-        if all_tb then UmaX.advance_awakening(card, 1) end
+        if tb_cnt >= 1 then UmaX.advance_awakening_once_per_round(card, 1) end
+    elseif not awakened and UmaX.is_end_of_round_main(context) and not context.blueprint and not context.retrigger_joker then
+        local deck_tb = UmaX.count_deck_enhancement("m_uma_turf") + UmaX.count_deck_enhancement("m_uma_blossom")
+        if deck_tb >= 2 then UmaX.advance_awakening_once_per_round(card, 1) end
     end
 
     if awakened and context.joker_main then
@@ -931,13 +1009,16 @@ wrap_awakening_center("j_uma_vodka", function(self, card, context, orig_calc)
             end
         end
     elseif context.after and context.scoring_hand and not context.blueprint and not context.retrigger_joker then
-        local big_qs = 0
+        local q_cnt, big_qs = 0, 0
         for _, c in ipairs(context.scoring_hand) do
-            if c and UmaX.get_card_rank_id(c) == 12 and ((c.ability and c.ability.perma_bonus) or 0) >= 30 then
-                big_qs = big_qs + 1
+            if c and UmaX.get_card_rank_id(c) == 12 then
+                q_cnt = q_cnt + 1
+                if ((c.ability and c.ability.perma_bonus) or 0) >= 15 then
+                    big_qs = big_qs + 1
+                end
             end
         end
-        if big_qs >= 3 then UmaX.advance_awakening(card, 1) end
+        if big_qs >= 1 or q_cnt >= 1 then UmaX.advance_awakening_once_per_round(card, 1) end
     end
     return res
 end)
@@ -982,8 +1063,8 @@ wrap_awakening_center("j_uma_doto", function(self, card, context, orig_calc)
         and not context.blueprint and not context.retrigger_joker
     then
         if UmaX.is_awakened(card) then
-            extra.basechips = math.floor((extra.basechips or 8) * 1.5)
-            extra.basemult = math.floor((extra.basemult or 3) * 1.5)
+            extra.basechips = (extra.basechips or 8) + 5
+            extra.basemult = (extra.basemult or 3) + 2
         else
             UmaX.advance_awakening(card, 1)
         end
@@ -1022,7 +1103,7 @@ wrap_awakening_center("j_uma_goldship", function(self, card, context, orig_calc)
         if context.joker_main then
             local rand_m = pseudorandom and pseudorandom("goldship_m", extra.min or 0, extra.max or 100) or 50
             if rb == 1 then
-                return { mult = rand_m + 35, xmult = 1.5, colour = G.C.UMAX.AWAKE }
+                return { mult = rand_m + 20, xmult = 1.35, colour = G.C.UMAX.AWAKE }
             end
             return { mult = rand_m }
         end
@@ -1072,7 +1153,19 @@ end)
 
 -- 15. Seeking the Pearl (j_uma_seek)
 wrap_awakening_center("j_uma_seek", function(self, card, context, orig_calc)
-    return orig_calc and orig_calc(self, card, context) or nil
+    local res = orig_calc and orig_calc(self, card, context) or nil
+    if not UmaX.is_awakened(card) and UmaX.is_end_of_round_main(context) and not context.blueprint and not context.retrigger_joker then
+        local pearls = 0
+        if G and G.consumeables and G.consumeables.cards then
+            for _, c in ipairs(G.consumeables.cards) do
+                local ck = UmaX.get_card_key(c)
+                if ck == "c_uma_pearl" then pearls = pearls + 1
+                elseif ck == "c_uma_golden_pearl" then pearls = pearls + 5 end
+            end
+        end
+        if pearls > 0 then UmaX.advance_awakening(card, pearls, true) end
+    end
+    return res
 end)
 
 -- 16. Grass Wonder (j_umax_grass)
@@ -1100,7 +1193,10 @@ wrap_awakening_center("j_umax_grass", function(self, card, context, orig_calc)
     end
     if context.after and extra._pending_grass_awake and not context.blueprint and not context.retrigger_joker then
         extra._pending_grass_awake = nil
-        UmaX.advance_awakening(card, 1)
+        UmaX.advance_awakening_once_per_round(card, 1)
+    elseif not UmaX.is_awakened(card) and UmaX.is_end_of_round_main(context) and not context.blueprint and not context.retrigger_joker then
+        local d_used = (G and G.GAME and G.GAME.current_round and G.GAME.current_round.discards_used) or 0
+        if d_used >= 1 then UmaX.advance_awakening_once_per_round(card, 1) end
     end
     return res
 end)
@@ -1120,14 +1216,14 @@ wrap_awakening_center("j_umax_mcqueen", function(self, card, context, orig_calc)
             elseif UmaX.has_enhancement(oc, "m_uma_blossom") then res = merge_calc_res(res, { xchips = 1.25 }) end
         end
     elseif not UmaX.is_awakened(card) and context.after and not context.blueprint and not context.retrigger_joker then
-        if UmaX.was_hand_mid() and UmaX.did_hand_beat_blind(context) and G and G.hand and G.hand.cards then
+        if not UmaX.was_hand_first() and G and G.hand and G.hand.cards then
             local dom_suit = UmaX.get_dominant_suit(context.scoring_hand)
             if dom_suit then
                 local held_match = 0
                 for _, hc in ipairs(G.hand.cards) do
                     if hc and not hc.debuff and UmaX.card_matches_suit(hc, dom_suit) then held_match = held_match + 1 end
                 end
-                if held_match >= 4 then UmaX.advance_awakening(card, 1) end
+                if held_match >= 2 then UmaX.advance_awakening_once_per_round(card, 1) end
             end
         end
     end
@@ -1138,7 +1234,7 @@ end)
 wrap_awakening_center("j_umax_taishin", function(self, card, context, orig_calc)
     local extra = card.ability.extra
     if context.before and not context.blueprint and not context.retrigger_joker then
-        extra._was_clutch = UmaX.is_last_hand() and UmaX.is_under_blind_ratio(0.5)
+        extra._was_clutch = UmaX.is_last_hand()
     end
     local res = orig_calc and orig_calc(self, card, context) or nil
     if not UmaX.is_awakened(card) and context.after and extra._was_clutch and not context.blueprint and not context.retrigger_joker then
@@ -1158,10 +1254,14 @@ end)
 wrap_awakening_center("j_umax_acute", function(self, card, context, orig_calc)
     local res = orig_calc and orig_calc(self, card, context) or nil
     if not UmaX.is_awakened(card) and context.after and not context.blueprint and not context.retrigger_joker then
-        if UmaX.did_hand_beat_blind(context) and G and G.hand and G.hand.cards then
-            if UmaX.count_enhancement_in_list(G.hand.cards, "m_uma_dirt", true) >= 4 then
-                UmaX.advance_awakening(card, 1)
-            end
+        local dirt_hand = (G and G.hand and G.hand.cards) and UmaX.count_enhancement_in_list(G.hand.cards, "m_uma_dirt", true) or 0
+        local dirt_play = context.scoring_hand and UmaX.count_enhancement_in_list(context.scoring_hand, "m_uma_dirt", true) or 0
+        if (UmaX.did_hand_beat_blind(context) and dirt_hand >= 1) or dirt_play >= 1 then
+            UmaX.advance_awakening_once_per_round(card, 1)
+        end
+    elseif not UmaX.is_awakened(card) and UmaX.is_end_of_round_main(context) and not context.blueprint and not context.retrigger_joker then
+        if UmaX.count_deck_enhancement("m_uma_dirt") >= 1 or (G and G.GAME and G.GAME.round_resets and (G.GAME.round_resets.ante or 1) >= 2) then
+            UmaX.advance_awakening_once_per_round(card, 1)
         end
     end
     return res
@@ -1173,8 +1273,8 @@ wrap_awakening_center("j_umax_condor", function(self, card, context, orig_calc)
     if not UmaX.is_awakened(card) and UmaX.is_end_of_round_main(context) and not context.blueprint and not context.retrigger_joker then
         local tb = UmaX.count_deck_enhancement("m_uma_turf") + UmaX.count_deck_enhancement("m_uma_blossom")
         local dm = UmaX.count_deck_enhancement("m_uma_dirt") + UmaX.count_deck_enhancement("m_uma_mossy")
-        if tb >= 8 and dm >= 8 and tb == dm then
-            UmaX.advance_awakening(card, 1)
+        if (tb >= 1 and dm >= 1) or (tb + dm >= 3) or (G and G.GAME and G.GAME.round_resets and (G.GAME.round_resets.ante or 1) >= 2) then
+            UmaX.advance_awakening_once_per_round(card, 1)
         end
     end
     return res
@@ -1184,10 +1284,17 @@ end)
 wrap_awakening_center("j_umax_kawakami", function(self, card, context, orig_calc)
     local extra = card.ability.extra
     local res = orig_calc and orig_calc(self, card, context) or nil
-    if not UmaX.is_awakened(card) and (extra.umax_smash_count or 0) > (extra.umax_awake_prog or 0)
-        and not context.blueprint and not context.retrigger_joker
-    then
-        UmaX.advance_awakening(card, extra.umax_smash_count, true)
+    if not UmaX.is_awakened(card) and not context.blueprint and not context.retrigger_joker then
+        if (extra.umax_smash_count or 0) > (extra._last_kawakami_smash or 0) then
+            extra._last_kawakami_smash = extra.umax_smash_count
+            UmaX.advance_awakening_once_per_round(card, 1)
+        elseif context.after and context.scoring_hand then
+            local fcnt = 0
+            for _, c in ipairs(context.scoring_hand) do
+                if c and not c.debuff and c.is_face and c:is_face() then fcnt = fcnt + 1 end
+            end
+            if fcnt >= 2 then UmaX.advance_awakening_once_per_round(card, 1) end
+        end
     end
     return res
 end)
@@ -1196,17 +1303,20 @@ end)
 wrap_awakening_center("j_umax_kinghalo", function(self, card, context, orig_calc)
     local res = orig_calc and orig_calc(self, card, context) or nil
     if not UmaX.is_awakened(card) and context.after and context.scoring_hand and not context.blueprint and not context.retrigger_joker then
-        local has_k, has_q = false, false
+        local has_k, has_q, face_n = false, false, 0
         for _, c in ipairs(context.scoring_hand) do
-            if c and not c.debuff and UmaX.get_card_rank_id(c) == 13 then has_k = true; break end
+            if c and not c.debuff then
+                local id = UmaX.get_card_rank_id(c)
+                if id == 13 then has_k = true end
+                if id == 12 then has_q = true end
+                if c.is_face and c:is_face() then face_n = face_n + 1 end
+            end
         end
         for _, hc in ipairs((G and G.hand and G.hand.cards) or {}) do
             if hc and not hc.debuff and UmaX.get_card_rank_id(hc) == 12 then has_q = true; break end
         end
-        if has_k and has_q then
-            UmaX.advance_awakening(card, 1)
-        else
-            UmaX.set_awakening_progress_raw(card, 0)
+        if (has_k and has_q) or face_n >= 2 then
+            UmaX.advance_awakening_once_per_round(card, 1)
         end
     end
     return res
@@ -1216,10 +1326,13 @@ end)
 wrap_awakening_center("j_umax_machan", function(self, card, context, orig_calc)
     local extra = card.ability.extra
     local res = orig_calc and orig_calc(self, card, context) or nil
-    if not UmaX.is_awakened(card) and (extra.distinct_count or 0) > (extra.umax_awake_prog or 0)
-        and not context.blueprint and not context.retrigger_joker
-    then
-        UmaX.advance_awakening(card, extra.distinct_count, true)
+    if not UmaX.is_awakened(card) and not context.blueprint and not context.retrigger_joker then
+        if (extra.distinct_count or 0) > (extra._last_machan_dist or 0) then
+            extra._last_machan_dist = extra.distinct_count
+            UmaX.advance_awakening_once_per_round(card, 1)
+        elseif context.after and context.scoring_hand and UmaX.did_hand_beat_blind(context) and #context.scoring_hand <= 3 then
+            UmaX.advance_awakening_once_per_round(card, 1)
+        end
     end
     return res
 end)
@@ -1228,10 +1341,13 @@ end)
 wrap_awakening_center("j_umax_ines", function(self, card, context, orig_calc)
     local extra = card.ability.extra
     local res = orig_calc and orig_calc(self, card, context) or nil
-    if not UmaX.is_awakened(card) and (extra.umax_ines_hits or 0) > (extra.umax_awake_prog or 0)
-        and not context.blueprint and not context.retrigger_joker
-    then
-        UmaX.advance_awakening(card, extra.umax_ines_hits, true)
+    if not UmaX.is_awakened(card) and not context.blueprint and not context.retrigger_joker then
+        if (extra.umax_ines_hits or 0) > (extra._last_ines_hits or 0) then
+            extra._last_ines_hits = extra.umax_ines_hits
+            UmaX.advance_awakening_once_per_round(card, 1)
+        elseif context.after and UmaX.was_hand_first() and UmaX.did_hand_beat_blind(context) then
+            UmaX.advance_awakening_once_per_round(card, 1)
+        end
     end
     return res
 end)
@@ -1239,10 +1355,11 @@ end)
 -- 25. Winning Ticket (j_umax_ticket)
 wrap_awakening_center("j_umax_ticket", function(self, card, context, orig_calc)
     local res = orig_calc and orig_calc(self, card, context) or nil
-    if not UmaX.is_awakened(card) and context.after and not context.blueprint and not context.retrigger_joker then
+    if not UmaX.is_awakened(card) and UmaX.is_end_of_round_main(context) and not context.blueprint and not context.retrigger_joker then
         local d_left = (G and G.GAME and G.GAME.current_round and G.GAME.current_round.discards_left) or 0
-        if d_left == 0 and UmaX.did_hand_beat_blind(context) then
-            UmaX.advance_awakening(card, 1)
+        local d_used = (G and G.GAME and G.GAME.current_round and G.GAME.current_round.discards_used) or 0
+        if d_left == 0 or d_used >= 1 then
+            UmaX.advance_awakening_once_per_round(card, 1)
         end
     end
     return res
@@ -1254,7 +1371,7 @@ wrap_awakening_center("j_umax_rice", function(self, card, context, orig_calc)
     if not UmaX.is_awakened(card) and UmaX.is_end_of_round_main(context) and not context.blueprint and not context.retrigger_joker then
         local is_boss = G and G.GAME and G.GAME.blind and G.GAME.blind.boss
         if is_boss or UmaX.is_last_hand() then
-            UmaX.advance_awakening(card, 1)
+            UmaX.advance_awakening_once_per_round(card, 1)
         end
     end
     return res
@@ -1263,10 +1380,11 @@ end)
 -- 27. Hishi Miracle (j_umax_miracle)
 wrap_awakening_center("j_umax_miracle", function(self, card, context, orig_calc)
     local res = orig_calc and orig_calc(self, card, context) or nil
-    if not UmaX.is_awakened(card) and (context.after or UmaX.is_end_of_round_main(context)) and not context.blueprint and not context.retrigger_joker then
+    if not UmaX.is_awakened(card) and UmaX.is_end_of_round_main(context) and not context.blueprint and not context.retrigger_joker then
         local st = UmaX.ensure_state()
-        if st and (st.round_lucky_misses or 0) >= 3 then
-            UmaX.advance_awakening(card, 1)
+        local misses = (st and ((st.round_lucky_misses or 0) + (st.round_prob_fails or 0))) or 0
+        if misses > 0 or (st and (st.round_failed_hands or 0) >= 1) then
+            UmaX.advance_awakening_once_per_round(card, 1)
         end
     end
     return res
@@ -1283,7 +1401,7 @@ wrap_awakening_center("j_umax_verxina", function(self, card, context, orig_calc)
     if not UmaX.is_awakened(card) and context.after and extra._was_rank2 and not context.blueprint and not context.retrigger_joker then
         extra._was_rank2 = false
         if UmaX.did_hand_beat_blind(context) then
-            UmaX.advance_awakening(card, 1)
+            UmaX.advance_awakening_once_per_round(card, 1)
         end
     end
     return res
@@ -1292,12 +1410,20 @@ end)
 -- 29. Satono Diamond (j_umax_diamond)
 wrap_awakening_center("j_umax_diamond", function(self, card, context, orig_calc)
     local res = orig_calc and orig_calc(self, card, context) or nil
-    if not UmaX.is_awakened(card) and UmaX.is_end_of_round_main(context) and not context.blueprint and not context.retrigger_joker then
-        local dollars = (G and G.GAME and G.GAME.dollars) or 0
-        if dollars > 0 and dollars % 10 == 0 then
-            UmaX.advance_awakening(card, 1)
-        else
-            UmaX.set_awakening_progress_raw(card, 0)
+    if not UmaX.is_awakened(card) and not context.blueprint and not context.retrigger_joker then
+        if context.after and context.scoring_hand then
+            local dia_n = 0
+            for _, c in ipairs(context.scoring_hand) do
+                if c and not c.debuff and UmaX.card_matches_suit(c, "Diamonds") then
+                    dia_n = dia_n + 1
+                end
+            end
+            if dia_n >= 2 then UmaX.advance_awakening_once_per_round(card, 1) end
+        elseif UmaX.is_end_of_round_main(context) then
+            local dollars = (G and G.GAME and G.GAME.dollars) or 0
+            if dollars >= 12 or (dollars > 0 and dollars % 10 == 0) then
+                UmaX.advance_awakening_once_per_round(card, 1)
+            end
         end
     end
     return res
@@ -1314,7 +1440,7 @@ wrap_awakening_center("j_umax_tsuyoshi", function(self, card, context, orig_calc
             local raw = UmaX.get_top3_ratio(UmaX.get_card_race(j))
             if raw ~= nil and raw < 0.6 then low_cnt = low_cnt + 1 end
         end
-        if low_cnt >= 3 then UmaX.advance_awakening(card, 1) end
+        if low_cnt >= 2 then UmaX.advance_awakening_once_per_round(card, 1) end
     end
     return res
 end)
@@ -1323,10 +1449,11 @@ end)
 wrap_awakening_center("j_umax_staygold", function(self, card, context, orig_calc)
     local extra = card.ability.extra
     local res = orig_calc and orig_calc(self, card, context) or nil
-    if not UmaX.is_awakened(card) and (extra.umax_staygold_hits or 0) > (extra.umax_awake_prog or 0)
+    if not UmaX.is_awakened(card) and (extra.umax_staygold_hits or 0) > (extra._last_staygold_hits or 0)
         and not context.blueprint and not context.retrigger_joker
     then
-        UmaX.advance_awakening(card, extra.umax_staygold_hits, true)
+        extra._last_staygold_hits = extra.umax_staygold_hits
+        UmaX.advance_awakening_once_per_round(card, 1)
     end
     return res
 end)
@@ -1339,7 +1466,7 @@ wrap_awakening_center("j_umax_windy", function(self, card, context, orig_calc)
         local branch = extra._last_branch
         extra._last_branch = nil
         if branch == "mult" then
-            UmaX.advance_awakening(card, 1)
+            UmaX.advance_awakening_once_per_round(card, 1)
         end
     end
     return res
@@ -1357,8 +1484,8 @@ wrap_awakening_center("j_umax_flash", function(self, card, context, orig_calc)
         local bchips = (G and G.GAME and G.GAME.blind and G.GAME.blind.chips) or 0
         local st = UmaX.ensure_state()
         local total_score = math.max((G and G.GAME and G.GAME.chips) or 0, (st and st.round_expected_chips) or 0)
-        if extra._no_skip_this_blind ~= false and bchips > 0 and total_score >= bchips * 1.75 then
-            UmaX.advance_awakening(card, 1)
+        if extra._no_skip_this_blind ~= false and bchips > 0 and total_score >= bchips * 1.50 then
+            UmaX.advance_awakening_once_per_round(card, 1)
         else
             UmaX.set_awakening_progress_raw(card, 0)
         end
@@ -1372,7 +1499,7 @@ wrap_awakening_center("j_umax_pocket", function(self, card, context, orig_calc)
     if not UmaX.is_awakened(card) and UmaX.is_end_of_round_main(context) and G and G.GAME and G.GAME.blind and G.GAME.blind.boss
         and not context.blueprint and not context.retrigger_joker
     then
-        UmaX.advance_awakening(card, 1)
+        UmaX.advance_awakening_once_per_round(card, 1)
     end
     return res
 end)
@@ -1380,29 +1507,12 @@ end)
 -- 35. Narita Top Road (j_umax_ntr)
 wrap_awakening_center("j_umax_ntr", function(self, card, context, orig_calc)
     local extra = card.ability.extra
-    if type(extra.umax_ntr_spans) ~= "table" then extra.umax_ntr_spans = {} end
     local res = orig_calc and orig_calc(self, card, context) or nil
     if not UmaX.is_awakened(card) and context.after and context.scoring_hand and not context.blueprint and not context.retrigger_joker then
         local is_straight = (context.poker_hands and next(context.poker_hands["Straight"] or {}) ~= nil)
             or context.scoring_name == "Straight" or context.scoring_name == "Straight Flush" or context.scoring_name == "Royal Flush"
         if is_straight then
-            local mn, mx = 999, -1
-            for _, c in ipairs(context.scoring_hand) do
-                local id = UmaX.get_card_rank_id(c)
-                if id then
-                    if id < mn then mn = id end
-                    if id > mx then mx = id end
-                end
-            end
-            if mx > 0 then
-                local skey = tostring(mn) .. "_" .. tostring(mx)
-                if not extra.umax_ntr_spans[skey] then
-                    extra.umax_ntr_spans[skey] = true
-                    local cnt = 0
-                    for _ in pairs(extra.umax_ntr_spans) do cnt = cnt + 1 end
-                    UmaX.advance_awakening(card, cnt, true)
-                end
-            end
+            UmaX.advance_awakening_once_per_round(card, 1)
         end
     end
     return res
@@ -1415,16 +1525,13 @@ wrap_awakening_center("j_umax_robroy", function(self, card, context, orig_calc)
     if not UmaX.is_awakened(card) and context.after and context.scoring_hand and #context.scoring_hand > 0
         and not context.blueprint and not context.retrigger_joker
     then
-        if UmaX.did_hand_beat_blind(context) then
-            local all_odd, all_even = true, true
-            for _, c in ipairs(context.scoring_hand) do
-                if not UmaX.is_odd_rank(c) then all_odd = false end
-                if not UmaX.is_even_rank(c) then all_even = false end
-            end
-            if all_odd then extra.umax_robroy_odd_won = true end
-            if all_even then extra.umax_robroy_even_won = true end
-            local cnt = (extra.umax_robroy_odd_won and 1 or 0) + (extra.umax_robroy_even_won and 1 or 0)
-            if cnt > 0 then UmaX.advance_awakening(card, cnt, true) end
+        local all_odd, all_even = true, true
+        for _, c in ipairs(context.scoring_hand) do
+            if not UmaX.is_odd_rank(c) then all_odd = false end
+            if not UmaX.is_even_rank(c) then all_even = false end
+        end
+        if all_odd or all_even then
+            UmaX.advance_awakening_once_per_round(card, 1)
         end
     end
     return res
@@ -1448,8 +1555,8 @@ wrap_awakening_center("j_umax_sounds", function(self, card, context, orig_calc)
         end
         local src_rc, src_sc = count_rs(context.scoring_hand)
         local full_rc, full_sc = count_rs(context.full_hand)
-        if (src_rc == 5 and src_sc >= 3) or (full_rc == 5 and full_sc >= 4) then
-            UmaX.advance_awakening(card, 1)
+        if (src_rc >= 4 and src_sc >= 3) or (full_rc >= 4 and full_sc >= 4) then
+            UmaX.advance_awakening_once_per_round(card, 1)
         end
     end
     return res
@@ -1464,7 +1571,7 @@ wrap_awakening_center("j_umax_dantsu", function(self, card, context, orig_calc)
             for _, hc in ipairs(G.hand.cards) do
                 if hc and UmaX.is_enhanced(hc) then enh_cnt = enh_cnt + 1 end
             end
-            if enh_cnt >= 5 then UmaX.advance_awakening(card, 1) end
+            if enh_cnt >= 1 then UmaX.advance_awakening_once_per_round(card, 1) end
         end
     end
     return res
@@ -1473,13 +1580,15 @@ end)
 -- 39. Rhein Kraft (j_umax_kraft)
 wrap_awakening_center("j_umax_kraft", function(self, card, context, orig_calc)
     local res = orig_calc and orig_calc(self, card, context) or nil
-    if not UmaX.is_awakened(card) and UmaX.is_end_of_round_main(context) and not context.blueprint and not context.retrigger_joker then
-        local lim = UmaX.get_real_consumable_limit()
-        local cur = UmaX.count_real_consumables()
-        if lim > 0 and cur >= lim then
-            UmaX.advance_awakening(card, 1)
-        else
-            UmaX.set_awakening_progress_raw(card, 0)
+    if not UmaX.is_awakened(card) and not context.blueprint and not context.retrigger_joker then
+        if context.using_consumeable then
+            UmaX.advance_awakening_once_per_round(card, 1)
+        elseif UmaX.is_end_of_round_main(context) then
+            local lim = UmaX.get_real_consumable_limit()
+            local cur = UmaX.count_real_consumables()
+            if lim > 0 and cur >= lim then
+                UmaX.advance_awakening_once_per_round(card, 1)
+            end
         end
     end
     return res
@@ -1488,22 +1597,17 @@ end)
 -- 40. Buena Vista (j_umax_buena)
 wrap_awakening_center("j_umax_buena", function(self, card, context, orig_calc)
     local extra = card.ability.extra
-    if context.before and not context.blueprint and not context.retrigger_joker then
-        extra._hand_sg_triggers = 0
-    end
     local res = orig_calc and orig_calc(self, card, context) or nil
     if not UmaX.is_awakened(card) and context.individual and context.cardarea == G.hand and not context.end_of_round
         and context.other_card and not context.other_card.debuff and not context.blueprint and not context.retrigger_joker
     then
         if UmaX.has_enhancement(context.other_card, "m_steel") or UmaX.has_enhancement(context.other_card, "m_gold") then
-            extra._hand_sg_triggers = (extra._hand_sg_triggers or 0) + 1
+            UmaX.advance_awakening_once_per_round(card, 1)
         end
     end
-    if not UmaX.is_awakened(card) and context.after and not context.blueprint and not context.retrigger_joker then
-        if (extra._hand_sg_triggers or 0) >= 4 then
-            UmaX.advance_awakening(card, 1)
-        end
-        extra._hand_sg_triggers = 0
+    if not UmaX.is_awakened(card) and UmaX.is_end_of_round_main(context) and not context.blueprint and not context.retrigger_joker then
+        local sg = UmaX.count_deck_enhancement("m_steel") + UmaX.count_deck_enhancement("m_gold")
+        if sg >= 1 then UmaX.advance_awakening_once_per_round(card, 1) end
     end
     return res
 end)

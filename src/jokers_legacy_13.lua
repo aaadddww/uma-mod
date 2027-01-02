@@ -20,7 +20,7 @@ SMODS.Joker({
     pools = { uma_jokers = true },
     config = {
         extra = {
-            xmult = 2,
+            xmult = 2.5,
             race = { r1 = 7, r2 = 1, r3 = 3, rt = 16 },
         },
     },
@@ -31,19 +31,29 @@ SMODS.Joker({
             if G.P_CENTERS.m_uma_blossom then info_queue[#info_queue + 1] = G.P_CENTERS.m_uma_blossom end
         end
         UmaX.add_race_stats_tooltip(info_queue, card, self.config.extra.race)
-        return { vars = { extra.xmult or 2 } }
+        return { vars = { extra.xmult or 2.5 } }
     end,
     calculate = function(self, card, context)
         if not (card and card.ability and card.ability.extra and context) then return end
         local extra = card.ability.extra
 
-        if context.joker_main and context.scoring_hand and #context.scoring_hand >= 5 then
-            local all_tb = true
-            for _, v in ipairs(context.scoring_hand) do
-                if not UmaX.is_turf_or_blossom(v) then all_tb = false; break end
+        if context.individual and context.cardarea == G.play and context.other_card and not context.other_card.debuff then
+            if UmaX.is_turf_or_blossom(context.other_card) then
+                return { chips = 25, mult = 4, colour = (G.C.UMA and G.C.UMA.TURF) or G.C.UMAX.TRACK }
             end
-            if all_tb then
-                return { xmult = extra.xmult or 2, colour = (G.C.UMA and G.C.UMA.TURF) or G.C.UMAX.TRACK }
+        end
+
+        if context.joker_main and context.scoring_hand then
+            local tb_n = 0
+            for _, v in ipairs(context.scoring_hand) do
+                if UmaX.is_turf_or_blossom(v) then tb_n = tb_n + 1 end
+            end
+            if #context.scoring_hand >= 5 and tb_n >= 5 then
+                return { xmult = extra.xmult or 2.5, colour = (G.C.UMA and G.C.UMA.TURF) or G.C.UMAX.TRACK }
+            elseif tb_n >= 3 then
+                return { xmult = 1.6, colour = (G.C.UMA and G.C.UMA.TURF) or G.C.UMAX.TRACK }
+            elseif tb_n == 0 then
+                return { chips = 30, mult = 5, colour = (G.C.UMA and G.C.UMA.TURF) or G.C.UMAX.TRACK }
             end
         end
 
@@ -89,8 +99,8 @@ SMODS.Joker({
     config = {
         extra = {
             odds = 2,
-            xmult = 1.35,
-            chips = 15,
+            xmult = 1.4,
+            chips = 35,
             race = { r1 = 9, r2 = 4, r3 = 3, rt = 22 },
         },
     },
@@ -102,7 +112,7 @@ SMODS.Joker({
             if G.P_CENTERS.m_uma_turf then info_queue[#info_queue + 1] = G.P_CENTERS.m_uma_turf end
         end
         UmaX.add_race_stats_tooltip(info_queue, card, self.config.extra.race)
-        return { vars = { num, den, extra.xmult or 1.35, extra.chips or 15 } }
+        return { vars = { num, den, extra.xmult or 1.4, extra.chips or 35 } }
     end,
     calculate = function(self, card, context)
         if not (card and card.ability and card.ability.extra and context) then return end
@@ -115,7 +125,7 @@ SMODS.Joker({
                 then
                     UmaX.bloom_random_hand_turf(card, "umax_laurel_score", context.scoring_hand)
                 end
-                return { chips = extra.chips or 15, xmult = extra.xmult or 1.35, colour = (G.C.UMA and G.C.UMA.BLOSSOM) or G.C.UMAX.PINK }
+                return { chips = extra.chips or 35, xmult = extra.xmult or 1.4, colour = (G.C.UMA and G.C.UMA.BLOSSOM) or G.C.UMAX.PINK }
             end
         end
 
@@ -169,6 +179,19 @@ SMODS.Joker({
         if not (card and card.ability and card.ability.extra and context) then return end
         local extra = card.ability.extra
 
+        if context.joker_main then
+            return { chips = 45, mult = 7, colour = (G.C.UMA and G.C.UMA.DIRT) or G.C.MULT }
+        end
+
+        if context.after and context.scoring_hand and #context.scoring_hand > 0 and not context.blueprint and not context.retrigger_joker then
+            if UmaX.is_first_hand and UmaX.was_hand_first() and UmaX.count_deck_enhancement("m_uma_dirt") == 0 then
+                local c1 = context.scoring_hand[1]
+                if c1 and UmaX.is_unenhanced(c1) and c1.set_ability then
+                    c1:set_ability("m_uma_dirt", nil, true)
+                end
+            end
+        end
+
         if context.individual and context.cardarea == G.play and context.other_card and context.scoring_hand then
             if not context.other_card.debuff and UmaX.has_enhancement(context.other_card, "m_uma_dirt") then
                 local dirt_count = UmaX.count_enhancement_in_list(context.scoring_hand, "m_uma_dirt", true)
@@ -179,6 +202,8 @@ SMODS.Joker({
                         dollars = extra.dollars or 1,
                         colour = (G.C.UMA and G.C.UMA.DIRT) or G.C.MULT,
                     }
+                else
+                    return { chips = 25, mult = 3, colour = (G.C.UMA and G.C.UMA.DIRT) or G.C.MULT }
                 end
             end
         end
@@ -264,9 +289,9 @@ SMODS.Joker({
     pools = { uma_jokers = true },
     config = {
         extra = {
-            perma_chips = 25,
-            min_mossy = 2,
-            xmult = 1.35,
+            perma_chips = 30,
+            min_mossy = 1,
+            xmult = 1.4,
             race = { r1 = 10, r2 = 5, r3 = 1, rt = 20 },
         },
     },
@@ -277,25 +302,29 @@ SMODS.Joker({
             if G.P_CENTERS.m_stone then info_queue[#info_queue + 1] = G.P_CENTERS.m_stone end
         end
         UmaX.add_race_stats_tooltip(info_queue, card, self.config.extra.race)
-        return { vars = { extra.perma_chips or 25, extra.min_mossy or 2, extra.xmult or 1.35 } }
+        return { vars = { extra.perma_chips or 30, extra.min_mossy or 1, extra.xmult or 1.4 } }
     end,
     calculate = function(self, card, context)
         if not (card and card.ability and card.ability.extra and context) then return end
         local extra = card.ability.extra
 
+        if context.joker_main then
+            return { chips = 40, mult = 6, colour = G.C.UMAX.MOSSY }
+        end
+
         if context.individual and context.cardarea == G.play and context.other_card then
             local other = context.other_card
             if not other.debuff and UmaX.has_enhancement(other, "m_uma_mossy") then
-                local gain = extra.perma_chips or 25
+                local gain = extra.perma_chips or 30
                 other.ability = other.ability or {}
                 other.ability.perma_bonus = (other.ability.perma_bonus or 0) + gain
                 local st = UmaX.ensure_state()
                 if st then st.mossy_absorbed_chips = (st.mossy_absorbed_chips or 0) + gain end
 
                 local mossy_count = UmaX.count_enhancement_in_list(context.scoring_hand, "m_uma_mossy", true)
-                if mossy_count >= (extra.min_mossy or 2) then
+                if mossy_count >= (extra.min_mossy or 1) then
                     return {
-                        xmult = extra.xmult or 1.35,
+                        xmult = extra.xmult or 1.4,
                         extra = { message = localize({ type = "variable", key = "a_chips", vars = { gain } }), colour = G.C.CHIPS },
                         colour = G.C.UMAX.MOSSY,
                     }
@@ -336,15 +365,15 @@ SMODS.Joker({
     config = {
         extra = {
             repetitions = 1,
-            xmult = 1.5,
-            xmult_gain = 0.35,
+            xmult = 1.25,
+            xmult_gain = 0.2,
             race = { r1 = 9, r2 = 1, r3 = 0, rt = 16 },
         },
     },
     loc_vars = function(self, info_queue, card)
         local extra = (card and card.ability and card.ability.extra) or self.config.extra
         UmaX.add_race_stats_tooltip(info_queue, card, self.config.extra.race)
-        return { vars = { extra.repetitions or 1, extra.xmult_gain or 0.35, extra.xmult or 1.5 } }
+        return { vars = { extra.repetitions or 1, extra.xmult_gain or 0.2, extra.xmult or 1.25 } }
     end,
     calculate = function(self, card, context)
         if not (card and card.ability and card.ability.extra and context) then return end
@@ -361,14 +390,14 @@ SMODS.Joker({
         end
 
         if context.joker_main then
-            return { xmult = extra.xmult or 1.5, colour = G.C.UMAX.CRIMSON }
+            return { xmult = extra.xmult or 1.25, colour = G.C.UMAX.CRIMSON }
         end
 
         if context.after and not context.blueprint and not context.retrigger_joker then
             local beat = UmaX.did_hand_beat_blind(context)
             UmaX.on_hand_after(context)
             if UmaX.was_hand_first() and beat then
-                extra.xmult = (extra.xmult or 1.5) + (extra.xmult_gain or 0.35)
+                extra.xmult = (extra.xmult or 1.25) + (extra.xmult_gain or 0.2)
                 return {
                     message = localize({ type = "variable", key = "a_xmult", vars = { extra.xmult } }),
                     colour = G.C.UMAX.CRIMSON,
@@ -573,9 +602,9 @@ SMODS.Joker({
     pools = { uma_jokers = true },
     config = {
         extra = {
-            chips_per_stack = 20,
+            chips_per_stack = 15,
             xmult_threshold = 5,
-            xmult = 2,
+            xmult = 1.65,
             race = { r1 = 9, r2 = 1, r3 = 1, rt = 15 },
         },
     },
@@ -585,9 +614,9 @@ SMODS.Joker({
         UmaX.add_race_stats_tooltip(info_queue, card, self.config.extra.race)
         return {
             vars = {
-                extra.chips_per_stack or 20,
+                extra.chips_per_stack or 15,
                 extra.xmult_threshold or 5,
-                extra.xmult or 2,
+                extra.xmult or 1.65,
                 (st and st.slipstream_stacks) or 0,
             },
         }
@@ -626,9 +655,9 @@ SMODS.Joker({
                 end
             end
             if stacks > 0 then
-                local res = { chips = stacks * (extra.chips_per_stack or 20), colour = G.C.UMAX.TEAL }
+                local res = { chips = stacks * (extra.chips_per_stack or 15), colour = G.C.UMAX.TEAL }
                 if stacks >= (extra.xmult_threshold or 5) then
-                    res.xmult = extra.xmult or 2
+                    res.xmult = extra.xmult or 1.65
                 end
                 return res
             end
@@ -656,10 +685,10 @@ SMODS.Joker({
     config = {
         extra = {
             mult = 0,
-            mult_gain = 2,
+            mult_gain = 1,
             min_black = 3,
-            base_xmult = 2.25,
-            extra_xmult = 0.25,
+            base_xmult = 1.6,
+            extra_xmult = 0.15,
             race = { r1 = 6, r2 = 0, r3 = 1, rt = 12 },
         },
     },
@@ -670,10 +699,10 @@ SMODS.Joker({
         UmaX.add_race_stats_tooltip(info_queue, card, self.config.extra.race)
         return {
             vars = {
-                extra.mult_gain or 2,
+                extra.mult_gain or 1,
                 extra.min_black or 3,
-                extra.base_xmult or 2.25,
-                extra.extra_xmult or 0.25,
+                extra.base_xmult or 1.6,
+                extra.extra_xmult or 0.15,
                 extra.mult or 0,
                 b_disc,
             },
@@ -687,7 +716,7 @@ SMODS.Joker({
             if UmaX.card_matches_suit(context.other_card, "Spades")
                 or UmaX.card_matches_suit(context.other_card, "Clubs")
             then
-                local gain = extra.mult_gain or 2
+                local gain = extra.mult_gain or 1
                 extra.mult = (extra.mult or 0) + gain
                 return {
                     message = localize({ type = "variable", key = "a_mult", vars = { gain } }),
@@ -704,7 +733,7 @@ SMODS.Joker({
             if (extra.mult or 0) > 0 then res.mult = extra.mult end
             local req = extra.min_black or 3
             if not UmaX.is_first_hand() and b_disc >= req then
-                res.xmult = (extra.base_xmult or 2.25) + (b_disc - req) * (extra.extra_xmult or 0.25)
+                res.xmult = (extra.base_xmult or 1.6) + (b_disc - req) * (extra.extra_xmult or 0.15)
             end
             if next(res) then return res end
         end
@@ -749,6 +778,13 @@ SMODS.Joker({
     calculate = function(self, card, context)
         if not (card and card.ability and card.ability.extra and context) then return end
         local extra = card.ability.extra
+
+        if context.joker_main then
+            if UmaX.is_taishin_active(card) then
+                return { xmult = 1.6, colour = G.C.UMAX.END }
+            end
+            return { chips = 50, mult = 9, colour = G.C.UMAX.END }
+        end
 
         if context.repetition and context.cardarea == G.play and context.other_card and not context.other_card.debuff then
             if UmaX.is_taishin_active(card) then

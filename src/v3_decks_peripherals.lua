@@ -400,8 +400,18 @@ if UmaX.register_post_inject then
 end
 
 UmaX.register_global_calculator("v3_bloodline_engine", function(context)
-    if not (context and context.remove_playing_cards and type(context.removed) == "table") then return nil end
-    if not UmaX.is_bloodline_deck() then return nil end
+    if not (context and UmaX.is_bloodline_deck()) then return nil end
+
+    -- Bloodline Deck passive: every scoring Spark Seal card grants +10 Chips per star
+    if context.individual and context.cardarea == G.play and context.other_card and not context.other_card.debuff then
+        local c = context.other_card
+        if c.seal and UmaX.is_spark_seal and UmaX.is_spark_seal(c.seal) then
+            local star = UmaX.get_spark_star and UmaX.get_spark_star(c) or 1
+            return { chips = 10 * star, colour = G.C.UMAX.PINK }
+        end
+    end
+
+    if not (context.remove_playing_cards and type(context.removed) == "table") then return nil end
 
     local exclude = {}
     for _, rc in ipairs(context.removed) do
@@ -479,35 +489,35 @@ UmaX.TACTIC_SYNERGY_POOLS = {
 
 local TACTIC_TOKEN_SPECS = {
     { id = "front", key = "tactic_front", pos = { x = 0, y = 1 }, colour = G.C.UMAX.CRIMSON, normal_pay = 4, boss_pay = 6 },
-    { id = "pace",  key = "tactic_pace",  pos = { x = 1, y = 1 }, colour = G.C.UMAX.PACE,    normal_pay = 4, boss_pay = 6 },
-    { id = "late",  key = "tactic_late",  pos = { x = 2, y = 1 }, colour = G.C.UMAX.TEAL,    normal_pay = 4, boss_pay = 6 },
-    { id = "end",   key = "tactic_end",   pos = { x = 3, y = 1 }, colour = G.C.UMAX.END,     normal_pay = 4, boss_pay = 6, clutch_pay = 5, clutch_boss = 8 },
+    { id = "pace",  key = "tactic_pace",  pos = { x = 1, y = 1 }, colour = G.C.UMAX.PACE,    normal_pay = 3, boss_pay = 5 },
+    { id = "late",  key = "tactic_late",  pos = { x = 2, y = 1 }, colour = G.C.UMAX.TEAL,    normal_pay = 3, boss_pay = 5 },
+    { id = "end",   key = "tactic_end",   pos = { x = 3, y = 1 }, colour = G.C.UMAX.END,     normal_pay = 3, boss_pay = 5, clutch_pay = 4, clutch_boss = 6 },
 }
 
 function UmaX.get_tactic_scaling_stats(tactic_id, bounties)
     local b = math.max(0, math.floor(tonumber(bounties) or 0))
     if tactic_id == "front" then
         return {
-            retrig_cards = math.min(3, 1 + math.floor(b / 4)),
-            xmult = math.min(1.85, math.floor((1.10 + b * 0.06) * 100 + 0.5) / 100),
+            retrig_cards = (b >= 5) and 2 or 1,
+            xmult = math.min(1.65, math.floor((1.35 + b * 0.035) * 100 + 0.5) / 100),
             bounties = b,
         }
     elseif tactic_id == "pace" then
         return {
-            chips = 5 + math.min(15, b * 1),
-            mult = 1 + math.min(3, math.floor(b / 4)),
+            chips = 2 + math.min(3, math.floor(b / 3)),
+            mult = (b >= 8) and 1 or 0,
             bounties = b,
         }
     elseif tactic_id == "late" then
         return {
-            chips_per = 12 + math.min(24, b * 2),
-            xmult_per = math.min(0.24, math.floor((0.10 + b * 0.02) * 100 + 0.5) / 100),
+            chips_per = 4 + math.min(4, math.floor(b / 2)),
+            xmult_per = math.min(0.03, math.floor((0.01 + b * 0.002) * 1000 + 0.5) / 1000),
             bounties = b,
         }
     else
         return {
-            penult_xmult = 1.25,
-            final_xmult = math.min(3.0, math.floor((1.80 + b * 0.12) * 100 + 0.5) / 100),
+            penult_xmult = 1.22,
+            final_xmult = math.min(2.20, math.floor((1.55 + b * 0.07) * 100 + 0.5) / 100),
             bounties = b,
         }
     end
@@ -579,30 +589,14 @@ function UmaX.lock_tactic_contract(tactic_id, used_card)
     st.locked_tactic = tactic_id
     remove_other_tactic_tokens(used_card)
 
-    -- Late Surger contract immediately grants permanent +1 discard
-    if tactic_id == "late" and G and G.GAME then
-        if G.GAME.round_resets then
-            G.GAME.round_resets.discards = (G.GAME.round_resets.discards or 3) + 1
-        end
-        if UmaX.is_in_active_blind and UmaX.is_in_active_blind() then
-            if type(ease_discard) == "function" then
-                ease_discard(1)
-            elseif G.GAME.current_round then
-                G.GAME.current_round.discards_left = (G.GAME.current_round.discards_left or 0) + 1
-            end
-        elseif G.GAME.current_round then
-            G.GAME.current_round.discards_left = (G.GAME.current_round.discards_left or 0) + 1
-        end
-    end
-
-    -- Immediately grant 1 matching-style Awakenable Uma Joker so the run links from Turn 1!
-    UmaX.grant_tactic_starter_uma(tactic_id)
+    -- Matching-style Uma shop weight is boosted 2X automatically; no free Turn-1 Joker snowball!
+    st.tactic_starter_granted = true
 
     local msg_key = "umax_tactic_locked_" .. tostring(tactic_id)
     local banners = {
         front = { "大逃战术令已锁定！", "Front Emblem Locked!" },
         pace  = { "稳态战术令已锁定！", "Pace Emblem Locked!" },
-        late  = { "尾流战术令已锁定！(+1弃牌)", "Late Emblem Locked! (+1 Discard)" },
+        late  = { "尾流战术令已锁定！", "Late Emblem Locked!" },
         ["end"] = { "绝杀战术令已锁定！", "End-Closer Emblem Locked!" },
     }
     local b = banners[tactic_id] or { "作战战术令已锁定！", "Tactic Emblem Locked!" }
@@ -888,16 +882,25 @@ UmaX.register_global_calculator("v3_tactic_bounty_engine", function(context)
 
     -- Mod main_scoring effects across styles
     if UmaX.is_mod_main_scoring(context) then
-        if tactic == "front" and UmaX.is_first_hand() and not UmaX.has_discarded_this_round() then
-            return {
-                xmult = stats.xmult,
-                colour = G.C.UMAX.CRIMSON,
-            }
+        if tactic == "front" then
+            if UmaX.is_first_hand() and not UmaX.has_discarded_this_round() then
+                return {
+                    xmult = stats.xmult,
+                    colour = G.C.UMAX.CRIMSON,
+                }
+            else
+                return {
+                    chips = 25,
+                    mult = 3,
+                    colour = G.C.UMAX.CRIMSON,
+                }
+            end
         elseif tactic == "late" and (st.round_tactic_late_chips or 0) > 0 then
-            local disc_n = math.max(1, math.floor((st.round_tactic_late_chips or 0) / math.max(1, stats.chips_per)))
+            local disc_n = math.min(4, math.max(1, math.floor((st.round_tactic_late_chips or 0) / math.max(1, stats.chips_per))))
+            local capped_chips = disc_n * stats.chips_per
             local xm = math.floor((1 + disc_n * stats.xmult_per) * 100 + 0.5) / 100
             return {
-                chips = st.round_tactic_late_chips,
+                chips = capped_chips,
                 xmult = (xm > 1) and xm or nil,
                 colour = G.C.UMAX.TEAL,
             }
@@ -928,7 +931,7 @@ UmaX.register_global_calculator("v3_tactic_bounty_engine", function(context)
             if G and G.hand and G.hand.cards and G.hand.cards[1] then
                 local hc = G.hand.cards[1]
                 hc.ability = hc.ability or {}
-                hc.ability.perma_bonus = (tonumber(hc.ability.perma_bonus) or 0) + 15
+                hc.ability.perma_bonus = (tonumber(hc.ability.perma_bonus) or 0) + 20
                 if type(hc.juice_up) == "function" then pcall(hc.juice_up, hc, 0.3, 0.3) end
             end
         end
@@ -951,17 +954,17 @@ UmaX.register_global_calculator("v3_tactic_bounty_engine", function(context)
             local inc_ok = (type(st.round_hand_scores) == "table" and #st.round_hand_scores >= 2 and UmaX.is_strictly_increasing_scores(st.round_hand_scores))
             local exact_ok = (blind_chips > 0 and final_chips >= blind_chips and final_chips <= blind_chips * 1.50 + 1e-6)
             achieved = inc_ok or exact_ok
-            payout = is_boss and 6 or 4
+            payout = is_boss and 5 or 3
         elseif tactic == "late" then
-            achieved = ((st.round_tactic_discards or 0) >= 5)
-            payout = is_boss and 6 or 4
+            achieved = ((st.round_tactic_discards or 0) >= 4)
+            payout = is_boss and 5 or 3
         elseif tactic == "end" then
             if UmaX.is_last_hand() then
                 achieved = true
                 if st.round_pre_last_hand_under_60 or st.round_pre_last_hand_under_50 then
-                    payout = is_boss and 8 or 5
-                else
                     payout = is_boss and 6 or 4
+                else
+                    payout = is_boss and 5 or 3
                 end
             end
         end
@@ -1001,12 +1004,12 @@ end)
 -- ============================================================================
 
 -- Deck 2 (pos 0,0): Tracen Academy Raising Deck (b_umax_tracen_season)
--- Full 5 Joker slots, standard $5 reroll cost. Starts with +$7, 3-pick-1 Awakenable Trainee Draft + Speed Training.
+-- Starts with -1 Joker slot (reclaimed at 2 Awakenings!), 3-pick-1 Draft + Speed Training.
 SMODS.Back({
     key = "tracen_season",
     atlas = "umax_backs",
     pos = { x = 0, y = 0 },
-    config = {},
+    config = { joker_slot = -1 },
     loc_vars = function(self, info_queue, back)
         return { vars = {} }
     end,
@@ -1017,7 +1020,6 @@ SMODS.Back({
                 st.stamina_state = "fresh"
                 st.next_train_guaranteed_rainbow = false
             end
-            UmaX.give_dollars(7)
             UmaX.spawn_trainee_draft_token()
             spawn_starter_consumable("umax_training", "c_umax_train_speed", true)
             UmaX.refresh_v3_shop_rates()
@@ -1037,16 +1039,16 @@ SMODS.Back({
     apply = function(self, back)
         schedule_run_start(function()
             UmaX.ensure_state()
-            local picks = pick_distinct_plain_cards(5, "umax_dual_seed", false)
+            local picks = pick_distinct_plain_cards(4, "umax_dual_seed", false)
             if picks[1] then set_enh_safe_v3(picks[1], "m_uma_turf") end
             if picks[2] then set_enh_safe_v3(picks[2], "m_uma_turf") end
             if picks[3] then set_enh_safe_v3(picks[3], "m_uma_dirt") end
             if picks[4] then set_enh_safe_v3(picks[4], "m_uma_dirt") end
-            if picks[5] then set_enh_safe_v3(picks[5], "m_uma_mossy") end
 
             UmaX.spawn_weather_monitor_token()
-            spawn_starter_consumable("umax_track", "c_umax_weather_sunny", true)
-            spawn_starter_consumable("umax_track", "c_umax_weather_rain", true)
+            local w_pick = (type(pseudorandom) == "function" and pseudorandom("umax_dual_w0", 1, 2) == 2)
+                and "c_umax_weather_rain" or "c_umax_weather_sunny"
+            spawn_starter_consumable("umax_track", w_pick, true)
 
             if UmaX.roll_natural_weather then
                 UmaX.roll_natural_weather("umax_nat_ante_1")
@@ -1057,7 +1059,6 @@ SMODS.Back({
 })
 
 -- Deck 4 (pos 2,0): Tactical Bounty Deck (b_umax_four_styles)
--- Light cost: interest cap lowered to $2 ($10 threshold) instead of 0 interest!
 SMODS.Back({
     key = "four_styles",
     atlas = "umax_backs",
@@ -1070,7 +1071,7 @@ SMODS.Back({
         schedule_run_start(function()
             UmaX.ensure_state()
             if G and G.GAME then
-                G.GAME.interest_cap = 10
+                G.GAME.interest_cap = 0
             end
             UmaX.spawn_tactic_contract_tokens()
             UmaX.refresh_v3_shop_rates()
@@ -1079,12 +1080,12 @@ SMODS.Back({
 })
 
 -- Deck 3 (pos 3,0): Bloodline Spark Deck (b_umax_spark_bloodline)
--- Starts with 4 distinct 1* Spark cards (1 Blue, 1 Red, 1 Green, 1 White) + Posterity + Pedigree!
+-- Standard 8 hand size, +$3, 4 distinct 1* Spark cards (+35 Chips) + Posterity + Pedigree + Spark scoring bonus!
 SMODS.Back({
     key = "spark_bloodline",
     atlas = "umax_backs",
     pos = { x = 3, y = 0 },
-    config = { hand_size = -1 },
+    config = {},
     loc_vars = function(self, info_queue, back)
         return { vars = {} }
     end,
@@ -1100,9 +1101,9 @@ SMODS.Back({
                 local sk = ordered_seals[i] or UmaX.random_spark_seal("umax_bl_seal_" .. tostring(i))
                 UmaX.set_spark_seal(c, sk, 1)
                 c.ability = c.ability or {}
-                c.ability.perma_bonus = (tonumber(c.ability.perma_bonus) or 0) + 40
+                c.ability.perma_bonus = (tonumber(c.ability.perma_bonus) or 0) + 45
             end
-            UmaX.give_dollars(6)
+            UmaX.give_dollars(5)
             spawn_starter_consumable("uma_ccs", "c_uma_posterity", true)
             spawn_starter_consumable("uma_ccs", "c_uma_pedigree", true)
             UmaX.refresh_v3_shop_rates()
@@ -1253,12 +1254,23 @@ SMODS.Voucher({
     config = { extra = { ratio_pct = 75, xmult = 1.2 } },
     loc_vars = function(self, info_queue, card)
         local ex = (card and card.ability and card.ability.extra) or self.config.extra
-        return { vars = { ex.ratio_pct or 75, ex.xmult or 1.2 } }
+        local cnt = 0
+        if G and G.jokers and G.jokers.cards then
+            for _, j in ipairs(G.jokers.cards) do
+                if UmaX.is_triple_hall_eligible(j) then cnt = cnt + 1 end
+            end
+        end
+        if UmaX.append_top3_roster_tooltip then
+            UmaX.append_top3_roster_tooltip(info_queue, card, "v_umax_triple_hall")
+        end
+        return { vars = { ex.ratio_pct or 75, ex.xmult or 1.2, cnt } }
     end,
     redeem = function(self, card)
         if G and G.GAME then
             G.GAME.used_vouchers = G.GAME.used_vouchers or {}
             G.GAME.used_vouchers.v_umax_triple_hall = true
+            G.GAME.uma_placing_req = (G.GAME.uma_placing_req or 0) + 1
+            G.GAME.show_placings = true
         end
     end,
 })

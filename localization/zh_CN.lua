@@ -7,16 +7,17 @@ return {
             j_uma_transcend = {
                 name = "创升",
                 text = {
-                    "每张计分的{C:attention}J{}、{C:attention}Q{}、{C:attention}K{}",
-                    "有{C:green}X/52{}几率",
-                    "转化为{C:attention}玻璃牌{}",
+                    "计分人头牌{C:chips}+35{}筹{C:mult}+6{}倍",
+                    "玻璃人头碎裂补1张K入牌组",
+                    "无增强人头牌{C:green}2X/52{}变{C:attention}玻璃牌{}",
                 },
             },
             j_uma_bouquetd = {
                 name = "机伶金花",
                 text = {
-                    "{C:attention}人头牌{}{C:green}总是{}计分",
-                    "其他牌{C:red}永不{}计分",
+                    "{C:attention}人头牌{}{C:green}总是{}计分({C:chips}+45{}/{C:mult}+9{})，其余{C:red}不计分{}",
+                    "计分1/2/3+张人头牌分别给",
+                    "{C:chips}+40{}/{C:mult}+8{}、{X:mult,C:white}X1.5{}、{X:mult,C:white}X2.0{}",
                 },
             },
             j_uma_curren = {
@@ -40,9 +41,9 @@ return {
                 name = "贵妇人",
                 text = {
                     "出牌前{C:green}#1#/#2#{}几率摧毁1张",
-                    "前三率低于自己的赛马娘",
+                    "前三率低于自身({C:attention}#6#{})的马娘",
                     "获{C:money}#3#倍{}售价与{X:mult,C:white}+X#4#{}倍",
-                    "{C:inactive}(当前{X:mult,C:white}X#5#{C:inactive}倍率)",
+                    "{C:inactive}(当前{X:mult,C:white}X#5#{C:inactive} | 可摧毁:{C:attention}#7#{C:inactive}张)",
                 },
             },
             j_uma_creek = {
@@ -56,10 +57,10 @@ return {
             j_uma_bourbon = {
                 name = "美浦波旁",
                 text = {
-                    "手数同上局连胜+1，{C:chips}+#3#{}筹",
-                    "获{C:money}$#1#{}x连胜(上限{C:attention}#2#{}倍)",
-                    "每2连胜生成1张消耗牌",
-                    "{C:inactive}({C:chips}+#4#{C:inactive}筹 连胜#5# 上局#6#手)",
+                    "{C:chips}+#4#{}筹{C:mult}+10{}倍(每连胜再+2倍)",
+                    "出牌手数同上局：连胜+1，永久{C:chips}+#3#{}筹",
+                    "并获{C:money}$#1#{}x连胜(上限#2#倍)，每2连胜生消耗牌",
+                    "{C:inactive}(连胜#5# | 上局#6#手)",
                 },
             },
             j_uma_tamamo = {
@@ -78,9 +79,9 @@ return {
             j_umax_nishino = {
                 name = "西野花",
                 text = {
-                    "每多1张计分草地/樱花牌",
-                    "额外蔓延1张；5张计分",
-                    "全为草/樱时本手{X:mult,C:white}X#1#{}倍",
+                    "计分草/樱{C:chips}+25{}筹{C:mult}+4{}倍(无草保底+30/+5)",
+                    "多出草/樱额外蔓延；3+张{X:mult,C:white}X1.6{}",
+                    "5张全草/樱升至{X:mult,C:white}X#1#{}倍率",
                 },
             },
             j_umax_laurel = {
@@ -94,9 +95,9 @@ return {
             j_umax_falco = {
                 name = "醒目飞鹰",
                 text = {
-                    "至少{C:attention}#1#{}张泥地牌计分时",
-                    "每张计分泥地牌额外触发",
-                    "一次递增倍率并获{C:money}$#2#{}",
+                    "基础{C:chips}+45{}筹{C:mult}+7{}倍(无泥首手铺1张泥地)",
+                    "≥{C:attention}#1#{}张泥地计分时每张额外触发",
+                    "泥地递增倍率并获{C:money}$#2#{}",
                 },
             },
             j_umax_inari = {
@@ -111,9 +112,9 @@ return {
             j_umax_amazon = {
                 name = "菱亚马逊",
                 text = {
-                    "计分青苔牌永久{C:chips}+#1#{}筹",
-                    "至少{C:attention}#2#{}张时每张{X:mult,C:white}X#3#{}倍率",
-                    "回合末手牌石头牌变青苔牌",
+                    "基础{C:chips}+40{}筹{C:mult}+6{}倍；计分青苔永久{C:chips}+#1#{}筹",
+                    "计分≥{C:attention}#2#{}张时每张{X:mult,C:white}X#3#{}倍",
+                    "回合末手牌石头牌转化为青苔牌",
                 },
             },
             j_umax_suzuka = {
@@ -172,9 +173,9 @@ return {
             j_umax_taishin = {
                 name = "成田大进",
                 text = {
-                    "末手且得分低于盲注{C:attention}#1#%{}时",
-                    "所有计分牌与左侧相邻赛马娘",
-                    "重触发{C:attention}#2#{}次",
+                    "基础{C:chips}+50{}筹{C:mult}+9{}倍",
+                    "末手得分低于盲注{C:attention}#1#%{}时转为{X:mult,C:white}X1.6{}",
+                    "并重触发计分牌与左侧马娘{C:attention}#2#{}次",
                 },
             },
             j_umax_cb = {
@@ -209,7 +210,7 @@ return {
             j_umax_akebono = {
                 name = "菱曙",
                 text = {
-                    "5张计分牌且含地形增强时",
+                    "≥3张计分牌且含地形增强时",
                     "永久{C:chips}+#1#{}筹；回合末手牌",
                     "含石头牌下回合手牌上限+1",
                     "{C:inactive}(当前{C:chips}+#2#{C:inactive}筹码)",
@@ -226,10 +227,9 @@ return {
             j_umax_tarumae = {
                 name = "北港火山",
                 text = {
-                    "本回合每触发{C:attention}#1#{}次泥地计分",
-                    "回合末{C:money}+$#2#{}；本回合泥地牌",
-                    "覆≥3种花色时生1张塔罗牌",
-                    "{C:inactive}(泥地计分：{C:attention}#3#{C:inactive})",
+                    "{C:chips}+40{}筹{C:mult}+6{}倍(牌组每张泥地再{C:chips}+10{}筹)",
+                    "每触发{C:attention}#1#{}次泥地计分回合末{C:money}+$#2#{}",
+                    "泥地覆≥3花色生1张塔罗 {C:inactive}(已触发:#3#)",
                 },
             },
             j_umax_taiki = {
@@ -269,9 +269,9 @@ return {
             j_umax_kinghalo = {
                 name = "帝王光辉",
                 text = {
-                    "每张计分K给{C:chips}+#1#{}筹码",
+                    "计分人头牌{C:chips}+25{}筹{C:mult}+4{}倍(K为+55/+6)",
                     "手牌留有未打出的Q时",
-                    "所有计分人头牌{C:mult}+#2#{}倍率",
+                    "所有计分人头牌额外{C:mult}+#2#{}倍率",
                 },
             },
             j_umax_machan = {
@@ -318,9 +318,9 @@ return {
             j_umax_ramonu = {
                 name = "目白拉蒙奴",
                 text = {
-                    "玻璃碎裂不移出牌组，化作",
-                    "白板红桃Q回手(仍算碎裂)",
-                    "所有计分Q给予{X:mult,C:white}X#1#{}倍率",
+                    "玻璃碎裂化红桃Q回手(仍算碎)",
+                    "计分Q给{C:chips}+30{}筹与{X:mult,C:white}X#1#{}倍率",
+                    "其他计分{C:hearts}红桃{}亦给{C:chips}+30{}筹",
                 },
             },
             j_umax_ines = {
@@ -402,17 +402,17 @@ return {
             j_umax_miracle = {
                 name = "菱钻奇宝",
                 text = {
-                    "每回合首次打含幸运牌或",
-                    "两对时{C:mult}+#1#{}倍率",
+                    "打出含幸运牌或两对时",
+                    "{C:mult}+#1#{}倍率且{X:mult,C:white}X1.25{}",
                     "每次幸运牌落空反补{C:money}$#2#{}",
                 },
             },
             j_umax_palmer = {
                 name = "目白帕尔默",
                 text = {
-                    "每张计分红桃/方片{C:chips}+#1#{}筹",
+                    "计分红桃/方片{C:chips}+25{}筹{C:mult}+4{}倍，同花{X:mult,C:white}X1.6{}",
                     "打出纯单色同花时，回合末",
-                    "将1张杂色牌转该花色",
+                    "将1张杂色牌转为该花色",
                 },
             },
             j_umax_cheval = {
@@ -443,9 +443,9 @@ return {
             j_umax_diamond = {
                 name = "里见光钻",
                 text = {
-                    "带修饰的计分方片{X:mult,C:white}X#1#{}倍",
-                    "回合末资金为$10整倍数时",
-                    "生成星星或魔术师塔罗",
+                    "计分方片{C:chips}+25{}筹{C:mult}+4{}倍(带修饰{X:mult,C:white}X#1#{})",
+                    "每持$10额外{X:mult,C:white}+X0.1{}(上限X1.8)",
+                    "回合末资金≥$10生星星或魔术师",
                 },
             },
             j_umax_ardan = {
@@ -476,9 +476,8 @@ return {
             j_umax_tsuyoshi = {
                 name = "鹤丸刚志",
                 text = {
-                    "场上每有1张史实前三率",
-                    "低于60%的赛马娘",
-                    "{C:chips}+#1#{}筹码与{C:mult}+#2#{}倍率",
+                    "场上每有1张{C:attention}史实前三率<60%{}",
+                    "的赛马娘，{C:chips}+#1#{}筹码与{C:mult}+#2#{}倍率",
                     "{C:inactive}(当前满足：{C:attention}#3#{C:inactive}张)",
                 },
             },
@@ -518,19 +517,19 @@ return {
             j_umax_kriss = {
                 name = "吉兆",
                 text = {
-                    "每有1张前三率≥75%马娘",
-                    "给{X:mult,C:white}X#1#{}倍；有队友被削弱或",
-                    "威慑时代其额外触发1次",
+                    "场上每有1张{C:attention}前三率≥75%{}马娘",
+                    "给予{X:mult,C:white}X#1#{}倍率；有队友被削弱",
+                    "时自身额外触发{C:attention}1{}次",
                     "{C:inactive}(当前满足：{C:attention}#2#{C:inactive}张)",
                 },
             },
             j_umax_duramente = {
                 name = "大鸣大放",
                 text = {
-                    "最左马娘胜场x2转倍率({C:mult}+#1#{})",
-                    "最右马娘总场x5转筹码({C:chips}+#2#{})",
-                    "胜Boss{X:mult,C:white}+X#3#{}，前#6#次+1槽",
-                    "{C:inactive}(当前{X:mult,C:white}X#4#{C:inactive} 已扩槽#5#/#6#)",
+                    "最左马娘{C:attention}1着数{}转倍率(上限+12：{C:mult}+#1#{})",
+                    "最右马娘{C:attention}总场数x2{}转筹码(上限+40：{C:chips}+#2#{})",
+                    "胜Boss永久{X:mult,C:white}+X#3#{}，前#6#次+1槽",
+                    "{C:inactive}(当前{X:mult,C:white}X#4#{C:inactive} | 已扩槽#5#/#6#)",
                 },
             },
             j_umax_windy = {
@@ -619,9 +618,8 @@ return {
             j_umax_calstone = {
                 name = "卡尔斯通光王",
                 text = {
-                    "≥3张计分牌点数严格连续",
-                    "且从左到右升序摆放时",
-                    "{C:chips}+#1#{}筹码与{C:mult}+#2#{}倍率",
+                    "≥3张计分牌点数连续时",
+                    "给予{C:chips}+#1#{}筹码与{C:mult}+#2#{}倍率",
                 },
             },
             j_umax_sounds = {
@@ -635,16 +633,16 @@ return {
             j_umax_durandal = {
                 name = "杜兰达尔",
                 text = {
-                    "点数≤6的计分牌{C:chips}+#1#{}筹码",
-                    "同手包含A与2时",
-                    "所有计分牌额外{C:mult}+#2#{}倍率",
+                    "点数≤6计分牌{C:chips}+#1#{}筹{C:mult}+4{}倍",
+                    "同手含A或2时计分牌{C:mult}+#2#{}倍",
+                    "同时含A与2额外给予{X:mult,C:white}X1.25{}",
                 },
             },
             j_umax_gimlet = {
                 name = "谷水琴蕾",
                 text = {
                     "打出顺子或葫芦时摧毁",
-                    "计分最小点数牌，将其点数x2",
+                    "计分最小点数牌，将其点数(上限10)",
                     "永久加到此卡倍率上",
                     "{C:inactive}(当前{C:mult}+#1#{C:inactive}倍率)",
                 },
@@ -685,9 +683,9 @@ return {
             j_umax_kraft = {
                 name = "莱茵力量",
                 text = {
-                    "每张消耗牌{C:chips}+#1#{}筹{C:mult}+#2#{}倍",
-                    "回合末消耗品栏满额外{C:money}+$#3#{}",
-                    "{C:inactive}(当前持有：{C:attention}#4#{C:inactive}张)",
+                    "基础{C:chips}+35{}筹{C:mult}+6{}倍",
+                    "每持1张消耗牌再{C:chips}+#1#{}筹{C:mult}+#2#{}倍",
+                    "回合末消耗品栏满{C:money}+$#3#{} {C:inactive}(持有:#4#)",
                 },
             },
             j_umax_cesario = {
@@ -748,25 +746,25 @@ return {
             j_umax_zephyr = {
                 name = "也文摄辉",
                 text = {
-                    "存在激活天象时{C:chips}+#1#{}筹码{C:mult}+#2#{}倍率",
-                    "叠/切天象后下1手额外{X:mult,C:white}X#3#{}倍率",
-                    "{C:inactive}(当前天象：#5# | 顺风：#4#)",
+                    "天象激活时{C:chips}+#1#{}筹{C:mult}+#2#{}倍(无则+35/+6)",
+                    "叠加或切换天象后下1手{X:mult,C:white}X#3#{}",
+                    "{C:inactive}(天象:#5# | 顺风:#4#)",
                 },
             },
             j_umax_chitose = {
                 name = "樱花千岁王",
                 text = {
-                    "每张计分{C:attention}樱花牌{}给{C:chips}+#1#{}筹{C:mult}+#2#{}倍",
-                    "单手计分至少2张樱花牌时",
+                    "计分{C:attention}樱花牌{}{C:chips}+#1#{}筹{C:mult}+#2#{}倍(草地+25/+5)",
+                    "本手有樱花牌计分时",
                     "将手牌1张白板铺为{C:attention}草地牌{}",
                 },
             },
             j_umax_blast = {
                 name = "防爆装束",
                 text = {
-                    "计分{C:attention}泥地/青苔牌{}给{C:chips}+#1#{}筹码",
+                    "基础{C:chips}+35{}筹{C:mult}+6{}倍；计分{C:attention}泥/苔{}{C:chips}+#1#{}筹",
                     "降雨/台风/太阳雨下",
-                    "计分{C:attention}青苔牌{}额外{C:mult}+#2#{}倍率",
+                    "计分{C:attention}青苔牌{}额外{C:mult}+#2#{}倍",
                 },
             },
             j_umax_believe = {
@@ -836,9 +834,9 @@ return {
             j_umax_sugarlights = {
                 name = "糖光",
                 text = {
-                    "每盲注首次使用赛道/训练/",
-                    "星球牌时获{C:money}$#2#{}并激活",
-                    "本关全程{C:chips}+#1#{}筹{C:inactive}(#3#)",
+                    "基础{C:chips}+45{}筹{C:mult}+6{}倍",
+                    "每盲注首用场地/训练/星球牌获{C:money}$#2#{}",
+                    "并本关升至{C:chips}+90{}筹{C:mult}+12{}倍 {C:inactive}(#3#)",
                 },
             },
             j_umax_saintlite = {
@@ -900,9 +898,9 @@ return {
             j_umax_marche = {
                 name = "玛尔什洛林",
                 text = {
-                    "在Boss盲注或本关最后1手",
-                    "每张计分{C:attention}泥地牌{}给予",
-                    "{X:mult,C:white}X#1#{}倍率并获{C:money}$#2#{}",
+                    "基础{C:chips}+45{}筹{C:mult}+8{}倍；计分泥地{C:chips}+25{}筹{C:mult}+4{}倍",
+                    "Boss或末手时每张计分{C:attention}泥地牌{}",
+                    "额外{X:mult,C:white}X#1#{}倍并获{C:money}$#2#{}",
                 },
             },
             j_umax_logotype = {
@@ -932,16 +930,16 @@ return {
             j_umax_phala = {
                 name = "蝴蝶兰",
                 text = {
-                    "本手有{C:attention}樱花牌{}计分时",
-                    "留手的草/樱牌各给{X:mult,C:white}X#1#{}倍",
-                    "{C:inactive}(每手最多计前#2#张)",
+                    "基础{C:chips}+45{}筹{C:mult}+8{}倍(无草首手铺1张草)",
+                    "本手含{C:attention}草/樱{}计分时，每张留手",
+                    "草/樱给{X:mult,C:white}X#1#{}倍 {C:inactive}(上限#2#张)",
                 },
             },
             j_umax_marilyn = {
                 name = "玛莲凛",
                 text = {
-                    "本回合使用过消耗牌时",
-                    "每张留手人头牌给{X:mult,C:white}X#1#{}倍率",
+                    "留手人头牌给{C:chips}+20{}筹{C:mult}+3{}倍",
+                    "本回合用过消耗牌则再给{X:mult,C:white}X#1#{}倍",
                     "{C:inactive}(上限#2#张 | 状态：#3#)",
                 },
             },
@@ -1012,7 +1010,7 @@ return {
             j_umax_titleholder = {
                 name = "领衔",
                 text = {
-                    "首手打5张计分牌给{X:mult,C:white}X#1#{}倍率",
+                    "首手打出5张牌给{X:mult,C:white}X#1#{}(其余手{X:mult,C:white}X1.4{})",
                     "1手0弃牌过关永久{X:mult,C:white}+X#2#{}倍",
                     "{C:inactive}(上限{X:mult,C:white}X#3#{C:inactive})",
                 },
@@ -1037,10 +1035,301 @@ return {
                 name = "达利阿拉伯",
                 text = {
                     "每关首张无封计分牌贴1★随机因子",
-                    "每有1色因子全手{X:mult,C:white}X#1#{}，因子牌{X:mult,C:white}X#2#{}",
-                    "{C:inactive}(牌组已集#3#色={X:mult,C:white}X#4#{C:inactive})",
+                    "牌组每集1色因子全手{X:mult,C:white}X#1#{}，因子牌{X:mult,C:white}X#2#{}",
+                    "{C:inactive}(已集#3#色={X:mult,C:white}X#4#{C:inactive})",
                 },
             },
+            -- ================================================================
+            -- Base-Mod Uma Jokers (Concise Synced Localization)
+            -- ================================================================
+            j_uma_helios = {
+                name = "大拓太阳神",
+                text = { "计分{C:clubs}梅花{}与{C:diamonds}方片{}给予{X:mult,C:white}X#1#{}倍率" },
+            },
+            j_uma_daiwa = {
+                name = "大和赤骥",
+                text = {
+                    "牌组每有1张{C:attention}Q{}，基础倍率{C:mult}+#1#{}",
+                    "{C:inactive}(当前{C:mult}+#2#{C:inactive})",
+                },
+            },
+            j_uma_agnes = {
+                name = "爱丽数码",
+                text = {
+                    "打出的{C:attention}K{}与{C:attention}J{}计分时变为{C:hearts}红桃Q{}",
+                    "所有计分Q额外{C:chips}+25{}筹{C:mult}+4{}倍",
+                },
+            },
+            j_uma_turbo = {
+                name = "双涡轮",
+                text = {
+                    "打出含{C:attention}#2#{}的手牌时",
+                    "永久{C:mult}+#1#{}倍并升级该牌型",
+                    "{C:inactive}(当前{C:mult}+#3#{C:inactive}倍率)",
+                },
+            },
+            j_uma_goldship = {
+                name = "黄金船",
+                text = {
+                    "每手随机{C:mult}+#1#~+#2#{}倍率",
+                    "并模仿1个{C:attention}Boss盲注{}效果",
+                    "{C:inactive}>> #3# <<",
+                },
+            },
+            j_uma_oguri = {
+                name = "小栗帽",
+                text = {
+                    "回合末吃掉手牌最小点数牌",
+                    "永久获得{C:chips}+#2#{}筹码",
+                    "{C:inactive}(当前{C:chips}+#1#{C:inactive}筹码)",
+                },
+            },
+            j_uma_bakushin = {
+                name = "樱花进王",
+                text = {
+                    "开局{C:uma_col_bakushin}+#3#速度{}，每{C:attention}#6#{}秒{C:uma_col_bakushin}-#4#{}",
+                    "回合末将速度加到倍率(上限+45)",
+                    "{C:inactive}(倍率{C:mult}+#1#{C:inactive} | 速度{C:uma_col_bakushin}#2#{C:inactive})",
+                },
+            },
+            j_uma_mambo = {
+                name = "待兼诗歌剧",
+                text = {
+                    "{C:chips}+#1#{}筹码、{C:mult}+#2#{}与{X:mult,C:white}X#3#{}倍率",
+                    "使用专属失物牌可提升数值",
+                },
+            },
+            j_uma_chiyono = {
+                name = "樱花千代王",
+                text = {
+                    "计分后将1张{C:uma_turf}草地牌{}绽放为",
+                    "{C:uma_blossom}樱花牌{} {C:inactive}(每手限1张)",
+                },
+            },
+            j_uma_norn = {
+                name = "诺伦王牌",
+                text = {
+                    "回合末每有1张{C:uma_rainbow}赛马娘{}获{C:money}$#1#{}",
+                    "{C:inactive}(当前{C:money}$#2#{C:inactive})",
+                },
+            },
+            j_uma_obey = {
+                name = "顺从主上",
+                text = { "每张计分牌永久获得{C:mult}+#1#{}倍率" },
+            },
+            j_uma_fuku = {
+                name = "待兼福来",
+                text = {
+                    "基础{C:chips}+45{}筹{C:mult}+8{}倍(持消耗牌{X:mult,C:white}X1.2{})",
+                    "过关达{C:attention}#1#倍{}盲注生强塔罗，否则弱塔罗",
+                },
+            },
+            j_uma_love = {
+                name = "{C:hearts}爱如往昔",
+                text = {
+                    "#1# {C:hearts}Pure Hearts{},",
+                    "#2#",
+                    "{C:inactive}(#3#)",
+                },
+            },
+            j_uma_vodka = {
+                name = "伏特加",
+                text = {
+                    "每张计分{C:attention}Q{}永久获得",
+                    "{C:chips}+#2#{}筹码与{C:mult}+#1#{}倍率",
+                },
+            },
+            j_uma_teio = {
+                name = "东海帝王",
+                text = {
+                    "{C:chips}+40{}筹与{X:mult,C:white}X#5#{}倍；{C:green}#1#/#2#{}几率自削",
+                    "{C:attention}#3#{}关后康复且倍率乘{X:mult,C:white}X#6#{}",
+                    "{C:inactive}(剩余自削次数：{C:attention}#4#{C:inactive})",
+                },
+            },
+            j_uma_haru = {
+                name = "春乌拉拉",
+                text = {
+                    "每张计分{C:attention}泥地牌{}有{C:green}#1#/#2#{}几率",
+                    "额外重触发1次",
+                },
+            },
+            j_uma_lilac = {
+                name = "旺紫丁香",
+                text = {
+                    "计分{C:attention}幸运牌{}有{C:green}#1#/#2#{}几率",
+                    "给予{C:chips}+#3#{}筹码",
+                },
+            },
+            j_uma_neo = {
+                name = "新宇宙",
+                text = {
+                    "选择盲注时生成1张{C:planet}星球牌{}",
+                    "{C:inactive}(需有空位)",
+                },
+            },
+            j_uma_mini = {
+                name = "迷你淑女",
+                text = {
+                    "基础{C:chips}+45{}筹{C:mult}+8{}倍；末手得分",
+                    "≤盲注{C:attention}#2#%{}时削减盲注{C:attention}#1#%{}血量",
+                },
+            },
+            j_uma_maruzensky = {
+                name = "丸善斯基",
+                text = {
+                    "手牌上限翻倍，每回合出牌上限锁为{C:blue}#1#{}",
+                    "主计分给予{C:chips}+90{}筹、{C:mult}+16{}倍、{X:mult,C:white}X3.0{}",
+                },
+            },
+            j_uma_ebeyan = {
+                name = "青春永驻",
+                text = {
+                    "每张计分或留手的{C:attention}A{}与{C:uma_dirt}泥地牌{}",
+                    "给予{X:mult,C:white}X#1#{}倍率",
+                },
+            },
+            j_uma_vivlos = {
+                name = "强击",
+                text = {
+                    "计分牌贴上{C:uma_wealth}财富贴纸{}",
+                    "带财富贴纸的计分牌给{X:mult,C:white}X1.25{}倍",
+                },
+            },
+            j_uma_tact = {
+                name = "谋勇兼备",
+                text = {
+                    "本局每次{C:uma_turf}蔓延{}或{C:uma_blossom}绽放{}{C:mult}+#1#{}倍",
+                    "{C:inactive}(当前{C:mult}+#2#{C:inactive}倍率)",
+                },
+            },
+            j_uma_doto = {
+                name = "名将怒涛",
+                text = {
+                    "{C:chips}+#1#{}筹码与{C:mult}+#2#{}倍率",
+                    "击败Boss盲注永久{C:chips}+#3#{}筹{C:mult}+#4#{}倍",
+                },
+            },
+            j_uma_opera = {
+                name = "好歌剧",
+                text = {
+                    "所有盲注均视作{C:attention}Boss盲注{}({C:red}2倍{}血/{C:money}$5{})",
+                    "主计分给予{C:chips}+25{}筹码与{C:mult}+4{}倍率",
+                },
+            },
+            j_uma_aruvu = {
+                name = "爱慕神槽",
+                text = {
+                    "计分{C:clubs}梅花{}{C:mult}+#1#{}倍，其他花色{C:mult}-#2#{}倍",
+                    "{C:inactive}(当前{C:mult}+#3#{C:inactive}倍率)",
+                },
+            },
+            j_uma_belno = {
+                name = "贝诺莱特",
+                text = {
+                    "每过{C:attention}#1#{}回合，令1张随机可复制小丑",
+                    "获得{C:uma_retrigger}+1重触发{} {C:inactive}(剩#2#回合)",
+                },
+            },
+            j_uma_tachyon = {
+                name = "爱丽速子",
+                text = {
+                    "所有标明{C:green}几率事件{}必定成功",
+                    "{C:inactive}(如 1/7 → 7/7)",
+                },
+            },
+            j_uma_mayano = {
+                name = "重炮",
+                text = {
+                    "可互换剩余{C:blue}出牌{}与{C:red}弃牌{}次数",
+                    "即将败北时自动触发救急",
+                },
+            },
+            j_uma_festa = {
+                name = "中山庆典",
+                text = {
+                    "击败{C:attention}Boss盲注{}时，底注随机",
+                    "变为{C:attention}+0{}或{C:attention}+2{}",
+                },
+            },
+            j_uma_dober = {
+                name = "目白多伯",
+                text = {
+                    "若全场小丑均为{C:uma_rainbow}赛马娘{}",
+                    "给予{X:mult,C:white}X2.0{}倍率",
+                },
+            },
+            j_uma_orfevre = {
+                name = "黄金巨匠",
+                text = {
+                    "按场上每张马娘{C:attention}前三率{}：",
+                    "{C:chips}<#4#% +#1#筹{} · {C:mult}50~99% +#2#倍{}",
+                    "{X:mult,C:white}#5#% +X#3#{} {C:inactive}(乘区上限X2.8)",
+                    "{C:inactive}(当前 {C:chips}+#6# {C:mult}+#7# {X:mult,C:white}X#8#{C:inactive})",
+                },
+            },
+            j_uma_rudolf = {
+                name = "鲁道夫象征",
+                text = {
+                    "每过1关{C:chips}+#1#{}筹；胜Boss筹码{C:attention}X#2#{}",
+                    "{C:inactive}(上限+450 | 当前{C:chips}+#3#{C:inactive}筹)",
+                },
+            },
+            j_uma_g_city = {
+                name = "黄金城市",
+                text = { "出牌阶段可付{C:money}$#1#{}抽1张牌入手" },
+            },
+            j_uma_nature = {
+                name = "优秀素质",
+                text = {
+                    "允许{C:uma_banish,E:1}放逐{}已买小丑",
+                    "被放逐者不再常规出现",
+                },
+            },
+            j_uma_air = {
+                name = "气槽",
+                text = {
+                    "牌组增强占比>{C:attention}#1#%{}/{X:attention,C:white}#2#%{}时",
+                    "新牌带增强几率提升{C:attention}#3#%{}/{X:attention,C:white}#4#%{}",
+                    "{C:inactive}(当前 {V:1,B:2}#5#{C:inactive}/#6#)",
+                },
+            },
+            j_uma_feno = {
+                name = "超常骏骥",
+                text = {
+                    "{C:dark_edition}+1{}小丑槽；每马娘{C:chips}+30{}筹{C:mult}+5{}倍",
+                    "每手{C:green}1/6{}几率{X:uma_feno,C:white}威慑{}各马娘",
+                },
+            },
+            j_uma_almond = {
+                name = "杏目",
+                text = {
+                    "打出{C:attention}隐藏牌型{}{X:mult,C:white}+X#1#{}倍",
+                    "打出普通牌型重置 {C:inactive}(当前{X:mult,C:white}X#2#{C:inactive})",
+                },
+            },
+            j_uma_casino = {
+                name = "赌城大道",
+                text = {
+                    "牌组≥{C:attention}#2#{}张时每手随机抽3张牌",
+                    "每有1张计分牌命中给{X:mult,C:white}X#1#{}倍",
+                },
+            },
+            j_uma_rickey = {
+                name = "小林历奇",
+                text = {
+                    "基础{C:chips}+45{}筹{C:mult}+7{}倍；重触发不在",
+                    "手牌首尾的{C:attention}幸运/黄金牌{}",
+                },
+            },
+            j_uma_desire = {
+                name = "红色渴望",
+                text = {
+                    "免疫游戏牌削弱；有牌被摧毁时",
+                    "生成{C:attention}#1#{}张复制加入牌组",
+                },
+            },
+
         },
 
         -- ====================================================================
@@ -1049,74 +1338,65 @@ return {
         Other = {
             umax_awake_prog_teio = {
                 name = "觉醒条件(#1#/#2#)",
-                text = { "经历2次住院并存活恢复" },
+                text = { "经历2次住院并恢复存活" },
             },
             umax_awake_done_teio = {
                 name = "决胜服：不屈帝王",
                 text = {
-                    "永久免疫住院；承接全场",
-                    "队友或牌的削弱并永久+X0.35",
+                    "永久免疫住院；吸收队友/手牌",
+                    "削弱并永久获得+X0.35倍率",
                 },
             },
             umax_awake_prog_haru = {
                 name = "觉醒条件(#1#/#2#)",
                 text = {
-                    "累计4次未过关出牌后",
-                    "最终赢下该盲注",
+                    "累计4回合：先有未过关出牌",
+                    "后成功赢下该盲注",
                 },
             },
             umax_awake_done_haru = {
                 name = "决胜服：永不言弃",
                 text = {
-                    "泥地必重触发，本回合每多",
+                    "泥地牌必重触发；本回合每多",
                     "1手未过关再+1次重触发",
                 },
             },
             umax_awake_prog_bakushin = {
                 name = "觉醒条件(#1#/#2#)",
-                text = { "连续3关第1手秒杀" },
+                text = { "连续4关第1手过关" },
             },
             umax_awake_done_bakushin = {
                 name = "决胜服：超光速进王",
                 text = {
                     "速度永不衰减；过关每剩1手",
-                    "将首牌半筹转永久倍率",
+                    "首牌1/4筹转永久倍率(上限+18)",
                 },
             },
             umax_awake_prog_tamamo = {
                 name = "觉醒条件(#1#/#2#)",
-                text = {
-                    "末手引爆至少3道闪电",
-                    "击败Boss盲注",
-                },
+                text = { "末手引爆≥3道闪电击败Boss" },
             },
             umax_awake_done_tamamo = {
                 name = "决胜服：白色闪电",
                 text = {
-                    "跨回合常驻1道闪电",
-                    "引爆为首尾计分牌贴随机蜡封",
+                    "每关保底自带1道闪电",
+                    "引爆后为首尾计分牌贴随机蜡封",
                 },
             },
             umax_awake_prog_suzuka = {
                 name = "觉醒条件(#1#/#2#)",
-                text = {
-                    "连续3回合零弃牌",
-                    "且第1手秒杀",
-                },
+                text = { "累计4回合首手或零弃牌过关" },
             },
             umax_awake_done_suzuka = {
                 name = "决胜服：异次元大逃",
                 text = {
                     "首手重触发升至2次",
-                    "首手秒杀使下关手牌上限+2",
+                    "首手过关下关手牌上限+2",
                 },
             },
             umax_awake_prog_spe = {
                 name = "觉醒条件(#1#/#2#)",
-                text = {
-                    "完成3次至少2手",
-                    "严格递增过关",
-                },
+                text = { "累计3次：≥2手严格递增过关" },
             },
             umax_awake_done_spe = {
                 name = "决胜服：日本总大将",
@@ -1128,29 +1408,29 @@ return {
             umax_awake_prog_falco = {
                 name = "觉醒条件(#1#/#2#)",
                 text = {
-                    "单手打5泥地且全局",
-                    "泥地递增倍率达25",
+                    "累计4回合打泥地/持泥地",
+                    "或过底注2+盲注(每关限1次)",
                 },
             },
             umax_awake_done_falco = {
                 name = "决胜服：泥地闪耀偶像",
                 text = {
-                    "计分泥地X1.2且计分后",
+                    "计分泥地X1.2，计分后",
                     "1/3几率贴财富贴纸",
                 },
             },
             umax_awake_prog_amazon = {
                 name = "觉醒条件(#1#/#2#)",
                 text = {
-                    "牌组3张青苔牌永久筹码",
-                    "各达到+100",
+                    "累计计分3张青苔牌，或",
+                    "牌组有≥+40永久筹青苔牌",
                 },
             },
             umax_awake_done_amazon = {
                 name = "决胜服：太古岩女杰",
                 text = {
                     "回合末白板数字1/2变青苔",
-                    "青苔每100筹提供+X0.25",
+                    "青苔每100筹额外+X0.25倍率",
                 },
             },
             umax_awake_prog_oguri = {
@@ -1160,29 +1440,29 @@ return {
             umax_awake_done_oguri = {
                 name = "决胜服：灰毛怪物",
                 text = {
-                    "成长翻倍；吃掉修饰牌将其",
-                    "修饰转移给最大点数手牌",
+                    "成长升至+25筹；吃掉修饰牌",
+                    "将其修饰转移给最大点数手牌",
                 },
             },
             umax_awake_prog_chiyono = {
                 name = "觉醒条件(#1#/#2#)",
                 text = {
-                    "单手打出5张全草地/",
-                    "樱花计分牌",
+                    "累计4回合：计分含草/樱",
+                    "或回合末牌组含≥2张草/樱",
                 },
             },
             umax_awake_done_chiyono = {
                 name = "决胜服：千樱满开",
                 text = {
                     "解除单张绽放上限",
-                    "牌组每4樱花全队X1.15筹",
+                    "牌组每4张樱花全队X1.15筹",
                 },
             },
             umax_awake_prog_vodka = {
                 name = "觉醒条件(#1#/#2#)",
                 text = {
-                    "单手打≥3张永久筹码",
-                    "各达+30的Q",
+                    "累计4回合：计分含Q",
+                    "或打出永久筹≥+15的Q",
                 },
             },
             umax_awake_done_vodka = {
@@ -1199,26 +1479,26 @@ return {
             umax_awake_done_bourbon = {
                 name = "决胜服：超精密机械",
                 text = {
-                    "移除5倍封顶且奖金翻倍",
+                    "取消5倍封顶且奖金翻倍",
                     "多余出牌1:1转为弃牌",
                 },
             },
             umax_awake_prog_doto = {
                 name = "觉醒条件(#1#/#2#)",
-                text = { "携带累计击败3个Boss" },
+                text = { "携带累计击败3个Boss盲注" },
             },
             umax_awake_done_doto = {
                 name = "决胜服：怒涛霸王",
                 text = {
-                    "胜Boss累积筹倍各x1.5",
-                    "Boss战自身重触发1次",
+                    "胜Boss额外永久+5筹/+2倍",
+                    "Boss战自身额外触发1次",
                 },
             },
             umax_awake_prog_goldship = {
                 name = "觉醒条件(#1#/#2#)",
                 text = {
-                    "承受负面连赢3关",
-                    "且末手牌型各不相同",
+                    "承受负面连赢4关",
+                    "且各关末手牌型不同",
                 },
             },
             umax_awake_done_goldship = {
@@ -1230,18 +1510,21 @@ return {
             },
             umax_awake_prog_seek = {
                 name = "觉醒条件(#1#/#2#)",
-                text = { "合成过至少1颗负片黄金珍珠" },
+                text = { "累计持有3颗珍珠或合成金珠" },
             },
             umax_awake_done_seek = {
                 name = "决胜服：世界之珠",
                 text = {
-                    "合成门槛降至6颗；持金珠时",
-                    "普通珍珠+10倍并产$2",
+                    "合成门槛降至4颗；持金珠时",
+                    "普通珍珠+10倍并回合末+$2",
                 },
             },
             umax_awake_prog_grass = {
                 name = "觉醒条件(#1#/#2#)",
-                text = { "单手引爆至少10层尾流" },
+                text = {
+                    "累计4回合：弃过牌过关",
+                    "或单手引爆尾流",
+                },
             },
             umax_awake_done_grass = {
                 name = "决胜服：大和抚子",
@@ -1253,47 +1536,47 @@ return {
             umax_awake_prog_mcqueen = {
                 name = "觉醒条件(#1#/#2#)",
                 text = {
-                    "中段出牌留手4张",
-                    "同主花色牌过关",
+                    "累计4回合：出牌时手牌",
+                    "留≥2张同主花色牌",
                 },
             },
             umax_awake_done_mcqueen = {
                 name = "决胜服：名门巅峰",
                 text = {
-                    "全程生效，且留手同主花色",
+                    "全手数生效，且留手同主花色",
                     "牌同步触发其增强效果",
                 },
             },
             umax_awake_prog_taishin = {
                 name = "觉醒条件(#1#/#2#)",
-                text = {
-                    "末手得分低于50%",
-                    "绝境翻盘2次",
-                },
+                text = { "末手绝境过关累计2次" },
             },
             umax_awake_done_taishin = {
                 name = "决胜服：孤影逆袭",
                 text = {
-                    "红线放宽至75%，重触发",
-                    "左右两侧各1张赛马娘",
+                    "触发红线放宽至75%",
+                    "左右两侧各1张马娘同重触发",
                 },
             },
             umax_awake_prog_acute = {
                 name = "觉醒条件(#1#/#2#)",
-                text = { "单手留手至少4张泥地过关" },
+                text = {
+                    "累计4回合：打泥/留泥过关",
+                    "或牌组含泥地(底注2+过关亦可)",
+                },
             },
             umax_awake_done_acute = {
                 name = "决胜服：不老泥帝",
                 text = {
                     "留手泥地同步推进全局",
-                    "泥地倍率并给X1.15",
+                    "泥地倍率并给予X1.15",
                 },
             },
             umax_awake_prog_condor = {
                 name = "觉醒条件(#1#/#2#)",
                 text = {
-                    "草樱与泥苔张数相等",
-                    "且均达8张时过关",
+                    "累计3回合：牌组草樱与泥苔",
+                    "各≥1张或地形总计≥3张",
                 },
             },
             umax_awake_done_condor = {
@@ -1305,29 +1588,38 @@ return {
             },
             umax_awake_prog_kawakami = {
                 name = "觉醒条件(#1#/#2#)",
-                text = { "一拳打碎累计摧毁3张数字牌" },
+                text = {
+                    "累计4回合：碎牌或单手",
+                    "计分≥2张人头牌",
+                },
             },
             umax_awake_done_kawakami = {
                 name = "决胜服：豪腕公主",
                 text = {
                     "精准摧毁最右白板数字牌",
-                    "并永久吸收其点数为倍率",
+                    "并将其点数永久加到倍率",
                 },
             },
             umax_awake_prog_kinghalo = {
                 name = "觉醒条件(#1#/#2#)",
-                text = { "连续3手触发打K留Q" },
+                text = {
+                    "累计4回合：计分K且场上有Q",
+                    "或单手计分≥2张人头牌",
+                },
             },
             umax_awake_done_kinghalo = {
                 name = "决胜服：一流王冠",
                 text = {
                     "计分K与留手Q互相重触发",
-                    "首张K生红桃Q入牌库",
+                    "首张K复制红桃Q入牌组",
                 },
             },
             umax_awake_prog_machan = {
                 name = "觉醒条件(#1#/#2#)",
-                text = { "累计摧毁2种不同点数" },
+                text = {
+                    "累计4回合：摧毁新点数",
+                    "或以≤3张计分牌过关",
+                },
             },
             umax_awake_done_machan = {
                 name = "决胜服：永恒记忆",
@@ -1339,20 +1631,23 @@ return {
             umax_awake_prog_ines = {
                 name = "觉醒条件(#1#/#2#)",
                 text = {
-                    "累计3次首手打进",
-                    "盲注50%~99%",
+                    "累计4回合：首手控50%~99%",
+                    "或首手直接击败盲注",
                 },
             },
             umax_awake_done_ines = {
                 name = "决胜服：疾风领航",
                 text = {
                     "进关+1手牌上限；首手控半血",
-                    "使第2手X2.5且+$6",
+                    "使第2手X2.5且获得$6",
                 },
             },
             umax_awake_prog_ticket = {
                 name = "觉醒条件(#1#/#2#)",
-                text = { "累计3次弃牌归0一击过关" },
+                text = {
+                    "累计4回合：本回合弃过牌",
+                    "或弃牌归0时过关",
+                },
             },
             umax_awake_done_ticket = {
                 name = "决胜服：热血德比",
@@ -1365,86 +1660,87 @@ return {
             umax_awake_prog_rice = {
                 name = "觉醒条件(#1#/#2#)",
                 text = {
-                    "Boss关或末手击败盲注",
+                    "在Boss关或末手击败盲注",
                     "累计3次",
                 },
             },
             umax_awake_done_rice = {
                 name = "决胜服：漆黑英雄",
                 text = {
-                    "消除自削惩罚；Boss降血25%",
+                    "消除自削；Boss降血25%",
                     "计分牌升至X1.3倍率",
                 },
             },
             umax_awake_prog_miracle = {
                 name = "觉醒条件(#1#/#2#)",
-                text = { "幸运牌单回合连续落空3次" },
+                text = {
+                    "累计4回合：发生概率落空",
+                    "或本关有未过关出牌",
+                },
             },
             umax_awake_done_miracle = {
                 name = "决胜服：奇迹逆转",
                 text = {
-                    "每次落空除+$3外，本回合",
-                    "后续计分牌叠乘X1.25",
+                    "落空除+$3外，本回合后续",
+                    "计分牌叠乘X1.25倍率",
                 },
             },
             umax_awake_prog_verxina = {
                 name = "觉醒条件(#1#/#2#)",
-                text = { "用排名第2牌型击败盲注4次" },
+                text = { "用本局第2常用牌型过关3次" },
             },
             umax_awake_done_verxina = {
                 name = "决胜服：女王登基",
                 text = {
-                    "第1与第2牌型1.5倍加成",
+                    "第1与第2牌型均享1.5倍加成",
                     "次数持平时本手X1.40",
                 },
             },
             umax_awake_prog_diamond = {
                 name = "觉醒条件(#1#/#2#)",
                 text = {
-                    "连续3回合末资金",
-                    "为$10整倍数",
+                    "累计4回合：单手计分≥2方片",
+                    "或回合末资金≥$12/$10倍数",
                 },
             },
             umax_awake_done_diamond = {
                 name = "决胜服：璀璨魔咒破除",
                 text = {
-                    "增强方片升至X1.45",
+                    "增强方片升至X1.55",
                     "回合末额外生1张负片塔罗",
                 },
             },
             umax_awake_prog_tsuyoshi = {
                 name = "觉醒条件(#1#/#2#)",
                 text = {
-                    "携≥3张前三率低于60%",
-                    "赛马娘击败Boss",
+                    "携≥2张史实前三率<60%",
+                    "的赛马娘击败2个Boss",
                 },
             },
             umax_awake_done_tsuyoshi = {
                 name = "决胜服：刚志魂",
                 text = {
-                    "低胜率马娘在巨匠/贵妇人/",
-                    "吉兆判定中视为100%",
+                    "<60%马娘在巨匠/贵妇人/",
+                    "吉兆/三冠殿堂中视作100%",
                 },
             },
             umax_awake_prog_staygold = {
                 name = "觉醒条件(#1#/#2#)",
                 text = {
                     "精准在100%~120%区间",
-                    "过关2次",
+                    "过关累计4次",
                 },
             },
             umax_awake_done_staygold = {
                 name = "决胜服：黄金远征",
                 text = {
-                    "精准过关时复制末张计分牌",
+                    "精准过关复制末张计分牌",
                     "为黄金牌加入牌组",
                 },
             },
             umax_awake_prog_windy = {
                 name = "觉醒条件(#1#/#2#)",
-                text = {
-                    "累计8次触发倍率分支",
-                },
+                text = { "累计4回合触发倍率分支" },
             },
             umax_awake_done_windy = {
                 name = "决胜服：狂风双收",
@@ -1456,15 +1752,15 @@ return {
             umax_awake_prog_flash = {
                 name = "觉醒条件(#1#/#2#)",
                 text = {
-                    "连续3关不跳盲注",
-                    "且得分均达175%",
+                    "连续4关不跳盲注",
+                    "且得分均达150%以上",
                 },
             },
             umax_awake_done_flash = {
                 name = "决胜服：精密闪耀",
                 text = {
                     "过量赏金上限升至16档",
-                    "每超50%+X0.2(每关限+X1)",
+                    "每超50%+X0.2(单关限+X1)",
                 },
             },
             umax_awake_prog_pocket = {
@@ -1475,15 +1771,12 @@ return {
                 name = "决胜服：丛林霸主",
                 text = {
                     "普通关常驻乘区翻倍",
-                    "胜Boss下个商店补充包免费",
+                    "胜Boss下店补充包免费",
                 },
             },
             umax_awake_prog_ntr = {
                 name = "觉醒条件(#1#/#2#)",
-                text = {
-                    "打出2次不同首尾跨度",
-                    "的顺子",
-                },
+                text = { "累计3回合打出顺子" },
             },
             umax_awake_done_ntr = {
                 name = "决胜服：顶峰大道",
@@ -1494,23 +1787,20 @@ return {
             },
             umax_awake_prog_robroy = {
                 name = "觉醒条件(#1#/#2#)",
-                text = {
-                    "分别用全奇与全偶手牌",
-                    "各击败1关",
-                },
+                text = { "累计4回合打出全奇或全偶手牌" },
             },
             umax_awake_done_robroy = {
                 name = "决胜服：英雄叙事诗",
                 text = {
-                    "全奇手牌全计分牌重触发1次",
+                    "全奇手牌计分牌重触发1次",
                     "全偶手牌给予X2.25倍率",
                 },
             },
             umax_awake_prog_sounds = {
                 name = "觉醒条件(#1#/#2#)",
                 text = {
-                    "2次打出5种点数(计分3+色",
-                    "或全手4种花色)",
+                    "累计4回合：打≥4种点数",
+                    "(计分3+色或全手4色)",
                 },
             },
             umax_awake_done_sounds = {
@@ -1522,10 +1812,7 @@ return {
             },
             umax_awake_prog_dantsu = {
                 name = "觉醒条件(#1#/#2#)",
-                text = {
-                    "单手留手至少5张",
-                    "增强牌过关",
-                },
+                text = { "累计3次：留手≥1张增强牌过关" },
             },
             umax_awake_done_dantsu = {
                 name = "决胜服：烈焰传承",
@@ -1536,94 +1823,1094 @@ return {
             },
             umax_awake_prog_kraft = {
                 name = "觉醒条件(#1#/#2#)",
-                text = { "连续3回合末消耗品栏满格" },
+                text = { "累计4回合：用消耗牌或满栏过关" },
             },
             umax_awake_done_kraft = {
                 name = "决胜服：黄金世代之力",
                 text = {
-                    "消耗品槽+1，每持有1张",
+                    "消耗品槽+1；每持有1张",
                     "消耗牌额外X1.2倍率",
                 },
             },
             umax_awake_prog_buena = {
                 name = "觉醒条件(#1#/#2#)",
                 text = {
-                    "单手触发至少4次手牌",
-                    "钢铁/黄金牌",
+                    "累计4回合：手牌钢/金触发",
+                    "或回合末牌组含≥1张钢/金",
                 },
             },
             umax_awake_done_buena = {
                 name = "决胜服：绝景女王",
                 text = {
                     "首手最右白板永久镀钢",
-                    "留手钢/金加倍率升至+20",
+                    "留手钢/金倍率升至+20",
                 },
+            },
+
+            -- ================================================================
+            -- V5 Full-Roster 125 New Awakenings (165/165 Total)
+            -- ================================================================
+            umax_awake_prog_helios = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "含梅花/方片牌计分累计4回合" },
+            },
+            umax_awake_done_helios = {
+                name = "决胜服：派对音浪",
+                text = { "计分梅花/方片牌+14筹、X1.07倍" },
+            },
+            umax_awake_prog_daiwa = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "含Q计分累计4回合" },
+            },
+            umax_awake_done_daiwa = {
+                name = "决胜服：绯红第一",
+                text = { "计分Q+18筹、X1.12倍" },
+            },
+            umax_awake_prog_agnes = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "单手计分≥2张人头牌累计4回合" },
+            },
+            umax_awake_done_agnes = {
+                name = "决胜服：全能推活",
+                text = { "所有计分Q重触发1次" },
+            },
+            umax_awake_prog_turbo = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "持有过关4个盲注" },
+            },
+            umax_awake_done_turbo = {
+                name = "决胜服：全开涡轮",
+                text = { "主计分X1.18；每过关永久+3倍(限120)" },
+            },
+            umax_awake_prog_mambo = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "使用消耗牌或过关累计4次" },
+            },
+            umax_awake_done_mambo = {
+                name = "决胜服：曼波大进击",
+                text = { "主计分+20筹、+5倍、X1.23" },
+            },
+            umax_awake_prog_norn = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "持有过关4个盲注" },
+            },
+            umax_awake_done_norn = {
+                name = "决胜服：笠松王牌",
+                text = { "主计分X1.2；回合末每马娘+$1" },
+            },
+            umax_awake_prog_obey = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "单手计分≥4张牌累计4回合" },
+            },
+            umax_awake_done_obey = {
+                name = "决胜服：伪装破晓",
+                text = { "计分牌永久+1倍，且本手+10筹" },
+            },
+            umax_awake_prog_fuku = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "持有过关4个盲注" },
+            },
+            umax_awake_done_fuku = {
+                name = "决胜服：大吉招福",
+                text = { "主计分X1.3；胜Boss赠1张塔罗牌" },
+            },
+            umax_awake_prog_love = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "含红桃牌计分累计4回合" },
+            },
+            umax_awake_done_love = {
+                name = "决胜服：深红执爱",
+                text = { "计分红桃牌+11筹、X1.09倍" },
+            },
+            umax_awake_prog_lilac = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "计分幸运牌或过关累计4次" },
+            },
+            umax_awake_done_lilac = {
+                name = "决胜服：幸运紫丁香",
+                text = { "计分幸运+25筹X1.14；主计分X1.18" },
+            },
+            umax_awake_prog_neo = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "使用消耗牌或过关累计4次" },
+            },
+            umax_awake_done_neo = {
+                name = "决胜服：星穹观测者",
+                text = { "主计分X(1.2+牌型等级x0.08)(上限X1.7)" },
+            },
+            umax_awake_prog_mini = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "末手出牌或过关累计4次" },
+            },
+            umax_awake_done_mini = {
+                name = "决胜服：逆转女爵",
+                text = { "主计分X1.23(末手升至X1.66)" },
+            },
+            umax_awake_prog_maruzensky = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "过关盲注累计4点(底注2+首手算2)" },
+            },
+            umax_awake_done_maruzensky = {
+                name = "决胜服：超跑红旋风",
+                text = { "首手X1.45倍，且首张计分牌重触发1次" },
+            },
+            umax_awake_prog_ebeyan = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "含A或泥地牌计分累计4回合" },
+            },
+            umax_awake_done_ebeyan = {
+                name = "决胜服：沙场远征王",
+                text = { "计分A/泥地牌+15筹、X1.1倍" },
+            },
+            umax_awake_prog_vivlos = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "持有过关4个盲注" },
+            },
+            umax_awake_done_vivlos = {
+                name = "决胜服：迪拜千金",
+                text = { "主计分X1.25+每$15加X0.12(限X1.6)；末+$2" },
+            },
+            umax_awake_prog_tact = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "计分草地/樱花牌或过关累计4次" },
+            },
+            umax_awake_done_tact = {
+                name = "决胜服：无败牝马三冠",
+                text = { "计分草地/樱花+15筹X1.11；主计分X1.2" },
+            },
+            umax_awake_prog_opera = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "击败4个Boss盲注" },
+            },
+            umax_awake_done_opera = {
+                name = "决胜服：世纪末霸王",
+                text = { "主计分X1.35(Boss X1.41)；回合末+$3" },
+            },
+            umax_awake_prog_aruvu = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "含梅花牌计分累计4回合" },
+            },
+            umax_awake_done_aruvu = {
+                name = "决胜服：翠岚女帝",
+                text = { "计分梅花牌+14筹、X1.07倍" },
+            },
+            umax_awake_prog_belno = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "持有过关4个盲注" },
+            },
+            umax_awake_done_belno = {
+                name = "决胜服：制鞋匠心",
+                text = { "主计分X1.15+每马娘X0.1(上限X1.6)" },
+            },
+            umax_awake_prog_tachyon = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "过关累计4点(底注2+触发概率算2)" },
+            },
+            umax_awake_done_tachyon = {
+                name = "决胜服：超光速粒子",
+                text = { "主计分+20筹、+7倍、X1.23" },
+            },
+            umax_awake_prog_mayano = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "弃牌或过关累计4次" },
+            },
+            umax_awake_done_mayano = {
+                name = "决胜服：王牌飞行员",
+                text = { "主计分+20筹、X1.3倍" },
+            },
+            umax_awake_prog_festa = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "击败2个Boss盲注" },
+            },
+            umax_awake_done_festa = {
+                name = "决胜服：绝境豪赌",
+                text = { "主计分+20筹、+5倍、X1.27" },
+            },
+            umax_awake_prog_dober = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "持有过关4个盲注" },
+            },
+            umax_awake_done_dober = {
+                name = "决胜服：目白荣光",
+                text = { "主计分+25筹、+7倍、X1.16" },
+            },
+            umax_awake_prog_orfevre = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "过关盲注累计4点(底注2+Boss算2)" },
+            },
+            umax_awake_done_orfevre = {
+                name = "决胜服：黄金暴君",
+                text = { "主计分+20筹、+5倍、X1.16" },
+            },
+            umax_awake_prog_rudolf = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "击败2个Boss盲注" },
+            },
+            umax_awake_done_rudolf = {
+                name = "决胜服：皇帝七冠",
+                text = { "主计分X1.35(Boss X1.36)；回合末+$2" },
+            },
+            umax_awake_prog_g_city = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "持有过关4个盲注" },
+            },
+            umax_awake_done_g_city = {
+                name = "决胜服：璀璨模特",
+                text = { "主计分X1.25+每$20加X0.12(限X1.5)；末+$2" },
+            },
+            umax_awake_prog_nature = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "持有过关4个盲注" },
+            },
+            umax_awake_done_nature = {
+                name = "决胜服：铜牌逆袭",
+                text = { "主计分+25筹、+6倍、X1.2" },
+            },
+            umax_awake_prog_air = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "计分增强牌或过关累计4次" },
+            },
+            umax_awake_done_air = {
+                name = "决胜服：女帝威仪",
+                text = { "计分增强牌+15筹、+2倍、X1.06" },
+            },
+            umax_awake_prog_feno = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "持有过关4个盲注" },
+            },
+            umax_awake_done_feno = {
+                name = "决胜服：铁黑连霸",
+                text = { "主计分X1.15+每马娘X0.09(上限X1.55)" },
+            },
+            umax_awake_prog_almond = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "打出5张计分牌累计4回合" },
+            },
+            umax_awake_done_almond = {
+                name = "决胜服：九冠神话",
+                text = { "主计分+25筹、+5倍、X1.29" },
+            },
+            umax_awake_prog_donna = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "持有过关4个盲注" },
+            },
+            umax_awake_done_donna = {
+                name = "决胜服：贵妇人铁腕",
+                text = { "主计分+20筹、+4倍、X1.23" },
+            },
+            umax_awake_prog_casino = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "持有过关4个盲注" },
+            },
+            umax_awake_done_casino = {
+                name = "决胜服：拉斯维加斯王牌",
+                text = { "主计分+20筹、+5倍、X1.25" },
+            },
+            umax_awake_prog_rickey = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "计分幸运/黄金牌或过关累计4次" },
+            },
+            umax_awake_done_rickey = {
+                name = "决胜服：风水招财",
+                text = { "计分幸运/黄金+20筹X1.11；主计分X1.2；末+$2" },
+            },
+            umax_awake_prog_desire = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "持有过关4个盲注" },
+            },
+            umax_awake_done_desire = {
+                name = "决胜服：赤色渴望",
+                text = { "主计分+25筹、+6倍、X1.23" },
+            },
+            umax_awake_prog_creek = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "持有过关4个盲注" },
+            },
+            umax_awake_done_creek = {
+                name = "决胜服：慈母光辉",
+                text = { "主计分X1.25+每普通X0.11(上限X1.7)" },
+            },
+            umax_awake_prog_bouquetd = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "单手计分≥2张人头牌累计4回合" },
+            },
+            umax_awake_done_bouquetd = {
+                name = "决胜服：黄金花束",
+                text = { "计分人头牌+15筹、+3倍、X1.07" },
+            },
+            umax_awake_prog_transcend = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "单手计分≥2张人头牌累计4回合" },
+            },
+            umax_awake_done_transcend = {
+                name = "决胜服：超频突破",
+                text = { "计分玻璃+20筹X1.11；主计分X1.23" },
+            },
+            umax_awake_prog_curren = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "单手计分≥2张人头牌累计4回合" },
+            },
+            umax_awake_done_curren = {
+                name = "决胜服：可爱即正义",
+                text = { "计分人头牌+12筹、+2倍、X1.09" },
+            },
+            umax_awake_prog_nishino = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "计分草地/樱花牌或过关累计4次" },
+            },
+            umax_awake_done_nishino = {
+                name = "决胜服：早春花蕾",
+                text = { "计分草地/樱花+15筹X1.1；主计分X1.23" },
+            },
+            umax_awake_prog_laurel = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "计分樱花/草地牌或过关累计4次" },
+            },
+            umax_awake_done_laurel = {
+                name = "决胜服：桂冠樱雨",
+                text = { "计分樱花/草地+20筹X1.12；主计分X1.25" },
+            },
+            umax_awake_prog_inari = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "计分泥地/青苔牌或过关累计4次" },
+            },
+            umax_awake_done_inari = {
+                name = "决胜服：江户豪杰",
+                text = { "计分泥地/青苔+20筹X1.11；主计分X1.23" },
+            },
+            umax_awake_prog_seiun = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "过关盲注累计4点(底注2+首手算2)" },
+            },
+            umax_awake_done_seiun = {
+                name = "决胜服：懒云戏风",
+                text = { "首手X1.34倍，且首张计分牌重触发1次" },
+            },
+            umax_awake_prog_cafe = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "弃牌或过关累计4次" },
+            },
+            umax_awake_done_cafe = {
+                name = "决胜服：黑影漫步",
+                text = { "计分黑桃/梅花牌+11筹、X1.07倍" },
+            },
+            umax_awake_prog_cb = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "末手出牌或过关累计4次" },
+            },
+            umax_awake_done_cb = {
+                name = "决胜服：自由三冠",
+                text = { "主计分X1.23(末手升至X1.69)" },
+            },
+            umax_awake_prog_fuji = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "计分草地/樱花牌或过关累计4次" },
+            },
+            umax_awake_done_fuji = {
+                name = "决胜服：奇迹舞台",
+                text = { "首手X1.29倍，且首张计分牌重触发1次" },
+            },
+            umax_awake_prog_bamboo = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "计分泥地/石头/青苔牌或过关累计4次" },
+            },
+            umax_awake_done_bamboo = {
+                name = "决胜服：铁壁风纪",
+                text = { "计分泥地/石头/青苔+20筹X1.11；主计分X1.2" },
+            },
+            umax_awake_prog_akebono = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "打出5张计分牌累计4回合" },
+            },
+            umax_awake_done_akebono = {
+                name = "决胜服：横纲盛宴",
+                text = { "主计分+35筹、+6倍、X1.23" },
+            },
+            umax_awake_prog_tarumae = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "计分泥地牌或过关累计4次" },
+            },
+            umax_awake_done_tarumae = {
+                name = "决胜服：苫小牧之星",
+                text = { "计分泥地+15筹X1.12；主计分X1.23；末+$2" },
+            },
+            umax_awake_prog_taiki = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "计分增强牌或过关累计4次" },
+            },
+            umax_awake_done_taiki = {
+                name = "决胜服：短途王者",
+                text = { "计分增强牌+15筹、+3倍、X1.07" },
+            },
+            umax_awake_prog_biko = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "计分草地/樱花牌或过关累计4次" },
+            },
+            umax_awake_done_biko = {
+                name = "决胜服：胡萝卜侠极光",
+                text = { "计分牌永久+7筹；主计分X1.2" },
+            },
+            umax_awake_prog_biwa = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "含人头牌计分累计4回合" },
+            },
+            umax_awake_done_biwa = {
+                name = "决胜服：精密推演",
+                text = { "主计分+30筹、+6倍、X1.2" },
+            },
+            umax_awake_prog_sweep = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "使用消耗牌或过关累计4次" },
+            },
+            umax_awake_done_sweep = {
+                name = "决胜服：魔女觉醒",
+                text = { "主计分X1.27；胜Boss赠1张塔罗牌" },
+            },
+            umax_awake_prog_fine = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "含Q/K计分累计4回合" },
+            },
+            umax_awake_done_fine = {
+                name = "决胜服：王室优雅",
+                text = { "计分Q/K+15筹、X1.1倍；回合末+$2" },
+            },
+            umax_awake_prog_sirius = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "恰计分3张或过关累计4次" },
+            },
+            umax_awake_done_sirius = {
+                name = "决胜服：天狼星闪耀",
+                text = { "主计分+20筹、+5倍、X1.27" },
+            },
+            umax_awake_prog_ramonu = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "含Q计分累计4回合" },
+            },
+            umax_awake_done_ramonu = {
+                name = "决胜服：绝代牝马三冠",
+                text = { "计分Q重触发1次；主计分X1.5" },
+            },
+            umax_awake_prog_katsuragi = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "过关盲注累计4点(底注2+首手算2)" },
+            },
+            umax_awake_done_katsuragi = {
+                name = "决胜服：日本杯制霸",
+                text = { "首手X1.31倍，且首张计分牌重触发1次" },
+            },
+            umax_awake_prog_ikuno = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "持有过关4个盲注" },
+            },
+            umax_awake_done_ikuno = {
+                name = "决胜服：铁女完走",
+                text = { "主计分X1.23；每过关永久+12筹(限400)" },
+            },
+            umax_awake_prog_ryan = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "单手计分≥4张牌累计4回合" },
+            },
+            umax_awake_done_ryan = {
+                name = "决胜服：铁血锻炼",
+                text = { "主计分X1.23；每过关永久+3倍(限120)" },
+            },
+            umax_awake_prog_ayabe = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "持有过关4个盲注" },
+            },
+            umax_awake_done_ayabe = {
+                name = "决胜服：织女星芒",
+                text = { "主计分X1.25(末手升至X1.6)" },
+            },
+            umax_awake_prog_kitasan = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "过关盲注累计4点(底注2+Boss算2)" },
+            },
+            umax_awake_done_kitasan = {
+                name = "决胜服：祭典天下",
+                text = { "主计分+25筹、+7倍、X1.23" },
+            },
+            umax_awake_prog_shakur = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "单手计分≥3张牌累计4回合" },
+            },
+            umax_awake_done_shakur = {
+                name = "决胜服：逻辑临界点",
+                text = { "主计分+30筹、+5倍、X1.23" },
+            },
+            umax_awake_prog_palmer = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "含红桃/方片牌计分累计4回合" },
+            },
+            umax_awake_done_palmer = {
+                name = "决胜服：破风双冠",
+                text = { "计分红桃/方片牌+12筹、X1.07倍" },
+            },
+            umax_awake_prog_cheval = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "含黑桃牌计分累计4回合" },
+            },
+            umax_awake_done_cheval = {
+                name = "决胜服：苍蓝大赏",
+                text = { "计分黑桃牌+14筹、X1.08倍" },
+            },
+            umax_awake_prog_bright = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "计分1~2张或过关累计4次" },
+            },
+            umax_awake_done_bright = {
+                name = "决胜服：悠然光明",
+                text = { "留手牌每张+10筹；主计分X1.2" },
+            },
+            umax_awake_prog_ardan = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "含红桃牌计分累计4回合" },
+            },
+            umax_awake_done_ardan = {
+                name = "决胜服：琉璃心辉",
+                text = { "计分红桃牌+13筹、X1.08倍" },
+            },
+            umax_awake_prog_dream = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "持有过关4个盲注" },
+            },
+            umax_awake_done_dream = {
+                name = "决胜服：幻梦旅程",
+                text = { "前2张计分牌重触发1次；主计分X1.18" },
+            },
+            umax_awake_prog_jordan = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "刷新商店或过关累计4次" },
+            },
+            umax_awake_done_jordan = {
+                name = "决胜服：潮流疾驰",
+                text = { "主计分X1.23；每过关永久+12筹(限400)" },
+            },
+            umax_awake_prog_yukino = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "持有过关4个盲注" },
+            },
+            umax_awake_done_yukino = {
+                name = "决胜服：盛冈雪花",
+                text = { "主计分X1.25+每普通X0.12(上限X1.65)" },
+            },
+            umax_awake_prog_yaeno = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "持有过关4个盲注" },
+            },
+            umax_awake_done_yaeno = {
+                name = "决胜服：金刚无敌",
+                text = { "主计分+30筹、+6倍、X1.2" },
+            },
+            umax_awake_prog_crown = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "持有过关4个盲注" },
+            },
+            umax_awake_done_crown = {
+                name = "决胜服：皇冠荣耀",
+                text = { "主计分X1.25+每$15加X0.11(限X1.6)；末+$2" },
+            },
+            umax_awake_prog_kriss = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "过关盲注累计4点(底注2+Boss算2)" },
+            },
+            umax_awake_done_kriss = {
+                name = "决胜服：漆黑漆枪",
+                text = { "主计分+20筹、+4倍、X1.16" },
+            },
+            umax_awake_prog_duramente = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "过关盲注累计4点(底注2+Boss算2)" },
+            },
+            umax_awake_done_duramente = {
+                name = "决胜服：霸业双冠",
+                text = { "主计分+25筹、+6倍、X1.18" },
+            },
+            umax_awake_prog_marvelous = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "过关累计4点(底注2+触发概率算2)" },
+            },
+            umax_awake_done_marvelous = {
+                name = "决胜服：奇妙星期天",
+                text = { "主计分+25筹、+6倍、X1.23" },
+            },
+            umax_awake_prog_messiah = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "击败2个Boss盲注" },
+            },
+            umax_awake_done_messiah = {
+                name = "决胜服：破晓救赎",
+                text = { "主计分X1.35(Boss X1.39)；回合末+$2" },
+            },
+            umax_awake_prog_ksmiracle = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "持有过关4个盲注" },
+            },
+            umax_awake_done_ksmiracle = {
+                name = "决胜服：奇迹之翼",
+                text = { "主计分+25筹、+5倍、X1.27" },
+            },
+            umax_awake_prog_chrono = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "过关累计4点(底注2+触发概率算2)" },
+            },
+            umax_awake_done_chrono = {
+                name = "决胜服：时光创世录",
+                text = { "主计分+20筹、+6倍、X1.25" },
+            },
+            umax_awake_prog_brian = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "过关盲注累计4点(底注2+Boss算2)" },
+            },
+            umax_awake_done_brian = {
+                name = "决胜服：孤狼三冠王",
+                text = { "主计分+30筹、+7倍、X1.2" },
+            },
+            umax_awake_prog_calstone = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "单手计分≥3张牌累计4回合" },
+            },
+            umax_awake_done_calstone = {
+                name = "决胜服：光速直线",
+                text = { "主计分+30筹、+6倍、X1.23" },
+            },
+            umax_awake_prog_durandal = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "含≤6点牌计分累计4回合" },
+            },
+            umax_awake_done_durandal = {
+                name = "决胜服：圣剑绝斩",
+                text = { "计分≤6点牌+15筹、X1.08倍" },
+            },
+            umax_awake_prog_gimlet = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "单手计分≥4张牌累计4回合" },
+            },
+            umax_awake_done_gimlet = {
+                name = "决胜服：破坏神之锤",
+                text = { "主计分X1.27；每过关永久+4倍(限120)" },
+            },
+            umax_awake_prog_tapdance = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "单手计分≥4张牌累计4回合" },
+            },
+            umax_awake_done_tapdance = {
+                name = "决胜服：爵士领跑",
+                text = { "主计分+25筹、+5倍、X1.27" },
+            },
+            umax_awake_prog_noreason = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "单手计分≥3张牌累计4回合" },
+            },
+            umax_awake_done_noreason = {
+                name = "决胜服：狂岚皋月",
+                text = { "计分牌永久+8筹；主计分X1.23" },
+            },
+            umax_awake_prog_lovesonly = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "打出5张计分牌累计4回合" },
+            },
+            umax_awake_done_lovesonly = {
+                name = "决胜服：世界之爱",
+                text = { "主计分+30筹、+6倍、X1.27" },
+            },
+            umax_awake_prog_cesario = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "使用消耗牌或过关累计4次" },
+            },
+            umax_awake_done_cesario = {
+                name = "决胜服：日美橡树双冠",
+                text = { "主计分X1.18；每过关永久+10筹(限400)" },
+            },
+            umax_awake_prog_pandora = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "使用消耗牌或过关累计4次" },
+            },
+            umax_awake_done_pandora = {
+                name = "决胜服：希望之匣",
+                text = { "计分牌永久+7筹；主计分X1.2" },
+            },
+            umax_awake_prog_espoir = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "使用消耗牌或过关累计4次" },
+            },
+            umax_awake_done_espoir = {
+                name = "决胜服：希望沙暴",
+                text = { "主计分X1.3；胜Boss赠1张场地牌" },
+            },
+            umax_awake_prog_furioso = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "持有过关4个盲注" },
+            },
+            umax_awake_done_furioso = {
+                name = "决胜服：地方帝王",
+                text = { "留手牌每张+12筹；主计分X1.25" },
+            },
+            umax_awake_prog_winvar = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "使用消耗牌或过关累计4次" },
+            },
+            umax_awake_done_winvar = {
+                name = "决胜服：不屈银勋",
+                text = { "主计分X1.32；胜Boss赠1张塔罗牌" },
+            },
+            umax_awake_prog_zephyr = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "过关累计4点(底注2+天象生效算2)" },
+            },
+            umax_awake_done_zephyr = {
+                name = "决胜服：清风烈翼",
+                text = { "主计分+30筹、+6倍、X1.25" },
+            },
+            umax_awake_prog_chitose = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "计分樱花/草地牌或过关累计4次" },
+            },
+            umax_awake_done_chitose = {
+                name = "决胜服：千岁樱舞",
+                text = { "计分樱花/草地+20筹X1.11；主计分X1.25" },
+            },
+            umax_awake_prog_blast = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "计分泥地/青苔牌或过关累计4次" },
+            },
+            umax_awake_done_blast = {
+                name = "决胜服：豪腕重炮",
+                text = { "计分泥地/青苔+20筹X1.11；主计分X1.25" },
+            },
+            umax_awake_prog_believe = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "单手计分≥4张牌累计4回合" },
+            },
+            umax_awake_done_believe = {
+                name = "决胜服：短途信念",
+                text = { "主计分+35筹、+7倍、X1.27" },
+            },
+            umax_awake_prog_genuine = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "含红桃牌计分累计4回合" },
+            },
+            umax_awake_done_genuine = {
+                name = "决胜服：真红纯粹",
+                text = { "计分红桃牌+15筹、X1.09倍" },
+            },
+            umax_awake_prog_daringheart = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "单手计分≥4张牌累计4回合" },
+            },
+            umax_awake_done_daringheart = {
+                name = "决胜服：红黑协奏",
+                text = { "主计分+35筹、+7倍、X1.25" },
+            },
+            umax_awake_prog_meek = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "计分蜡封牌或过关累计4次" },
+            },
+            umax_awake_done_meek = {
+                name = "决胜服：快乐全力",
+                text = { "计分蜡封牌+20筹X1.1；主计分X1.23" },
+            },
+            umax_awake_prog_glasse = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "持有过关4个盲注" },
+            },
+            umax_awake_done_glasse = {
+                name = "决胜服：苦涩蜕变",
+                text = { "主计分X1.25；每过关永久+18筹(限400)" },
+            },
+            umax_awake_prog_cocon = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "计分蜡封牌或过关累计4次" },
+            },
+            umax_awake_done_cocon = {
+                name = "决胜服：星芒可可",
+                text = { "计分蜡封牌+20筹X1.11；主计分X1.23" },
+            },
+            umax_awake_prog_rigantona = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "计分1~2张或过关累计4次" },
+            },
+            umax_awake_done_rigantona = {
+                name = "决胜服：沉静蓄势",
+                text = { "留手牌每张+11筹；主计分X1.25" },
+            },
+            umax_awake_prog_sonon = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "弃牌或过关累计4次" },
+            },
+            umax_awake_done_sonon = {
+                name = "决胜服：精灵蓄能",
+                text = { "首手X1.29倍，且首张计分牌重触发1次" },
+            },
+            umax_awake_prog_sugarlights = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "使用消耗牌或过关累计4次" },
+            },
+            umax_awake_done_sugarlights = {
+                name = "决胜服：光学实验室",
+                text = { "主计分X1.27；胜Boss赠1张训练牌" },
+            },
+            umax_awake_prog_saintlite = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "使用消耗牌或过关累计4次" },
+            },
+            umax_awake_done_saintlite = {
+                name = "决胜服：初代三冠魂",
+                text = { "主计分X1.18；每过关永久+10筹(限400)" },
+            },
+            umax_awake_prog_speedsymboli = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "过关盲注累计4点(底注2+首手算2)" },
+            },
+            umax_awake_done_speedsymboli = {
+                name = "决胜服：象征疾风",
+                text = { "首手X1.31倍，且首张计分牌重触发1次" },
+            },
+            umax_awake_prog_northflight = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "过关累计4点(底注2+天象生效算2)" },
+            },
+            umax_awake_done_northflight = {
+                name = "决胜服：北国飞翔",
+                text = { "计分草地/樱花+20筹X1.12；主计分X1.27" },
+            },
+            umax_awake_prog_ruby = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "含红桃/方片牌计分累计4回合" },
+            },
+            umax_awake_done_ruby = {
+                name = "决胜服：华丽红宝石",
+                text = { "计分红桃/方片牌+14筹、X1.09倍" },
+            },
+            umax_awake_prog_royce = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "单手计分≥3张牌累计4回合" },
+            },
+            umax_awake_done_royce = {
+                name = "决胜服：至强美学",
+                text = { "主计分+30筹、+6倍、X1.27" },
+            },
+            umax_awake_prog_bubblegum = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "计分蜡封牌或过关累计4次" },
+            },
+            umax_awake_done_bubblegum = {
+                name = "决胜服：泡泡糖奇迹",
+                text = { "计分蜡封牌+25筹X1.11；主计分X1.25" },
+            },
+            umax_awake_prog_kiseki = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "过关累计4点(底注2+天象生效算2)" },
+            },
+            umax_awake_done_kiseki = {
+                name = "决胜服：神业雨袭",
+                text = { "计分泥地/青苔+20筹X1.12；主计分X1.27" },
+            },
+            umax_awake_prog_marche = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "计分泥地牌或过关累计4次" },
+            },
+            umax_awake_done_marche = {
+                name = "决胜服：洛林奇迹",
+                text = { "计分泥地+20筹X1.14；主计分X1.27" },
+            },
+            umax_awake_prog_logotype = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "打出5张计分牌累计4回合" },
+            },
+            umax_awake_done_logotype = {
+                name = "决胜服：顺子名驹",
+                text = { "主计分+35筹、+7倍、X1.29" },
+            },
+            umax_awake_prog_rosekingdom = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "含红桃牌计分累计4回合" },
+            },
+            umax_awake_done_rosekingdom = {
+                name = "决胜服：玫瑰帝国",
+                text = { "计分红桃牌+16筹、X1.09倍" },
+            },
+            umax_awake_prog_rulership = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "计分蜡封牌或过关累计4次" },
+            },
+            umax_awake_done_rulership = {
+                name = "决胜服：香港霸权",
+                text = { "计分蜡封牌+20筹X1.12；主计分X1.25" },
+            },
+            umax_awake_prog_phala = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "计分樱花/草地牌或过关累计4次" },
+            },
+            umax_awake_done_phala = {
+                name = "决胜服：幽兰绽放",
+                text = { "留手牌每张+12筹；主计分X1.25" },
+            },
+            umax_awake_prog_marilyn = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "使用消耗牌或过关累计4次" },
+            },
+            umax_awake_done_marilyn = {
+                name = "决胜服：香港瓶荣光",
+                text = { "计分人头牌+15筹、+3倍、X1.09" },
+            },
+            umax_awake_prog_venus = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "击败2个Boss盲注" },
+            },
+            umax_awake_done_venus = {
+                name = "决胜服：凯旋门之星",
+                text = { "主计分X1.35(Boss X1.44)；回合末+$3" },
+            },
+            umax_awake_prog_godolphin = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "持有过关4个盲注" },
+            },
+            umax_awake_done_godolphin = {
+                name = "决胜服：睿智女神",
+                text = { "留手牌每张+15筹；主计分X1.27" },
+            },
+            umax_awake_prog_byerley = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "持有过关4个盲注" },
+            },
+            umax_awake_done_byerley = {
+                name = "决胜服：勇武女神",
+                text = { "主计分X1.15+每马娘X0.11(上限X1.7)" },
+            },
+            umax_awake_prog_samson = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "计分青苔/石头牌或过关累计4次" },
+            },
+            umax_awake_done_samson = {
+                name = "决胜服：磐石大帝",
+                text = { "计分青苔/石头+25筹X1.14；主计分X1.3" },
+            },
+            umax_awake_prog_gran = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "过关累计4点(底注2+天象生效算2)" },
+            },
+            umax_awake_done_gran = {
+                name = "决胜服：欢呼连冠",
+                text = { "前2张计分牌重触发1次；主计分X1.24" },
+            },
+            umax_awake_prog_epiphaneia = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "计分蜡封牌或过关累计4次" },
+            },
+            umax_awake_done_epiphaneia = {
+                name = "决胜服：神威启示录",
+                text = { "计分蜡封牌+25筹X1.12；主计分X1.29" },
+            },
+            umax_awake_prog_victoire = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "单手计分≥4张牌累计4回合" },
+            },
+            umax_awake_done_victoire = {
+                name = "决胜服：迪拜世界杯",
+                text = { "计分牌永久+10筹；主计分X1.29" },
+            },
+            umax_awake_prog_efforia = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "持有过关4个盲注" },
+            },
+            umax_awake_done_efforia = {
+                name = "决胜服：三冠新星",
+                text = { "主计分+30筹、+7倍、X1.29" },
+            },
+            umax_awake_prog_titleholder = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "过关盲注累计4点(底注2+首手算2)" },
+            },
+            umax_awake_done_titleholder = {
+                name = "决胜服：春盾霸主",
+                text = { "首手X1.38倍，且首张计分牌重触发1次" },
+            },
+            umax_awake_prog_haiseiko = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "使用消耗牌或过关累计4次" },
+            },
+            umax_awake_done_haiseiko = {
+                name = "决胜服：国民偶像",
+                text = { "主计分X1.35(Boss X1.41)；回合末+$4" },
+            },
+            umax_awake_prog_maurice = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "打出5张计分牌累计4回合" },
+            },
+            umax_awake_done_maurice = {
+                name = "决胜服：亚洲一哩王",
+                text = { "前2张计分牌重触发1次；主计分X1.3" },
+            },
+            umax_awake_prog_darley = {
+                name = "觉醒条件(#1#/#2#)",
+                text = { "计分蜡封牌或过关累计4次" },
+            },
+            umax_awake_done_darley = {
+                name = "决胜服：三女神始祖",
+                text = { "计分蜡封牌+25筹X1.12；主计分X1.34" },
             },
 
             -- V3 Spark Seals (1* / 2* / 3*) & Training Packs
             umax_blue_spark = {
                 name = "蓝因子封 #1#",
                 text = {
-                    "计分时永久获得{C:chips}+#2#{}筹码",
+                    "计分永久{C:chips}+#2#{}筹码",
                     "{C:inactive}(1★+4 / 2★+8 / 3★+15)",
                 },
             },
             umax_blue_spark_seal = {
                 name = "蓝因子封 #1#",
                 text = {
-                    "计分时永久获得{C:chips}+#2#{}筹码",
+                    "计分永久{C:chips}+#2#{}筹码",
                     "{C:inactive}(1★+4 / 2★+8 / 3★+15)",
                 },
             },
             umax_red_spark = {
                 name = "红因子封 #1#",
                 text = {
-                    "计分时提供{C:mult}#2#{}倍率",
-                    "3★计分{C:green}#3#/#4#{}几率将增强",
-                    "复制给右侧白板牌",
-                    "{C:inactive}(+4 / +4X1.15 / +6X1.3)",
+                    "计分{C:mult}#2#{}倍率；3★{C:green}#3#/#4#{}几率",
+                    "将增强复制给右侧白板牌",
+                    "{C:inactive}(1★+4 / 2★+4X1.15 / 3★+6X1.3)",
                 },
             },
             umax_red_spark_seal = {
                 name = "红因子封 #1#",
                 text = {
-                    "计分时提供{C:mult}#2#{}倍率",
-                    "3★计分{C:green}#3#/#4#{}几率将增强",
-                    "复制给右侧白板牌",
-                    "{C:inactive}(+4 / +4X1.15 / +6X1.3)",
+                    "计分{C:mult}#2#{}倍率；3★{C:green}#3#/#4#{}几率",
+                    "将增强复制给右侧白板牌",
+                    "{C:inactive}(1★+4 / 2★+4X1.15 / 3★+6X1.3)",
                 },
             },
             umax_green_spark = {
                 name = "绿因子封 #1#",
                 text = {
-                    "计分时{C:green}#2#/#3#{}几率令最左",
-                    "可复制赛马娘额外触发{C:attention}1{}次",
+                    "计分{C:green}#2#/#3#{}几率令最左可复制",
+                    "赛马娘额外触发{C:attention}1{}次",
                     "{C:inactive}(1★1/4 / 2★1/3 / 3★1/2)",
                 },
             },
             umax_green_spark_seal = {
                 name = "绿因子封 #1#",
                 text = {
-                    "计分时{C:green}#2#/#3#{}几率令最左",
-                    "可复制赛马娘额外触发{C:attention}1{}次",
+                    "计分{C:green}#2#/#3#{}几率令最左可复制",
+                    "赛马娘额外触发{C:attention}1{}次",
                     "{C:inactive}(1★1/4 / 2★1/3 / 3★1/2)",
                 },
             },
             umax_white_spark = {
                 name = "白因子封 #1#",
                 text = {
-                    "留在手牌时{C:chips}+#2#{}筹码",
-                    "弃置或摧毁时将增强/版本",
-                    "传给手牌另1张牌",
+                    "留手{C:chips}+#2#{}筹；弃置/摧毁将增强",
+                    "与版本传给手牌另1张牌",
                     "{C:inactive}(2★+传半筹 / 3★摧毁升星)",
                 },
             },
             umax_white_spark_seal = {
                 name = "白因子封 #1#",
                 text = {
-                    "留在手牌时{C:chips}+#2#{}筹码",
-                    "弃置或摧毁时将增强/版本",
-                    "传给手牌另1张牌",
+                    "留手{C:chips}+#2#{}筹；弃置/摧毁将增强",
+                    "与版本传给手牌另1张牌",
                     "{C:inactive}(2★+传半筹 / 3★摧毁升星)",
                 },
             },
@@ -1655,47 +2942,235 @@ return {
                     "{C:inactive}(每次特训成长，智训上限X2.5)",
                 },
             },
+
+            -- Top-3 Rate Live Hints, Roster Tooltips & Keyword Explanations
+            umax_top3_info = {
+                name = "史实战绩 · 前三率 #1#",
+                text = {
+                    "{C:attention}#2#{}冠 {C:attention}#3#{}亚 {C:attention}#4#{}季 / 共{C:attention}#5#{}战",
+                    "{C:inactive}#6#{}",
+                },
+            },
+            umax_top3_info_renamed = {
+                name = "史实战绩 · 前三率 #1#",
+                text = {
+                    "(#6#) {C:attention}#2#{}冠 {C:attention}#3#{}亚 {C:attention}#4#{}季 / {C:attention}#5#{}战",
+                    "{C:inactive}#7#{}",
+                },
+            },
+            umax_top3_info_none = {
+                name = "史实战绩 · 无记录",
+                text = {
+                    "无史实赛绩记录",
+                    "{C:inactive}#1#{}",
+                },
+            },
+            umax_top3_roster_empty = {
+                name = "#1#",
+                text = { "{C:inactive}当前场上暂无赛马娘{}" },
+            },
+            umax_top3_roster_1 = {
+                name = "#1#",
+                text = {
+                    "{C:green}#2#(#3#){}：#4#",
+                    "{C:inactive}#5#(#6#)：#7#{}",
+                },
+            },
+            umax_top3_roster_2 = {
+                name = "#1#",
+                text = {
+                    "{C:green}#2#(#3#){}：#4#",
+                    "  #5#",
+                    "{C:inactive}#6#(#7#)：#8#{}",
+                },
+            },
+            umax_top3_orfevre = {
+                name = "场上前三率分档",
+                text = {
+                    "{X:mult,C:white}100%{} (+X1.3)：#2# {C:inactive}(#1#){}",
+                    "{C:mult}50~99%{} (+6倍)：#4# {C:inactive}(#3#){}",
+                    "{C:chips}<50%{} (+25筹)：#6# {C:inactive}(#5#){}",
+                },
+            },
+            umax_top3_duramente = {
+                name = "当前读取目标",
+                text = {
+                    "最左：#1# ({C:attention}#2#{}冠 → {C:mult}+#3#{}倍)",
+                    "最右：#4# ({C:attention}#5#{}战 → {C:chips}+#6#{}筹)",
+                },
+            },
+            uma_race_stats = {
+                name = "史实战绩",
+                text = { "1着:{C:attention}#1#{} 2着:{C:attention}#2#{} 3着:{C:attention}#3#{} / 共{C:attention}#4#{}战" },
+            },
+            uma_race_stats_renamed = {
+                name = "史实战绩 (#5#)",
+                text = { "1着:{C:attention}#1#{} 2着:{C:attention}#2#{} 3着:{C:attention}#3#{} / 共{C:attention}#4#{}战" },
+            },
+            uma_race_stats_no_record = {
+                name = "史实战绩",
+                text = { "无史实赛绩记录" },
+            },
+            uma_scare = {
+                name = "{X:uma_feno,C:white}威慑{}",
+                text = { "仅持续{C:attention}1手{}的削弱效果" },
+            },
+            uma_wealth = {
+                name = "{C:uma_wealth}财富贴纸{}",
+                text = {
+                    "计分或留手时获{C:money}$#1#{}",
+                    "{C:inactive}(若未续期，下回合末消失)",
+                },
+            },
+            uma_X_in_52 = {
+                name = "{C:green}X/52{}几率",
+                text = {
+                    "{C:green}X{}为牌组中{C:attention}J/Q/K{}总数",
+                    "{C:inactive}(当前：{C:green}#1#/#2#{C:inactive})",
+                },
+            },
+            uma_turf_related = {
+                name = "赛道增强牌",
+                text = {
+                    "含以下随机一种地形增强：",
+                    "{C:uma_turf}草地{}、泥地、青苔、{C:uma_blossom}樱花{}",
+                },
+            },
+            p_uma_turf_normal = {
+                name = "赛道牌包",
+                text = {
+                    "从最多{C:attention}#2#{}张{C:uma_turf}赛道{}游戏牌中",
+                    "选{C:attention}#1#{}张加入牌组",
+                },
+            },
+            p_uma_turf_jumbo = {
+                name = "大型赛道牌包",
+                text = {
+                    "从最多{C:attention}#2#{}张{C:uma_turf}赛道{}游戏牌中",
+                    "选{C:attention}#1#{}张加入牌组",
+                },
+            },
+            p_uma_turf_mega = {
+                name = "超级赛道牌包",
+                text = {
+                    "从最多{C:attention}#2#{}张{C:uma_turf}赛道{}游戏牌中",
+                    "选{C:attention}#1#{}张加入牌组",
+                },
+            },
+        },
+
+        Enhanced = {
+            m_uma_turf = {
+                name = "草地牌",
+                text = {
+                    "{X:chips,C:white}X#1#{}筹码；同手计分时向1张",
+                    "白板牌{C:uma_turf}蔓延{}草地 {C:inactive}(每手限1次)",
+                },
+            },
+            m_uma_blossom = {
+                name = "樱花牌",
+                text = {
+                    "{X:chips,C:white}X#1#{}筹码；同手计分时向1张",
+                    "白板牌{C:uma_turf}蔓延{}草地 {C:inactive}(每手限1次)",
+                },
+            },
+            m_uma_mossy = {
+                name = "青苔牌",
+                text = {
+                    "{C:chips}+#1#{}筹码",
+                    "无点数且无花色",
+                },
+            },
+            m_uma_dirt = {
+                name = "泥地牌",
+                text = {
+                    "总是计分；本手每计分1张",
+                    "{C:uma_dirt}泥地牌{}均递增{C:mult}+倍率{}",
+                },
+            },
+        },
+
+        uma_ccs = {
+            c_uma_pearl = {
+                name = "珍珠",
+                text = { "留在消耗品栏时{C:mult}+#1#{}倍率" },
+            },
+            c_uma_golden_pearl = {
+                name = "黄金珍珠",
+                text = { "留在消耗品栏时{X:mult,C:white}X#1#{}倍率" },
+            },
+            c_uma_posterity = {
+                name = "后代传承",
+                text = {
+                    "合并{C:attention}2{}张手牌，叠加其点数",
+                    "与所有{C:attention}修饰{} {C:inactive}(A算作1点)",
+                },
+            },
+            c_uma_pedigree = {
+                name = "血统分化",
+                text = {
+                    "将{C:attention}1{}张手牌拆为{C:attention}2{}张，",
+                    "拆分点数并分配{C:attention}修饰{} {C:inactive}(A算作14点)",
+                },
+            },
+            c_uma_ssr_ticket = {
+                name = "SSR 兑换券",
+                text = {
+                    "任选{C:attention}1{}张{C:uma_rainbow}赛马娘{}小丑生成",
+                    "{C:inactive}(需有空位)",
+                },
+            },
+            c_uma_mambo_boots = {
+                name = "诗歌剧的靴子",
+                text = { "归还{C:uma_col_mambo2}待兼诗歌剧{}，永久{C:chips}+#1#{}筹" },
+            },
+            c_uma_mambo_hat = {
+                name = "诗歌剧的帽子",
+                text = { "归还{C:uma_col_mambo2}待兼诗歌剧{}，永久{C:mult}+#1#{}倍" },
+            },
+            c_uma_mambo_plushie = {
+                name = "诗歌剧的玩偶",
+                text = { "归还{C:uma_col_mambo2}待兼诗歌剧{}，永久{X:mult,C:white}X#1#{}倍" },
+            },
         },
 
         Back = {
             b_umax_tracen_season = {
                 name = "马娘育成牌组",
                 text = {
-                    "开局{C:money}+$7{}，{C:umax_awake}3选1{}与{C:umax_train}速训{}",
-                    "觉醒门槛{C:attention}减半{}，可觉醒{C:attention}X2{}",
-                    "特训推觉醒并{C:umax_train}涨担当属性{}",
-                    "觉醒1/2人{C:attention}+1耗/+1槽{}",
-                    "觉醒3人觉醒者{X:mult,C:white}X1.25{}",
+                    "{C:red}-1{}小丑槽；开局{C:umax_awake}3选1{}与{C:umax_train}速训{}",
+                    "特训永久涨属性，底注2起推进觉醒",
+                    "觉醒门槛≥5时{C:attention}-1{}",
+                    "觉醒1/2人：{C:attention}+1耗/+1小丑槽{}",
+                    "觉醒3人：已觉醒者{X:mult,C:white}X1.10{}(上限3)",
                 },
             },
             b_umax_dual_track = {
                 name = "双赛道·气象牌组",
                 text = {
-                    "开局转化{C:umax_track}2草/2泥/1苔{}并赠",
-                    "{C:umax_track}气象仪{}、{C:umax_sun}晴天{}与{C:umax_rain}暴雨{}",
-                    "每底注随机刮自然晴/雨",
-                    "顺天增益，逆天{C:red}-10{}筹码",
-                    "叠{C:umax_gold}太阳雨{}消阻力且{X:mult,C:white}X1.5{}",
+                    "开局转化{C:umax_track}2草/2泥{}，赠{C:umax_track}气象仪{}",
+                    "与1张随机{C:umax_sun}晴天{}/{C:umax_rain}暴雨{}",
+                    "每底注随机刮晴/雨，逆天仅{C:red}-5{}筹",
+                    "{C:umax_gold}太阳雨{}免阻力且同手草+泥{X:mult,C:white}X1.5{}",
                 },
             },
             b_umax_four_styles = {
                 name = "作战赏金牌组",
                 text = {
-                    "利息上限{C:red}$2{}；4张契约选1",
-                    "化为{C:attention}常驻战术{}并赠同流马",
-                    "商店同跑法马娘权重{C:attention}X2{}",
-                    "达成赏金可{C:money}升级战术令{}",
-                    "且每2次赏金令觉醒进度{C:attention}+1{}",
+                    "{C:red}无利息{}；4张作战契约选1张",
+                    "锁定为{C:attention}常驻战术令{}",
+                    "商店同跑法马娘出现率{C:attention}X2{}",
+                    "达成赏金升级战术令",
+                    "每2次赏金令觉醒进度{C:attention}+1{}",
                 },
             },
             b_umax_spark_bloodline = {
                 name = "血脉因子牌组",
                 text = {
-                    "{C:red}-1{}手牌，{C:money}+$6{}，4色1★{C:chips}+40{}筹",
-                    "赠{C:attention}后代传承{}与{C:attention}血统分化{}",
-                    "并解锁双倍商店出现率",
-                    "摧毁或合拆继承{C:chips}永久筹码{}",
-                    "并令因子封{C:attention}1★→3★{}升星",
+                    "开局{C:money}+$5{}，4色{C:attention}1★{}因子({C:chips}+45{}筹)",
+                    "赠{C:attention}后代传承{}与{C:attention}血统分化{}(出现率X2)",
+                    "计分因子牌每★额外{C:chips}+10{}筹",
+                    "摧毁/合拆继承筹码并令因子{C:attention}1★→3★{}",
                 },
             },
         },
@@ -1798,8 +3273,8 @@ return {
                 text = {
                     "将{C:attention}#1#{}张选定手牌的增强/",
                     "版本/因子封(保星级)复制给",
-                    "另1张白板手牌，并令最左",
-                    "未觉醒马娘进度{C:attention}+1{}",
+                    "另1张白板手牌；底注2+令最左",
+                    "未觉醒马娘进度{C:attention}+1{}(底注1获{C:money}$4{})",
                 },
             },
         },
@@ -1808,9 +3283,9 @@ return {
             c_umax_tactic_front = {
                 name = "逃·大逃战术令",
                 text = {
-                    "{C:attention}锁定常驻{}并赠1位逃马：",
-                    "首手零弃前{C:attention}#1#{}牌重触发",
-                    "并给予{X:mult,C:white}X#2#{}倍率",
+                    "{C:attention}锁定常驻{}并提升逃马权重：",
+                    "首手零弃前{C:attention}#1#{}牌重触发且{X:mult,C:white}X#2#{}",
+                    "后续手牌稳态{C:chips}+25{}筹{C:mult}+3{}倍",
                     "赏金：首手或零弃过关",
                     "获{C:money}$#3#{}(Boss{C:money}$#4#{}){C:inactive}(成#5#次)",
                 },
@@ -1828,19 +3303,19 @@ return {
             c_umax_tactic_late = {
                 name = "差·尾流战术令",
                 text = {
-                    "{C:attention}锁定常驻{}并赠1位差马",
-                    "永久{C:red}+1{}弃；每弃1牌下首手",
-                    "{C:chips}+#1#{}筹与{X:mult,C:white}+X#2#{}倍率",
-                    "赏金：弃≥5张过关获{C:money}$#3#{}",
+                    "{C:attention}锁定常驻{}并提升差马权重：",
+                    "每弃1牌下首手获{C:chips}+#1#{}筹与",
+                    "{X:mult,C:white}+X#2#{}倍率(单手上限4张)",
+                    "赏金：弃≥4张过关获{C:money}$#3#{}",
                     "(Boss{C:money}$#4#{}) {C:inactive}(成#5#次)",
                 },
             },
             c_umax_tactic_end = {
                 name = "追·绝杀战术令",
                 text = {
-                    "{C:attention}锁定常驻{}并赠1位追马",
+                    "{C:attention}锁定常驻{}并提升追马权重：",
                     "末2手{X:mult,C:white}X#1#{}，末手{X:mult,C:white}X#2#{}",
-                    "未过关最左留手牌+15筹",
+                    "未过关最左留手牌+20筹",
                     "赏金：末手{C:money}$#3#{}(Boss{C:money}$#4#{})",
                     "{C:inactive}(<60%翻升 已成#5#次)",
                 },
@@ -1907,9 +3382,9 @@ return {
             v_umax_triple_hall = {
                 name = "三冠殿堂",
                 text = {
-                    "已觉醒或史实前三率≥{C:attention}#1#%{}",
-                    "的赛马娘计分时",
-                    "各自提供{X:mult,C:white}X#2#{}倍率",
+                    "{C:umax_awake}已觉醒{}或{C:attention}前三率≥#1#%{}的马娘",
+                    "计分时各自提供{X:mult,C:white}X#2#{}倍率",
+                    "{C:inactive}(当前生效：{C:attention}#3#{C:inactive}张)",
                 },
             },
         },
@@ -1974,8 +3449,8 @@ return {
             umax_weather_name_sunshower = "太阳雨·双栖奇迹",
             umax_weather_name_none = "无天象",
             umax_weather_eff_sunny = "草/樱+15筹且蔓延+1",
-            umax_weather_eff_heatwave = "草/樱+30筹X1.2；3手-1上限",
-            umax_weather_eff_rain = "泥+4倍且免削弱；苔+25筹",
+            umax_weather_eff_heatwave = "草/樱+28筹X1.2；3手-1上限",
+            umax_weather_eff_rain = "泥+4倍且免削弱；苔+28筹",
             umax_weather_eff_typhoon = "泥+8倍双递增；苔+50筹",
             umax_weather_eff_sunshower = "无阻力！草+泥同手X1.5",
             umax_weather_eff_none = "用晴天或暴雨叠天象",
@@ -1992,6 +3467,8 @@ return {
             umax_badge_tactic_active = "常驻战术",
             umax_badge_trainee_draft = "担当选拔",
             umax_badge_weather_monitor = "气象仪",
+            umax_badge_top3_prefix = "前三率",
+            umax_badge_top3_none = "无战绩",
             umax_badge_awakenable = "可觉醒",
             umax_badge_awake_prog = "觉醒",
             umax_tactic_locked_front = "大逃战术令已锁定！",
@@ -2019,8 +3496,8 @@ return {
             umax_awakened_banner = "觉醒！决胜服形态！",
             umax_badge_awakened = "决胜服★",
             umax_goldship_invert = "奇策反转！",
-            umax_cfg_pure_pool = "纯净马娘小丑池（仅刷新128位赛马娘）",
-            umax_cfg_awake_voice = "觉醒官网原版CV语音（40位马娘）",
+            umax_cfg_pure_pool = "纯净马娘小丑池（仅刷新165位赛马娘）",
+            umax_cfg_awake_voice = "觉醒官网原版CV语音（161位马娘）",
             umax_cfg_anim_ssr = "觉醒SSR风格：开=高清闪光动态 / 关=复古像素静态",
         },
     },
